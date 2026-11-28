@@ -349,14 +349,26 @@
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <div>
                 <label for="jobRefInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                  Job / WO #
+                  DC Selector
                 </label>
-                <input
-                  type="text"
+                <select
                   id="jobRefInput"
-                  placeholder="e.g. WO-4082"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-                />
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                >
+                  <option value="">Select DC...</option>
+                  <option value="DC1 Temp Camera">DC1 Temp Camera</option>
+                  <option value="DC1 TFO">DC1 TFO</option>
+                  <option value="DC2 Temp Camera">DC2 Temp Camera</option>
+                  <option value="DC2 TFO">DC2 TFO</option>
+                  <option value="DC4 Temp Camera">DC4 Temp Camera</option>
+                  <option value="DC4 TFO">DC4 TFO</option>
+                  <option value="DC5 Temp Camera">DC5 Temp Camera</option>
+                  <option value="DC5 TFO">DC5 TFO</option>
+                  <option value="DC6 Temp Camera">DC6 Temp Camera</option>
+                  <option value="DC6 TFO">DC6 TFO</option>
+                  <option value="DC7 Base Build">DC7 Base Build</option>
+                  <option value="DC7 TFO">DC7 TFO</option>
+                </select>
               </div>
 
               <div>
@@ -368,10 +380,9 @@
                   class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
                 >
                   <option value="">Select Phase...</option>
-                  <option value="Rough-In / Wire Pull">Rough-In / Wire Pull</option>
-                  <option value="Trim / Hardware Mount">Trim / Hardware Mount</option>
-                  <option value="Termination / IP / Program">Termination / IP / Program</option>
-                  <option value="Testing / Commissioning">Testing / Commissioning</option>
+                  <option value="Wire Pull">Wire Pull</option>
+                  <option value="Equipment Install">Equipment Install</option>
+                  <option value="Panel Terminations">Panel Terminations</option>
                 </select>
               </div>
 
@@ -649,7 +660,7 @@
               <thead class="bg-slate-900 text-white text-left text-xs uppercase tracking-wider">
                 <tr>
                   <th class="px-3.5 py-2.5">DC</th>
-                  <th class="px-3.5 py-2.5">Device / WO</th>
+                  <th class="px-3.5 py-2.5">Device / Tracking DC</th>
                   <th class="px-3.5 py-2.5">Phase</th>
                   <th class="px-3.5 py-2.5">Tech</th>
                   <th class="px-3.5 py-2.5">Hours</th>
@@ -1098,7 +1109,7 @@
       if (installTypeSelectEl) installTypeSelectEl.selectedIndex = 0;
       if (deviceNameInputEl) deviceNameInputEl.value = '';
       if (locationInputEl) locationInputEl.value = '';
-      if (jobRefInputEl) jobRefInputEl.value = '';
+      if (jobRefInputEl) jobRefInputEl.selectedIndex = 0;
       if (phaseSelectEl) phaseSelectEl.selectedIndex = 0;
       if (hoursWorkedInputEl) hoursWorkedInputEl.value = '';
       if (blockerSelectEl) blockerSelectEl.value = 'None - On Track';
@@ -1533,7 +1544,7 @@
         `Location:          ${location}`
       ];
 
-      if (jobRef) lines.push(`Job / WO #:        ${jobRef}`);
+      if (jobRef) lines.push(`Tracking DC:       ${jobRef}`);
       if (phase) lines.push(`Install Phase:     ${phase}`);
       if (hoursVal > 0) lines.push(`Hours Today:       ${hoursVal.toFixed(2)}`);
       lines.push(`Constraints:       ${blocker}`);
@@ -1623,7 +1634,7 @@
       if (installTypeSelectEl) installTypeSelectEl.selectedIndex = 0;
       if (deviceNameInputEl) deviceNameInputEl.value = '';
       if (locationInputEl) locationInputEl.value = '';
-      if (jobRefInputEl) jobRefInputEl.value = '';
+      if (jobRefInputEl) jobRefInputEl.selectedIndex = 0;
       if (phaseSelectEl) phaseSelectEl.selectedIndex = 0;
       if (hoursWorkedInputEl) hoursWorkedInputEl.value = '';
       if (blockerSelectEl) blockerSelectEl.value = 'None - On Track';
@@ -2119,7 +2130,7 @@ ${entry.body}`;
         }
       });
 
-      jobRefInputEl.addEventListener('input', (e) => {
+      jobRefInputEl.addEventListener('change', (e) => {
         state.jobRef = e.target.value;
         saveDraft();
         updateReportPreview();
