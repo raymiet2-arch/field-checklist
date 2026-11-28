@@ -1,0 +1,64 @@
+import os
+
+source_file = "index_9.html" if os.path.exists("index_9.html") else "index.html"
+with open(source_file, "r", encoding="utf-8") as f:
+    raw = f.read()
+
+idx = raw.find("<!DOCTYPE html>")
+html = raw[idx:] if idx != -1 else raw
+
+# Fix double-open in openProviderEmail:
+# window.open(url, '_blank', 'noopener,noreferrer') can sometimes trigger a second navigation or
+# duplicate tab in certain browsers/extensions, or if a user double-clicks quickly.
+# Using a single clean window.open with a debounce/in-flight guard ensures it opens only once.
+
+old_open_fn = """    function openProviderEmail(provider, toAddr, subject, body) {
+      const url = buildProviderEmailUrl(provider, toAddr, subject, body);
+      const win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!win) {
+        window.location.href = url;
+      }
+    }"""
+
+new_open_fn = """    let lastEmailOpenTimestamp = 0;
+    function openProviderEmail(provider, toAddr, subject, body) {
+      const now = Date.now();
+      if (now - lastEmailOpenTimestamp < 1200) {
+        return;
+      }
+      lastEmailOpenTimestamp = now;
+
+      const url = buildProviderEmailUrl(provider, toAddr, subject, body);
+      const win = window.open(url, '_blank');
+      if (!win) {
+        window.location.href = url;
+      }
+    }"""
+
+assert old_open_fn in html, "Could not locate openProviderEmail"
+html = html.replace(old_open_fn, new_open_fn)
+
+# Also guard handleOpenProvider against rapid double-clicks / duplicate triggers
+old_handle_open = """    function handleOpenProvider(provider) {
+      if (!validateBeforeAction()) return;
+      const providerLabel = provider === 'gmail' ? 'Gmail' : 'Outlook';"""
+
+new_handle_open = """    let isOpeningProvider = false;
+    function handleOpenProvider(provider) {
+      if (isOpeningProvider) return;
+      if (!validateBeforeAction()) return;
+      const providerLabel = provider === 'gmail' ? 'Gmail' : 'Outlook';
+      isOpeningProvider = true;
+      setTimeout(() => {
+        isOpeningProvider = false;
+      }, 1200);"""
+
+assert old_handle_open in html, "Could not locate handleOpenProvider"
+html = html.replace(old_handle_open, new_handle_open)
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html)
+
+print("Updated index.html successfully. Size:", len(html))
+print("lastEmailOpenTimestamp count:", html.count("lastEmailOpenTimestamp"))
+print("isOpeningProvider count:", html.count("isOpeningProvider"))
