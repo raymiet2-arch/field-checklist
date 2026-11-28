@@ -983,6 +983,17 @@
     // =========================================================================
     // Utility Helpers
     // =========================================================================
+    function isMobileDevice() {
+      if (typeof navigator === 'undefined' || typeof window === 'undefined') return false;
+      const ua = navigator.userAgent || navigator.vendor || '';
+      const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+      const isSmallTouchScreen =
+        window.matchMedia &&
+        window.matchMedia('(max-width: 768px)').matches &&
+        (('ontouchstart' in window) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0));
+      return Boolean(isMobileUA || isSmallTouchScreen);
+    }
+
     function getTodayISO() {
       const now = new Date();
       const y = now.getFullYear();
@@ -1313,8 +1324,7 @@
           pmPasswordInputEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
         }
         syncPmLockUI(false);
-        syncPmLockUI(false);
-      renderPmSummary();
+        renderPmSummary();
         showToast('PM Summary unlocked.', 'success');
       } else {
         pmUnlocked = false;
@@ -1916,18 +1926,28 @@
     // =========================================================================
     // Email, Copy & Offline Queue Actions
     // =========================================================================
-    function buildNativeAppEmailUrl(provider, toAddr, subject, body) {
-      const to = resolveEmail(toAddr);
-      const subj = subject || '';
-      const msg = body || '';
-      const mailtoUrl = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+    function buildWebmailUrl(provider, toAddr, subject, body) {
+      const encTo = encodeURIComponent(resolveEmail(toAddr));
+      const encSub = encodeURIComponent(subject || '');
+      const encBody = encodeURIComponent(body || '');
       if (provider === 'outlook') {
-        return `ms-outlook://compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+        return `https://outlook.office.com/mail/deeplink/compose?to=${encTo}&subject=${encSub}&body=${encBody}`;
+      }
+      return `https://mail.google.com/mail/?view=cm&fs=1&to=${encTo}&su=${encSub}&body=${encBody}`;
+    }
+
+    function buildMobileAppUrl(provider, toAddr, subject, body) {
+      const encTo = encodeURIComponent(resolveEmail(toAddr));
+      const encSub = encodeURIComponent(subject || '');
+      const encBody = encodeURIComponent(body || '');
+      const mailtoUrl = `mailto:${encTo}?subject=${encSub}&body=${encBody}`;
+      if (provider === 'outlook') {
+        return { primary: `ms-outlook://compose?to=${encTo}&subject=${encSub}&body=${encBody}`, fallback: mailtoUrl };
       }
       if (provider === 'gmail') {
-        return `googlegmail:///co?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+        return { primary: `googlegmail:///co?to=${encTo}&subject=${encSub}&body=${encBody}`, fallback: mailtoUrl };
       }
-      return mailtoUrl;
+      return { primary: mailtoUrl, fallback: mailtoUrl };
     }
 
     let lastEmailOpenTimestamp = 0;
@@ -1938,23 +1958,32 @@
       }
       lastEmailOpenTimestamp = now;
 
-      const mailtoUrl = `mailto:${encodeURIComponent(resolveEmail(toAddr))}?subject=${encodeURIComponent(subject || '')}&body=${encodeURIComponent(body || '')}`;
-      const appUrl = buildNativeAppEmailUrl(provider, toAddr, subject, body);
+      if (!isMobileDevice()) {
+        // PC / Desktop: open webmail compose in a new browser tab, falling back to mailto if pop-up blocked
+        const webUrl = buildWebmailUrl(provider, toAddr, subject, body);
+        const mailtoUrl = `mailto:${encodeURIComponent(resolveEmail(toAddr))}?subject=${encodeURIComponent(subject || '')}&body=${encodeURIComponent(body || '')}`;
+        const win = window.open(webUrl, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          window.location.href = mailtoUrl;
+        }
+        return;
+      }
 
-      // Sync directly with installed/native mail app via protocol link instead of opening a web browser tab
+      // Mobile: launch installed mobile app via custom scheme with mailto fallback
+      const { primary, fallback } = buildMobileAppUrl(provider, toAddr, subject, body);
       const trigger = document.createElement('a');
-      trigger.href = appUrl;
+      trigger.href = primary;
       trigger.style.display = 'none';
       document.body.appendChild(trigger);
       trigger.click();
       document.body.removeChild(trigger);
 
-      if (appUrl !== mailtoUrl) {
+      if (primary !== fallback) {
         setTimeout(() => {
           if (document.hasFocus()) {
-            window.location.href = mailtoUrl;
+            window.location.href = fallback;
           }
-        }, 450);
+        }, 500);
       }
     }
 
@@ -2051,7 +2080,8 @@
       try {
         openProviderEmail(provider, report.to, report.subject, report.body);
         resetFormForNextReport();
-        showToast(`Opening ${providerLabel} for ${report.to}. Form reset for next report.`, 'success');
+        const targetLabel = isMobileDevice() ? `${providerLabel} app` : `${providerLabel} in browser`;
+        showToast(`Opening ${targetLabel} for ${report.to}. Form reset for next report.`, 'success');
       } catch (err) {
         const record = addReportToQueue(true);
         resetFormForNextReport();
@@ -2566,7 +2596,8 @@ ${entry.body}`;
             return;
           }
           openProviderEmail('gmail', first.to, first.subject, first.body);
-          showToast(`Opening email for queued report (${first.deviceName})...`, 'success');
+          const modeLabel = isMobileDevice() ? 'mobile mail app' : 'browser webmail';
+          showToast(`Opening ${modeLabel} for queued report (${first.deviceName})...`, 'success');
         }
       });
 
