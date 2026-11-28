@@ -1942,7 +1942,8 @@
       const encBody = encodeURIComponent(body || '');
       const mailtoUrl = `mailto:${encTo}?subject=${encSub}&body=${encBody}`;
       if (provider === 'outlook') {
-        return { primary: `ms-outlook://compose?to=${encTo}&subject=${encSub}&body=${encBody}`, fallback: mailtoUrl };
+        // Use standard mailto: on mobile so Outlook Mobile opens cleanly without "Redirect failed"
+        return { primary: mailtoUrl, fallback: mailtoUrl };
       }
       if (provider === 'gmail') {
         return { primary: `googlegmail:///co?to=${encTo}&subject=${encSub}&body=${encBody}`, fallback: mailtoUrl };
