@@ -580,10 +580,63 @@
             <span class="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">PM</span>
             <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">Multi-Day &amp; Queued Report Roll-Up</h2>
           </div>
-          <span class="text-[11px] font-semibold text-slate-500">
-            Local Roll-Up (No SQL Server Required)
-          </span>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-semibold text-slate-500">
+              Local Roll-Up (No SQL Server Required)
+            </span>
+            <button
+              type="button"
+              id="lockPmSummaryBtn"
+              class="hidden px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 transition cursor-pointer"
+            >
+              Lock
+            </button>
+          </div>
         </div>
+
+        <!-- PM Summary Password Gate -->
+        <div id="pmLockGate" class="p-6 bg-slate-50/70 border-b border-slate-200/80">
+          <div class="max-w-md mx-auto bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-lg bg-slate-900 text-emerald-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">PM Summary Protected</h3>
+                <p class="text-xs text-slate-500">Enter the PM password to view multi-day roll-ups.</p>
+              </div>
+            </div>
+
+            <form id="pmUnlockForm" class="space-y-3" novalidate>
+              <div>
+                <label for="pmPasswordInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  Password
+                </label>
+                <input
+                  type="password"
+                  id="pmPasswordInput"
+                  autocomplete="current-password"
+                  placeholder="Enter PM Summary password"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
+                />
+                <p id="pmPasswordError" class="hidden mt-1 text-xs font-semibold text-rose-600">
+                  Incorrect password. Please try again.
+                </p>
+              </div>
+              <button
+                type="submit"
+                id="pmUnlockBtn"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-4 py-2.5 transition cursor-pointer"
+              >
+                <span>Unlock PM Summary</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div id="pmSummaryContent" class="hidden">
 
         <div class="p-5 space-y-5">
           <!-- Filter Controls -->
@@ -676,6 +729,7 @@
               </tbody>
             </table>
           </div>
+        </div>
         </div>
       </section>
     </div>
@@ -1011,6 +1065,69 @@
     }
 
     // =========================================================================
+    // PM Summary Password Protection
+    // =========================================================================
+    const PM_SUMMARY_PASSWORD = 'ProMan1290!';
+    let pmUnlocked = false;
+
+    const pmLockGateEl = document.getElementById('pmLockGate');
+    const pmSummaryContentEl = document.getElementById('pmSummaryContent');
+    const pmUnlockFormEl = document.getElementById('pmUnlockForm');
+    const pmPasswordInputEl = document.getElementById('pmPasswordInput');
+    const pmPasswordErrorEl = document.getElementById('pmPasswordError');
+    const lockPmSummaryBtnEl = document.getElementById('lockPmSummaryBtn');
+
+    function syncPmLockUI(focusInput = false) {
+      if (!pmLockGateEl || !pmSummaryContentEl) return;
+      pmLockGateEl.classList.toggle('hidden', pmUnlocked);
+      pmSummaryContentEl.classList.toggle('hidden', !pmUnlocked);
+      if (lockPmSummaryBtnEl) {
+        lockPmSummaryBtnEl.classList.toggle('hidden', !pmUnlocked);
+      }
+      if (!pmUnlocked && focusInput && pmPasswordInputEl) {
+        setTimeout(() => pmPasswordInputEl.focus(), 50);
+      }
+    }
+
+    function lockPmSummary() {
+      pmUnlocked = false;
+      if (pmPasswordInputEl) pmPasswordInputEl.value = '';
+      if (pmPasswordErrorEl) pmPasswordErrorEl.classList.add('hidden');
+      syncPmLockUI(true);
+      showToast('PM Summary locked.', 'info');
+    }
+
+    function handlePmUnlockSubmit(event) {
+      if (event) event.preventDefault();
+      const entered = pmPasswordInputEl ? pmPasswordInputEl.value : '';
+      if (entered === PM_SUMMARY_PASSWORD) {
+        pmUnlocked = true;
+        if (pmPasswordErrorEl) pmPasswordErrorEl.classList.add('hidden');
+        if (pmPasswordInputEl) {
+          pmPasswordInputEl.value = '';
+          pmPasswordInputEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+        }
+        syncPmLockUI(false);
+        syncPmLockUI(false);
+      renderPmSummary();
+        showToast('PM Summary unlocked.', 'success');
+      } else {
+        pmUnlocked = false;
+        syncPmLockUI(false);
+        if (pmPasswordErrorEl) {
+          pmPasswordErrorEl.textContent = 'Incorrect password. Please try again.';
+          pmPasswordErrorEl.classList.remove('hidden');
+        }
+        if (pmPasswordInputEl) {
+          pmPasswordInputEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+          pmPasswordInputEl.focus();
+          pmPasswordInputEl.select();
+        }
+        showToast('Incorrect PM Summary password.', 'error');
+      }
+    }
+
+    // =========================================================================
     // View Switching (Field Checklist vs PM Summary)
     // =========================================================================
     function setActiveView(viewName) {
@@ -1026,7 +1143,10 @@
       if (isPm) {
         tabPmSummaryBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer';
         tabFieldFormBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
-        renderPmSummary();
+        syncPmLockUI(!pmUnlocked);
+        if (pmUnlocked) {
+          renderPmSummary();
+        }
       } else {
         tabFieldFormBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer';
         tabPmSummaryBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
@@ -2043,6 +2163,19 @@ ${entry.body}`;
 
       tabFieldFormBtnEl.addEventListener('click', () => setActiveView('field'));
       tabPmSummaryBtnEl.addEventListener('click', () => setActiveView('pm'));
+
+      if (pmUnlockFormEl) {
+        pmUnlockFormEl.addEventListener('submit', handlePmUnlockSubmit);
+      }
+      if (pmPasswordInputEl) {
+        pmPasswordInputEl.addEventListener('input', () => {
+          if (pmPasswordErrorEl) pmPasswordErrorEl.classList.add('hidden');
+          pmPasswordInputEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+        });
+      }
+      if (lockPmSummaryBtnEl) {
+        lockPmSummaryBtnEl.addEventListener('click', lockPmSummary);
+      }
 
       pmFilterDcEl.addEventListener('change', (e) => {
         state.pmFilters.dc = e.target.value;
