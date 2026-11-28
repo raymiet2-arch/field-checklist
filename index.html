@@ -206,12 +206,46 @@
             </p>
           </div>
 
-          <!-- DC Selector & Tech Name -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- DC Selector (Exact 12 options in order, no DC3) -->
+          <!-- Tech Name -->
+          <div>
+            <label for="techSelect" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+              Tech Name <span class="text-rose-600">*</span>
+            </label>
+            <select
+              id="techSelect"
+              required
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
+            >
+              <option value="" disabled selected>Select Tech...</option>
+              <option value="Tyler">Tyler</option>
+              <option value="Gabe">Gabe</option>
+              <option value="Andrew">Andrew</option>
+            </select>
+            <p id="techError" class="hidden mt-1 text-xs font-semibold text-rose-600">
+              Please select a Tech Name.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: DC -> Data Hall -> Installation Type -> Device Name -->
+      <section id="deviceLocationSection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">2</span>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">DC, Data Hall, Installation Type &amp; Device</h2>
+          </div>
+          <span class="text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full">
+            Data Hall &amp; Device Required
+          </span>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- 1. DC Selector -->
             <div>
               <label for="dcSelect" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
-                DC Selector <span class="text-rose-600">*</span>
+                1. DC <span class="text-rose-600">*</span>
               </label>
               <select
                 id="dcSelect"
@@ -233,81 +267,63 @@
                 <option value="DC7 TFO">DC7 TFO</option>
               </select>
               <p id="dcError" class="hidden mt-1 text-xs font-semibold text-rose-600">
-                Please select a DC from DC Selector.
+                Please select a DC.
               </p>
             </div>
 
-            <!-- Tech Name -->
+            <!-- 2. Data Hall (acts as Location / Area) -->
             <div>
-              <label for="techSelect" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
-                Tech Name <span class="text-rose-600">*</span>
+              <label for="dataHallSelect" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+                2. Data Hall <span class="text-rose-600">*</span>
               </label>
               <select
-                id="techSelect"
-                required
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
+                id="dataHallSelect"
+                disabled
+                class="w-full rounded-xl border border-slate-300 bg-white disabled:bg-slate-100 disabled:text-slate-400 px-3.5 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
               >
-                <option value="" disabled selected>Select Tech...</option>
-                <option value="Tyler">Tyler</option>
-                <option value="Gabe">Gabe</option>
-                <option value="Andrew">Andrew</option>
+                <option value="">Select DC first...</option>
               </select>
-              <p id="techError" class="hidden mt-1 text-xs font-semibold text-rose-600">
-                Please select a Tech Name.
+              <p id="dataHallError" class="hidden mt-1 text-xs font-semibold text-rose-600">
+                Please select a Data Hall.
+              </p>
+            </div>
+
+            <!-- 3. Installation Type -->
+            <div>
+              <label for="installTypeSelect" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+                3. Installation Type <span class="text-rose-600">*</span>
+              </label>
+              <div class="relative">
+                <select
+                  id="installTypeSelect"
+                  required
+                  class="w-full appearance-none rounded-xl border-2 border-slate-800 bg-slate-900 text-white px-3.5 py-3 pr-10 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500 transition shadow-sm"
+                >
+                  <option value="" disabled selected>Select Installation Type...</option>
+                  <option value="Access Wire Pull">Access Wire Pull</option>
+                  <option value="ADO Wire Pull">ADO Wire Pull</option>
+                  <option value="Security Rack Wire Pull">Security Rack Wire Pull</option>
+                  <option value="Door">Door</option>
+                  <option value="Camera">Camera</option>
+                  <option value="Intercom">Intercom</option>
+                </select>
+                <svg class="w-4 h-4 text-emerald-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </div>
+              <p id="installTypeError" class="hidden mt-1 text-xs font-semibold text-rose-600">
+                Please select an Installation Type.
               </p>
             </div>
           </div>
 
-          <!-- Installation Type -->
-          <div>
-            <label for="installTypeSelect" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
-              Installation Type <span class="text-rose-600">*</span>
-            </label>
-            <div class="relative">
-              <select
-                id="installTypeSelect"
-                required
-                class="w-full appearance-none rounded-xl border-2 border-slate-800 bg-slate-900 text-white px-3.5 py-3 pr-10 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500 transition shadow-sm"
-              >
-                <option value="" disabled selected>Select Installation Type...</option>
-                <option value="Access Wire Pull">Access Wire Pull</option>
-                <option value="ADO Wire Pull">ADO Wire Pull</option>
-                <option value="Security Rack Wire Pull">Security Rack Wire Pull</option>
-                <option value="Door">Door</option>
-                <option value="Camera">Camera</option>
-                <option value="Intercom">Intercom</option>
-              </select>
-              <svg class="w-4 h-4 text-emerald-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-              </svg>
-            </div>
-            <p id="installTypeError" class="hidden mt-1 text-xs font-semibold text-rose-600">
-              Please select an Installation Type.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 2: Mandatory "Device & Location" & Multi-Day Project Log -->
-      <section id="deviceLocationSection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">2</span>
-            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">Device, Location &amp; Multi-Day Job Log</h2>
-          </div>
-          <span class="text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full">
-            Device &amp; Location Required
-          </span>
-        </div>
-
-        <div class="p-5 space-y-4">
-          <!-- Cascading Selector: DC -> Data Hall -> Device Name / Door -->
-          <div id="dcHallDoorPicker" class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 space-y-3">
+          <!-- 4. Device Name / Door Dropdown + Direct Device Name Field -->
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-950">Quick Door / Device Lookup</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-950">4. Device Name / Door</span>
                 <span class="text-[11px] font-semibold text-emerald-800 bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-full">
-                  DC &rarr; Data Hall &rarr; Device Name / Door
+                  DC &rarr; Data Hall &rarr; Installation Type &rarr; Device Name
                 </span>
               </div>
               <button
@@ -319,178 +335,40 @@
               </button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label for="pickerDcSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                  1. DC
-                </label>
-                <select
-                  id="pickerDcSelect"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-                >
-                  <option value="">Select DC...</option>
-                  <option value="DC1 Temp Camera">DC1 Temp Camera</option>
-                  <option value="DC1 TFO">DC1 TFO</option>
-                  <option value="DC2 Temp Camera">DC2 Temp Camera</option>
-                  <option value="DC2 TFO">DC2 TFO</option>
-                  <option value="DC4 Temp Camera">DC4 Temp Camera</option>
-                  <option value="DC4 TFO">DC4 TFO</option>
-                  <option value="DC5 Temp Camera">DC5 Temp Camera</option>
-                  <option value="DC5 TFO">DC5 TFO</option>
-                  <option value="DC6 Temp Camera">DC6 Temp Camera</option>
-                  <option value="DC6 TFO">DC6 TFO</option>
-                  <option value="DC7 Base Build">DC7 Base Build</option>
-                  <option value="DC7 TFO">DC7 TFO</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="pickerDataHallSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                  2. Data Hall
-                </label>
-                <select
-                  id="pickerDataHallSelect"
-                  disabled
-                  class="w-full rounded-xl border border-slate-300 bg-white disabled:bg-slate-100 disabled:text-slate-400 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-                >
-                  <option value="">Select DC first...</option>
-                </select>
-              </div>
-
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="pickerDoorSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                  3. Device Name / Door
+                  Device / Door Schedule Dropdown
                 </label>
                 <select
                   id="pickerDoorSelect"
                   disabled
-                  class="w-full rounded-xl border border-slate-300 bg-white disabled:bg-slate-100 disabled:text-slate-400 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                  class="w-full rounded-xl border border-slate-300 bg-white disabled:bg-slate-100 disabled:text-slate-400 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
                 >
-                  <option value="">Select Data Hall first...</option>
-                </select>
-              </div>
-            </div>
-            <p id="pickerStatusText" class="text-[11px] text-slate-600">
-              Pick a DC, then a Data Hall (such as <span class="font-semibold">FOH</span> under <span class="font-semibold">DC7 Base Build</span>), then pick a Device Name / Door to auto-fill Device Name below.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Device Name -->
-            <div>
-              <label for="deviceNameInput" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
-                Device Name <span class="text-rose-600">*</span>
-              </label>
-              <input
-                type="text"
-                id="deviceNameInput"
-                required
-                placeholder="Enter Device Name"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
-              />
-              <p id="deviceNameError" class="hidden mt-1 text-xs font-semibold text-rose-600">
-                Device Name is required before emailing, copying, or queueing a report.
-              </p>
-            </div>
-
-            <!-- Location -->
-            <div>
-              <label for="locationInput" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
-                Location <span class="text-rose-600">*</span>
-              </label>
-              <input
-                type="text"
-                id="locationInput"
-                required
-                placeholder="Enter Location"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
-              />
-              <p id="locationError" class="hidden mt-1 text-xs font-semibold text-rose-600">
-                Location is required before emailing, copying, or queueing a report.
-              </p>
-            </div>
-          </div>
-
-          <!-- Multi-Day Commercial Tracking Fields (Optional / Phase-aware) -->
-          <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-3.5 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-700">
-                Multi-Day Install Tracking <span class="text-[11px] font-medium normal-case text-slate-500">(Optional for PM / Job Costing)</span>
-              </span>
-              <span class="text-[11px] font-semibold text-slate-500">Helps roll up multi-day progress</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-              <div>
-                <label for="jobRefInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                  DC Selector
-                </label>
-                <select
-                  id="jobRefInput"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-                >
-                  <option value="">Select DC...</option>
-                  <option value="DC1 Temp Camera">DC1 Temp Camera</option>
-                  <option value="DC1 TFO">DC1 TFO</option>
-                  <option value="DC2 Temp Camera">DC2 Temp Camera</option>
-                  <option value="DC2 TFO">DC2 TFO</option>
-                  <option value="DC4 Temp Camera">DC4 Temp Camera</option>
-                  <option value="DC4 TFO">DC4 TFO</option>
-                  <option value="DC5 Temp Camera">DC5 Temp Camera</option>
-                  <option value="DC5 TFO">DC5 TFO</option>
-                  <option value="DC6 Temp Camera">DC6 Temp Camera</option>
-                  <option value="DC6 TFO">DC6 TFO</option>
-                  <option value="DC7 Base Build">DC7 Base Build</option>
-                  <option value="DC7 TFO">DC7 TFO</option>
+                  <option value="">Pick DC, Data Hall &amp; Install Type...</option>
                 </select>
               </div>
 
               <div>
-                <label for="phaseSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                  Install Phase
-                </label>
-                <select
-                  id="phaseSelect"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-                >
-                  <option value="">Select Phase...</option>
-                  <option value="Wire Pull">Wire Pull</option>
-                  <option value="Equipment Install">Equipment Install</option>
-                  <option value="Panel Terminations">Panel Terminations</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="hoursWorkedInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                  Hours Today
+                <label for="deviceNameInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  Device Name <span class="text-rose-600">*</span>
                 </label>
                 <input
-                  type="number"
-                  id="hoursWorkedInput"
-                  min="0"
-                  max="24"
-                  step="0.25"
-                  placeholder="0.0"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                  type="text"
+                  id="deviceNameInput"
+                  required
+                  placeholder="Select from dropdown or enter Device Name"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
                 />
-              </div>
-
-              <div>
-                <label for="blockerSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                  Constraints
-                </label>
-                <select
-                  id="blockerSelect"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-                >
-                  <option value="None - On Track">None - On Track</option>
-                  <option value="Waiting on GC / Drywall / Paint">Waiting on GC / Drywall / Paint</option>
-                  <option value="Waiting on Parts / Materials">Waiting on Parts / Materials</option>
-                  <option value="Access / Escort / Lift Needed">Access / Escort / Lift Needed</option>
-                  <option value="Network / IP / Head-End Pending">Network / IP / Head-End Pending</option>
-                </select>
+                <p id="deviceNameError" class="hidden mt-1 text-xs font-semibold text-rose-600">
+                  Device Name is required before emailing, copying, or queueing a report.
+                </p>
               </div>
             </div>
+
+            <p id="pickerStatusText" class="text-[11px] text-slate-600">
+              Pick a DC, then a Data Hall (such as <span class="font-semibold">FOH</span> under <span class="font-semibold">DC7 Base Build</span>), then Installation Type, then Device Name / Door.
+            </p>
           </div>
 
           <div
@@ -561,6 +439,93 @@
               placeholder="Optional notes, blockers, wire/part details, or multi-day handoff notes..."
               class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
             ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3B: Optional Multi-Day Install Tracking (After Checklist Questions) -->
+      <section id="multiDaySection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-800 text-[11px] font-extrabold uppercase">Optional</span>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">
+              Multi-Day Install Tracking
+            </h2>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-500">Separate optional section for PM &amp; multi-day roll-ups</span>
+        </div>
+
+        <div class="p-5">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label for="jobRefInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Tracking DC
+              </label>
+              <select
+                id="jobRefInput"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+              >
+                <option value="">Select DC...</option>
+                <option value="DC1 Temp Camera">DC1 Temp Camera</option>
+                <option value="DC1 TFO">DC1 TFO</option>
+                <option value="DC2 Temp Camera">DC2 Temp Camera</option>
+                <option value="DC2 TFO">DC2 TFO</option>
+                <option value="DC4 Temp Camera">DC4 Temp Camera</option>
+                <option value="DC4 TFO">DC4 TFO</option>
+                <option value="DC5 Temp Camera">DC5 Temp Camera</option>
+                <option value="DC5 TFO">DC5 TFO</option>
+                <option value="DC6 Temp Camera">DC6 Temp Camera</option>
+                <option value="DC6 TFO">DC6 TFO</option>
+                <option value="DC7 Base Build">DC7 Base Build</option>
+                <option value="DC7 TFO">DC7 TFO</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="phaseSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Install Phase
+              </label>
+              <select
+                id="phaseSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+              >
+                <option value="">Select Phase...</option>
+                <option value="Wire Pull">Wire Pull</option>
+                <option value="Equipment Install">Equipment Install</option>
+                <option value="Panel Terminations">Panel Terminations</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="hoursWorkedInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Hours Today
+              </label>
+              <input
+                type="number"
+                id="hoursWorkedInput"
+                min="0"
+                max="24"
+                step="0.25"
+                placeholder="0.0"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+              />
+            </div>
+
+            <div>
+              <label for="blockerSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Constraints
+              </label>
+              <select
+                id="blockerSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+              >
+                <option value="None - On Track">None - On Track</option>
+                <option value="Waiting on GC / Drywall / Paint">Waiting on GC / Drywall / Paint</option>
+                <option value="Waiting on Parts / Materials">Waiting on Parts / Materials</option>
+                <option value="Access / Escort / Lift Needed">Access / Escort / Lift Needed</option>
+                <option value="Network / IP / Head-End Pending">Network / IP / Head-End Pending</option>
+              </select>
+            </div>
           </div>
         </div>
       </section>
@@ -907,10 +872,10 @@
       autoTime: '',
       reportDate: '',
       dc: '',
+      dataHall: '',
       techName: '',
       installType: '',
       deviceName: '',
-      location: '',
       jobRef: '',
       phase: '',
       hoursWorked: '',
@@ -965,14 +930,14 @@
     const installTypeSelectEl = document.getElementById('installTypeSelect');
     const installTypeErrorEl = document.getElementById('installTypeError');
 
+    const dataHallSelectEl = document.getElementById('dataHallSelect');
+    const dataHallErrorEl = document.getElementById('dataHallError');
     const deviceNameInputEl = document.getElementById('deviceNameInput');
-    const locationInputEl = document.getElementById('locationInput');
     const jobRefInputEl = document.getElementById('jobRefInput');
     const phaseSelectEl = document.getElementById('phaseSelect');
     const hoursWorkedInputEl = document.getElementById('hoursWorkedInput');
     const blockerSelectEl = document.getElementById('blockerSelect');
     const deviceNameErrorEl = document.getElementById('deviceNameError');
-    const locationErrorEl = document.getElementById('locationError');
     const deviceLocationFeedbackEl = document.getElementById('deviceLocationFeedback');
 
     const activeBranchTagEl = document.getElementById('activeBranchTag');
@@ -1170,69 +1135,79 @@
       }
     };
 
-    const pickerDcSelectEl = document.getElementById('pickerDcSelect');
-    const pickerDataHallSelectEl = document.getElementById('pickerDataHallSelect');
     const pickerDoorSelectEl = document.getElementById('pickerDoorSelect');
     const pickerStatusTextEl = document.getElementById('pickerStatusText');
     const clearDoorPickerBtnEl = document.getElementById('clearDoorPickerBtn');
 
     function populateDataHallsForDc(selectedDc, keepCurrent = false) {
-      if (!pickerDataHallSelectEl || !pickerDoorSelectEl) return;
-      const prevHall = keepCurrent ? pickerDataHallSelectEl.value : '';
+      if (!dataHallSelectEl) return;
+      const prevHall = keepCurrent ? (state.dataHall || dataHallSelectEl.value) : '';
       const hallsObj = DC_HALL_DOOR_CATALOG[selectedDc] || {};
       const hallNames = Object.keys(hallsObj);
 
-      pickerDataHallSelectEl.innerHTML = '';
+      dataHallSelectEl.innerHTML = '';
+      state.dataHall = '';
+
       if (!selectedDc) {
-        pickerDataHallSelectEl.disabled = true;
-        pickerDataHallSelectEl.innerHTML = '<option value="">Select DC first...</option>';
-        populateDoorsForHall('', '');
+        dataHallSelectEl.disabled = true;
+        dataHallSelectEl.innerHTML = '<option value="">Select DC first...</option>';
+        populateDoorsForSelection('', '', '');
         return;
       }
 
       if (hallNames.length === 0) {
-        pickerDataHallSelectEl.disabled = true;
-        pickerDataHallSelectEl.innerHTML = '<option value="">No Data Halls configured for this DC</option>';
-        populateDoorsForHall(selectedDc, '');
+        dataHallSelectEl.disabled = true;
+        dataHallSelectEl.innerHTML = '<option value="">No Data Halls listed yet</option>';
+        populateDoorsForSelection(selectedDc, '', state.installType);
         if (pickerStatusTextEl) {
-          pickerStatusTextEl.textContent = `No door schedule loaded yet for ${selectedDc}. Enter Device Name manually below.`;
+          pickerStatusTextEl.textContent = `No Data Halls configured for ${selectedDc}. You can still pick Installation Type and enter Device Name.`;
         }
         return;
       }
 
-      pickerDataHallSelectEl.disabled = false;
+      dataHallSelectEl.disabled = false;
       const placeholder = document.createElement('option');
       placeholder.value = '';
       placeholder.textContent = 'Select Data Hall...';
-      pickerDataHallSelectEl.appendChild(placeholder);
+      dataHallSelectEl.appendChild(placeholder);
 
       hallNames.forEach((hall) => {
         const opt = document.createElement('option');
         opt.value = hall;
         opt.textContent = hall;
-        pickerDataHallSelectEl.appendChild(opt);
+        dataHallSelectEl.appendChild(opt);
       });
 
       if (prevHall && hallNames.includes(prevHall)) {
-        pickerDataHallSelectEl.value = prevHall;
-        populateDoorsForHall(selectedDc, prevHall, true);
+        dataHallSelectEl.value = prevHall;
+        state.dataHall = prevHall;
+        populateDoorsForSelection(selectedDc, prevHall, state.installType, true);
       } else {
-        populateDoorsForHall(selectedDc, '');
+        populateDoorsForSelection(selectedDc, '', state.installType);
         if (pickerStatusTextEl) {
-          pickerStatusTextEl.textContent = `Select a Data Hall for ${selectedDc}.`;
+          pickerStatusTextEl.textContent = `Select a Data Hall for ${selectedDc}, then Installation Type.`;
         }
       }
     }
 
-    function populateDoorsForHall(selectedDc, selectedHall, keepCurrent = false) {
+    function populateDoorsForSelection(selectedDc, selectedHall, selectedInstallType, keepCurrent = false) {
       if (!pickerDoorSelectEl) return;
       const prevDoorIdx = keepCurrent ? pickerDoorSelectEl.value : '';
       const doors = (DC_HALL_DOOR_CATALOG[selectedDc] && DC_HALL_DOOR_CATALOG[selectedDc][selectedHall]) || [];
 
       pickerDoorSelectEl.innerHTML = '';
-      if (!selectedHall || doors.length === 0) {
+      if (!selectedDc || !selectedHall || !selectedInstallType) {
         pickerDoorSelectEl.disabled = true;
-        pickerDoorSelectEl.innerHTML = '<option value="">Select Data Hall first...</option>';
+        pickerDoorSelectEl.innerHTML = '<option value="">Pick DC, Data Hall &amp; Install Type...</option>';
+        return;
+      }
+
+      if (doors.length === 0) {
+        pickerDoorSelectEl.disabled = true;
+        pickerDoorSelectEl.innerHTML = '<option value="">No preset devices (type Device Name)</option>';
+        if (pickerStatusTextEl) {
+          pickerStatusTextEl.textContent = `No preset device list for ${selectedDc} / ${selectedHall} / ${selectedInstallType}. Enter Device Name directly.`;
+        }
         return;
       }
 
@@ -1252,11 +1227,15 @@
       if (prevDoorIdx !== '' && doors[Number(prevDoorIdx)]) {
         pickerDoorSelectEl.value = prevDoorIdx;
       }
+
+      if (pickerStatusTextEl) {
+        pickerStatusTextEl.textContent = `Select a Device Name / Door for ${selectedDc} - ${selectedHall} (${selectedInstallType}).`;
+      }
     }
 
     function applyPickedDoor() {
-      const dc = pickerDcSelectEl ? pickerDcSelectEl.value : '';
-      const hall = pickerDataHallSelectEl ? pickerDataHallSelectEl.value : '';
+      const dc = state.dc || (dcSelectEl ? dcSelectEl.value : '');
+      const hall = state.dataHall || (dataHallSelectEl ? dataHallSelectEl.value : '');
       const doorIdxRaw = pickerDoorSelectEl ? pickerDoorSelectEl.value : '';
       const doors = (DC_HALL_DOOR_CATALOG[dc] && DC_HALL_DOOR_CATALOG[dc][hall]) || [];
       const chosen = doorIdxRaw !== '' ? doors[Number(doorIdxRaw)] : null;
@@ -1265,10 +1244,6 @@
       state.deviceName = chosen.door;
       if (deviceNameInputEl) {
         deviceNameInputEl.value = chosen.door;
-      }
-      if (!state.dc && dc && dcSelectEl) {
-        state.dc = dc;
-        dcSelectEl.value = dc;
       }
       if (!state.jobRef && dc && jobRefInputEl) {
         state.jobRef = dc;
@@ -1285,10 +1260,12 @@
     }
 
     function clearDoorPicker() {
-      if (pickerDcSelectEl) pickerDcSelectEl.value = '';
-      populateDataHallsForDc('', false);
+      if (pickerDoorSelectEl) {
+        pickerDoorSelectEl.value = '';
+        pickerDoorSelectEl.disabled = true;
+      }
       if (pickerStatusTextEl) {
-        pickerStatusTextEl.textContent = 'Pick a DC, then a Data Hall (such as FOH under DC7 Base Build), then pick a Device Name / Door to auto-fill Device Name below.';
+        pickerStatusTextEl.textContent = 'Pick a DC, then a Data Hall (such as FOH under DC7 Base Build), then Installation Type, then Device Name / Door.';
       }
     }
 
@@ -1439,10 +1416,10 @@
       clearSavedDraftStorage();
       state.recipientEmail = DEFAULT_RECIPIENT_EMAIL;
       state.dc = '';
+      state.dataHall = '';
       state.techName = '';
       state.installType = '';
       state.deviceName = '';
-      state.location = '';
       state.jobRef = '';
       state.phase = '';
       state.hoursWorked = '';
@@ -1453,11 +1430,11 @@
 
       if (recipientEmailEl) recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
       if (dcSelectEl) dcSelectEl.selectedIndex = 0;
-      clearDoorPicker();
+      populateDataHallsForDc('', false);
       if (techSelectEl) techSelectEl.selectedIndex = 0;
       if (installTypeSelectEl) installTypeSelectEl.selectedIndex = 0;
+      populateDoorsForSelection('', '', '', false);
       if (deviceNameInputEl) deviceNameInputEl.value = '';
-      if (locationInputEl) locationInputEl.value = '';
       if (jobRefInputEl) jobRefInputEl.selectedIndex = 0;
       if (phaseSelectEl) phaseSelectEl.selectedIndex = 0;
       if (hoursWorkedInputEl) hoursWorkedInputEl.value = '';
@@ -1712,10 +1689,10 @@
     function syncValidationFeedback(showErrors = false) {
       const emailValid = isValidEmail(state.recipientEmail);
       const dcMissing = !state.dc;
+      const dataHallMissing = !state.dataHall;
       const techMissing = !state.techName;
       const installTypeMissing = !state.installType;
       const deviceMissing = !(state.deviceName || '').trim();
-      const locationMissing = !(state.location || '').trim();
       const unansweredQuestions = getUnansweredQuestions();
 
       const errorClasses = ['border-rose-500', 'ring-2', 'ring-rose-200'];
@@ -1737,6 +1714,14 @@
       } else if (!dcMissing) {
         dcSelectEl.classList.remove(...errorClasses);
         dcErrorEl.classList.add('hidden');
+      }
+
+      if (showErrors && dataHallMissing && dataHallSelectEl && dataHallErrorEl) {
+        dataHallSelectEl.classList.add(...errorClasses);
+        dataHallErrorEl.classList.remove('hidden');
+      } else if (!dataHallMissing && dataHallSelectEl && dataHallErrorEl) {
+        dataHallSelectEl.classList.remove(...errorClasses);
+        dataHallErrorEl.classList.add('hidden');
       }
 
       if (showErrors && techMissing) {
@@ -1763,21 +1748,13 @@
         deviceNameErrorEl.classList.add('hidden');
       }
 
-      if (showErrors && locationMissing) {
-        locationInputEl.classList.add(...errorClasses);
-        locationErrorEl.classList.remove('hidden');
-      } else if (!locationMissing) {
-        locationInputEl.classList.remove(...errorClasses);
-        locationErrorEl.classList.add('hidden');
-      }
-
-      if (showErrors && (deviceMissing || locationMissing)) {
+      if (showErrors && (dataHallMissing || deviceMissing)) {
         const missingDevLoc = [];
+        if (dataHallMissing) missingDevLoc.push('Data Hall');
         if (deviceMissing) missingDevLoc.push('Device Name');
-        if (locationMissing) missingDevLoc.push('Location');
-        deviceLocationFeedbackEl.textContent = `Required field missing: please enter ${missingDevLoc.join(' and ')} in Device & Location.`;
+        deviceLocationFeedbackEl.textContent = `Required field missing: please select/enter ${missingDevLoc.join(' and ')}.`;
         deviceLocationFeedbackEl.classList.remove('hidden');
-      } else if (!deviceMissing && !locationMissing) {
+      } else if (!dataHallMissing && !deviceMissing) {
         deviceLocationFeedbackEl.classList.add('hidden');
       }
 
@@ -1803,8 +1780,12 @@
         if (!firstInvalid) firstInvalid = recipientEmailEl;
       }
       if (!state.dc) {
-        missing.push('DC Selector');
+        missing.push('DC');
         if (!firstInvalid) firstInvalid = dcSelectEl;
+      }
+      if (!state.dataHall) {
+        missing.push('Data Hall');
+        if (!firstInvalid) firstInvalid = dataHallSelectEl;
       }
       if (!state.techName) {
         missing.push('Tech Name');
@@ -1817,10 +1798,6 @@
       if (!(state.deviceName || '').trim()) {
         missing.push('Device Name');
         if (!firstInvalid) firstInvalid = deviceNameInputEl;
-      }
-      if (!(state.location || '').trim()) {
-        missing.push('Location');
-        if (!firstInvalid) firstInvalid = locationInputEl;
       }
 
       const unansweredQuestions = getUnansweredQuestions();
@@ -1852,10 +1829,10 @@
     function buildReport() {
       const to = resolveEmail(state.recipientEmail) || '[Required]';
       const dc = state.dc || '[Not Selected]';
+      const dataHall = state.dataHall || '[Not Selected]';
       const techName = state.techName || '[Not Selected]';
       const installType = state.installType || '[Not Selected]';
       const deviceName = (state.deviceName || '').trim() || '[Required]';
-      const location = (state.location || '').trim() || '[Required]';
       const jobRef = (state.jobRef || '').trim();
       const phase = state.phase || '';
       const hoursVal = parseHours(state.hoursWorked);
@@ -1871,9 +1848,9 @@
       const subjectParts = [
         '[Lead Tech Daily Field Checklist]',
         dc,
+        dataHall,
         installType,
-        (state.deviceName || '').trim() || 'Device',
-        (state.location || '').trim() || 'Location'
+        (state.deviceName || '').trim() || 'Device'
       ];
       if (jobRef) subjectParts.push(jobRef);
       subjectParts.push(state.completed ? 'Completed' : 'Not Completed');
@@ -1886,11 +1863,11 @@
         `Recipient Email:   ${to}`,
         `Report Date:       ${reportDate}`,
         `Auto Time:         ${autoTime}`,
-        `DC Selector:       ${dc}`,
-        `Tech Name:         ${techName}`,
+        `DC:                ${dc}`,
+        `Data Hall:         ${dataHall}`,
         `Installation Type: ${installType}`,
         `Device Name:       ${deviceName}`,
-        `Location:          ${location}`
+        `Tech Name:         ${techName}`
       ];
 
       if (jobRef) lines.push(`Tracking DC:       ${jobRef}`);
@@ -1939,14 +1916,18 @@
     // =========================================================================
     // Email, Copy & Offline Queue Actions
     // =========================================================================
-    function buildProviderEmailUrl(provider, toAddr, subject, body) {
+    function buildNativeAppEmailUrl(provider, toAddr, subject, body) {
       const to = resolveEmail(toAddr);
       const subj = subject || '';
       const msg = body || '';
-      if (provider === 'gmail') {
-        return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+      const mailtoUrl = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+      if (provider === 'outlook') {
+        return `ms-outlook://compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
       }
-      return `https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+      if (provider === 'gmail') {
+        return `googlegmail:///co?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+      }
+      return mailtoUrl;
     }
 
     let lastEmailOpenTimestamp = 0;
@@ -1957,10 +1938,23 @@
       }
       lastEmailOpenTimestamp = now;
 
-      const url = buildProviderEmailUrl(provider, toAddr, subject, body);
-      const win = window.open(url, '_blank');
-      if (!win) {
-        window.location.href = url;
+      const mailtoUrl = `mailto:${encodeURIComponent(resolveEmail(toAddr))}?subject=${encodeURIComponent(subject || '')}&body=${encodeURIComponent(body || '')}`;
+      const appUrl = buildNativeAppEmailUrl(provider, toAddr, subject, body);
+
+      // Sync directly with installed/native mail app via protocol link instead of opening a web browser tab
+      const trigger = document.createElement('a');
+      trigger.href = appUrl;
+      trigger.style.display = 'none';
+      document.body.appendChild(trigger);
+      trigger.click();
+      document.body.removeChild(trigger);
+
+      if (appUrl !== mailtoUrl) {
+        setTimeout(() => {
+          if (document.hasFocus()) {
+            window.location.href = mailtoUrl;
+          }
+        }, 450);
       }
     }
 
@@ -1970,10 +1964,10 @@
       state.reportDate = todayISO;
       state.recipientEmail = DEFAULT_RECIPIENT_EMAIL;
       state.dc = '';
+      state.dataHall = '';
       state.techName = '';
       state.installType = '';
       state.deviceName = '';
-      state.location = '';
       state.jobRef = '';
       state.phase = '';
       state.hoursWorked = '';
@@ -1986,10 +1980,11 @@
       if (reportDateEl) reportDateEl.value = todayISO;
       if (recipientEmailEl) recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
       if (dcSelectEl) dcSelectEl.selectedIndex = 0;
+      populateDataHallsForDc('', false);
       if (techSelectEl) techSelectEl.selectedIndex = 0;
       if (installTypeSelectEl) installTypeSelectEl.selectedIndex = 0;
+      populateDoorsForSelection('', '', '', false);
       if (deviceNameInputEl) deviceNameInputEl.value = '';
-      if (locationInputEl) locationInputEl.value = '';
       if (jobRefInputEl) jobRefInputEl.selectedIndex = 0;
       if (phaseSelectEl) phaseSelectEl.selectedIndex = 0;
       if (hoursWorkedInputEl) hoursWorkedInputEl.value = '';
@@ -2448,27 +2443,13 @@ ${entry.body}`;
         updateReportPreview();
       });
 
-      if (pickerDcSelectEl) {
-        pickerDcSelectEl.addEventListener('change', (e) => {
-          const val = e.target.value;
-          if (val) {
-            state.dc = val;
-            if (dcSelectEl) dcSelectEl.value = val;
-          }
-          populateDataHallsForDc(val, false);
+      if (dataHallSelectEl) {
+        dataHallSelectEl.addEventListener('change', (e) => {
+          state.dataHall = e.target.value;
+          populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
           syncValidationFeedback(state.showValidationErrors);
           saveDraft();
           updateReportPreview();
-        });
-      }
-
-      if (pickerDataHallSelectEl) {
-        pickerDataHallSelectEl.addEventListener('change', (e) => {
-          const dcVal = pickerDcSelectEl ? pickerDcSelectEl.value : '';
-          populateDoorsForHall(dcVal, e.target.value, false);
-          if (e.target.value && pickerStatusTextEl) {
-            pickerStatusTextEl.textContent = `Select a Device Name / Door in ${dcVal} - ${e.target.value}.`;
-          }
         });
       }
 
@@ -2482,10 +2463,8 @@ ${entry.body}`;
 
       dcSelectEl.addEventListener('change', (e) => {
         state.dc = e.target.value;
-        if (pickerDcSelectEl && pickerDcSelectEl.value !== state.dc) {
-          pickerDcSelectEl.value = state.dc;
-          populateDataHallsForDc(state.dc, false);
-        }
+        populateDataHallsForDc(state.dc, false);
+        populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
         syncValidationFeedback(state.showValidationErrors);
         saveDraft();
         updateReportPreview();
@@ -2507,6 +2486,7 @@ ${entry.body}`;
           freshAnswers[item.id] = null;
         });
         state.answers = freshAnswers;
+        populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
         syncValidationFeedback(false);
         saveDraft();
         renderQuestions();
@@ -2524,20 +2504,6 @@ ${entry.body}`;
         if (!(state.deviceName || '').trim()) {
           deviceNameErrorEl.classList.remove('hidden');
           deviceNameInputEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
-        }
-      });
-
-      locationInputEl.addEventListener('input', (e) => {
-        state.location = e.target.value;
-        syncValidationFeedback(state.showValidationErrors);
-        saveDraft();
-        updateReportPreview();
-      });
-
-      locationInputEl.addEventListener('blur', () => {
-        if (!(state.location || '').trim()) {
-          locationErrorEl.classList.remove('hidden');
-          locationInputEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
         }
       });
 
