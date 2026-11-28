@@ -983,15 +983,21 @@
     // =========================================================================
     // Utility Helpers
     // =========================================================================
-    function isMobileDevice() {
-      if (typeof navigator === 'undefined' || typeof window === 'undefined') return false;
+    function getDevicePlatform() {
+      if (typeof navigator === 'undefined' || typeof window === 'undefined') return 'desktop';
       const ua = navigator.userAgent || navigator.vendor || '';
-      const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+      if (/Android/i.test(ua)) return 'android';
+      if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+      const isMobileUA = /webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua);
       const isSmallTouchScreen =
         window.matchMedia &&
         window.matchMedia('(max-width: 768px)').matches &&
         (('ontouchstart' in window) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0));
-      return Boolean(isMobileUA || isSmallTouchScreen);
+      return (isMobileUA || isSmallTouchScreen) ? 'mobile_other' : 'desktop';
+    }
+
+    function isMobileDevice() {
+      return getDevicePlatform() !== 'desktop';
     }
 
     function getTodayISO() {
@@ -1937,12 +1943,28 @@
     }
 
     function buildMobileAppUrl(provider, toAddr, subject, body) {
+      const platform = getDevicePlatform();
       const encTo = encodeURIComponent(resolveEmail(toAddr));
       const encSub = encodeURIComponent(subject || '');
       const encBody = encodeURIComponent(body || '');
-      const mailtoUrl = `mailto:${encTo}?subject=${encSub}&body=${encBody}`;
+      const mailtoQuery = `${encTo}?subject=${encSub}&body=${encBody}`;
+      const mailtoUrl = `mailto:${mailtoQuery}`;
+
+      if (platform === 'android') {
+        if (provider === 'outlook') {
+          // Targets Microsoft Outlook directly on Android even when Gmail is default
+          const intentUrl = `intent:${mailtoQuery}#Intent;scheme=mailto;package=com.microsoft.office.outlook;S.browser_fallback_url=${encodeURIComponent(mailtoUrl)};end`;
+          return { primary: intentUrl, fallback: mailtoUrl };
+        }
+        if (provider === 'gmail') {
+          // Targets Gmail directly on Android even when another mail app is default
+          const intentUrl = `intent:${mailtoQuery}#Intent;scheme=mailto;package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(mailtoUrl)};end`;
+          return { primary: intentUrl, fallback: mailtoUrl };
+        }
+      }
+
       if (provider === 'outlook') {
-        // Use standard mailto: on mobile so Outlook Mobile opens cleanly without "Redirect failed"
+        // iOS / non-Android mobile: use standard mailto: to avoid Outlook's "Redirect failed" error
         return { primary: mailtoUrl, fallback: mailtoUrl };
       }
       if (provider === 'gmail') {
