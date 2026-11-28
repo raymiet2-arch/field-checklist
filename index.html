@@ -135,29 +135,26 @@
         </div>
 
         <div class="p-5 space-y-5">
-          <!-- Recipient Email (Required) -->
+          <!-- Recipient Email (Baked-In) -->
           <div>
             <div class="flex items-center justify-between gap-2 mb-1.5">
               <label for="recipientEmail" class="block text-xs font-bold uppercase tracking-wide text-slate-600">
-                Recipient Email <span class="text-rose-600">*</span>
+                Recipient Email
               </label>
-              <span class="text-[11px] font-semibold text-slate-500">
-                Required &bull; Saved in localStorage
+              <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                Fixed Destination
               </span>
             </div>
             <input
               type="email"
               id="recipientEmail"
-              value=""
-              required
-              placeholder="Enter recipient email address..."
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
+              value="Eelowvoltage@gmail.com"
+              readonly
+              class="w-full rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2.5 text-sm font-bold text-slate-800 cursor-not-allowed focus:outline-none"
             />
-            <p id="recipientEmailError" class="hidden mt-1 text-xs font-semibold text-rose-600">
-              Please enter a valid recipient email address before emailing, copying, or queueing a report.
-            </p>
+            <p id="recipientEmailError" class="hidden mt-1 text-xs font-semibold text-rose-600"></p>
             <p class="text-[11px] text-slate-500 mt-1.5">
-              Enter the email address to send to. Your entry is saved automatically in <code class="text-slate-700">localStorage</code> and used for <code class="text-slate-700">mailto:</code> and reports.
+              All field reports are automatically addressed to <code class="text-slate-700 font-semibold">Eelowvoltage@gmail.com</code>.
             </p>
           </div>
 
@@ -717,7 +714,7 @@
     // =========================================================================
     // Storage Keys & Recipient Configuration
     // =========================================================================
-    const DEFAULT_RECIPIENT_EMAIL = '';
+    const DEFAULT_RECIPIENT_EMAIL = 'Eelowvoltage@gmail.com';
     const STORAGE_KEY_EMAIL = 'lead_tech_checklist_recipient_email_v1';
     const STORAGE_KEY_DRAFT = 'lead_tech_checklist_draft_v2';
     const STORAGE_KEY_QUEUE = 'lead_tech_checklist_queue_v2';
@@ -919,7 +916,8 @@
     }
 
     function resolveEmail(value) {
-      return typeof value === 'string' ? value.trim() : '';
+      const trimmed = typeof value === 'string' ? value.trim() : '';
+      return trimmed || DEFAULT_RECIPIENT_EMAIL;
     }
 
     function isValidEmail(value) {
@@ -1080,7 +1078,7 @@
 
     function loadDraft() {
       clearSavedDraftStorage();
-      state.recipientEmail = '';
+      state.recipientEmail = DEFAULT_RECIPIENT_EMAIL;
       state.dc = '';
       state.techName = '';
       state.installType = '';
@@ -1094,7 +1092,7 @@
       state.notes = '';
       state.answers = {};
 
-      if (recipientEmailEl) recipientEmailEl.value = '';
+      if (recipientEmailEl) recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
       if (dcSelectEl) dcSelectEl.selectedIndex = 0;
       if (techSelectEl) techSelectEl.selectedIndex = 0;
       if (installTypeSelectEl) installTypeSelectEl.selectedIndex = 0;
@@ -1603,7 +1601,7 @@
       clearSavedDraftStorage();
       const todayISO = getTodayISO();
       state.reportDate = todayISO;
-      state.recipientEmail = '';
+      state.recipientEmail = DEFAULT_RECIPIENT_EMAIL;
       state.dc = '';
       state.techName = '';
       state.installType = '';
@@ -1619,7 +1617,7 @@
       state.showValidationErrors = false;
 
       if (reportDateEl) reportDateEl.value = todayISO;
-      if (recipientEmailEl) recipientEmailEl.value = '';
+      if (recipientEmailEl) recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
       if (dcSelectEl) dcSelectEl.selectedIndex = 0;
       if (techSelectEl) techSelectEl.selectedIndex = 0;
       if (installTypeSelectEl) installTypeSelectEl.selectedIndex = 0;
