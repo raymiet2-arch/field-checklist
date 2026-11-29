@@ -868,13 +868,16 @@
     // =========================================================================
     const CHECKLIST_QUESTIONS = {
       'Access Wire Pull': [
-        { id: 'awp_1', label: 'Is string in pathway?', options: ['Yes', 'No'] }
+        { id: 'awp_1', label: 'Is string in pathway?', options: ['Yes', 'No'] },
+        { id: 'awp_2', label: 'Is the wire left in the Overhead J-box or ran down to the equipment locations?', options: ['Overhead J-box', 'Equipment Locations'] }
       ],
       'ADO Wire Pull': [
-        { id: 'ado_1', label: 'Is string in pathway?', options: ['Yes', 'No'] }
+        { id: 'ado_1', label: 'Is string in pathway?', options: ['Yes', 'No'] },
+        { id: 'ado_2', label: 'Is the wire left in the Overhead J-box or ran down to the equipment locations?', options: ['Overhead J-box', 'Equipment Locations'] }
       ],
       'Security Rack Wire Pull': [
-        { id: 'srwp_1', label: 'Is string in pathway?', options: ['Yes', 'No'] }
+        { id: 'srwp_1', label: 'Is string in pathway?', options: ['Yes', 'No'] },
+        { id: 'srwp_2', label: 'Is the wire left in the Overhead J-box or ran down to the equipment locations?', options: ['Overhead J-box', 'Equipment Locations'] }
       ],
       'Door': [
         { id: 'door_1', label: 'Is drywall installed?', options: ['Yes', 'No'] },
@@ -1828,7 +1831,8 @@
       return (
         state.installType === 'Door' ||
         state.installType === 'Access Wire Pull' ||
-        state.installType === 'ADO Wire Pull'
+        state.installType === 'ADO Wire Pull' ||
+        state.installType === 'Intercom'
       );
     }
 
