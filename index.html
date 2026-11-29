@@ -1,4 +1,888 @@
-'1200': [
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empire Data Tech Helper</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-emerald-400 selection:text-slate-950">
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Landing Portal -->
+  <section id="landingPortal" class="min-h-screen flex flex-col justify-between px-4 py-8 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-black text-lg">
+          ED
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Empire Data Tech Helper</h1>
+          <p class="text-xs text-slate-400">Field Checklists, Help Escalation &amp; PM Summary</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div id="connectivityPill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border transition bg-emerald-950/80 text-emerald-300 border-emerald-700/70">
+          <span id="connectivityDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="connectivityLabel">Online</span>
+        </div>
+        <span id="liveClockBadge" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 tabular-nums">
+          Clock: --:--:--
+        </span>
+      </div>
+    </header>
+
+    <main class="my-auto py-10 space-y-8">
+      <div class="max-w-2xl space-y-2">
+        <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+          Field Operations Portal
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white">
+          Select a workspace module
+        </h2>
+        <p class="text-sm sm:text-base text-slate-400">
+          Log daily data center installation checklists, queue reports offline, request technical help, or review PM summaries.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <button id="landingBtnNeedHelp" type="button" class="text-left group rounded-2xl border border-slate-800 bg-slate-900/80 hover:bg-slate-900 hover:border-amber-500/50 p-6 transition cursor-pointer flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              Open Access
+            </div>
+            <h3 class="text-lg font-extrabold text-white group-hover:text-amber-300 transition">Need Help</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Escalate field blockers, wiring questions, or hardware issues via Gmail or Outlook.
+            </p>
+          </div>
+          <span class="text-xs font-bold text-amber-400">Open Help Form &rarr;</span>
+        </button>
+
+        <button id="landingBtnStatusReport" type="button" class="text-left group rounded-2xl border border-slate-800 bg-slate-900/80 hover:bg-slate-900 hover:border-emerald-500/50 p-6 transition cursor-pointer flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              Field Checklist
+            </div>
+            <h3 class="text-lg font-extrabold text-white group-hover:text-emerald-300 transition">Daily Status Report</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Complete door or camera checklists, track hours and constraints, and queue reports offline.
+            </p>
+          </div>
+          <span class="text-xs font-bold text-emerald-400">Launch Checklist &rarr;</span>
+        </button>
+
+        <button id="landingBtnPmSummary" type="button" class="text-left group rounded-2xl border border-slate-800 bg-slate-900/80 hover:bg-slate-900 hover:border-sky-500/50 p-6 transition cursor-pointer flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+              PM View
+            </div>
+            <h3 class="text-lg font-extrabold text-white group-hover:text-sky-300 transition">PM Summary</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Filter queued field reports by DC, technician, or status and review total logged hours.
+            </p>
+          </div>
+          <span class="text-xs font-bold text-sky-400">Open PM Summary &rarr;</span>
+        </button>
+      </div>
+    </main>
+
+    <footer class="border-t border-slate-800/80 pt-4 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
+      <span>Local drafts &amp; offline queue stored in browser localStorage.</span>
+      <span>Empire Low-Voltage Operations</span>
+    </footer>
+  </section>
+
+  <!-- App Header (Hidden until entering workspace) -->
+  <header id="appHeader" class="hidden sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button id="headerHomeBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer">
+          Portal
+        </button>
+        <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800" role="tablist">
+          <button id="tabHelpBtn" type="button" role="tab" aria-selected="false" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+            Need Help
+          </button>
+          <button id="tabFieldFormBtn" type="button" role="tab" aria-selected="true" class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer">
+            Field Checklist
+          </button>
+          <button id="tabPmSummaryBtn" type="button" role="tab" aria-selected="false" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+            PM Summary
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="headerQueueBadgeBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+          <span>Queue:</span>
+          <span id="headerQueueCount" class="text-emerald-400 tabular-nums">0</span>
+        </button>
+        <button id="backToLandingBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+          Exit
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <main id="appMainContent" class="hidden max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- Reconnect Banner -->
+    <div id="reconnectBanner" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-950/70 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-emerald-200">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="reconnectMessage">Connection restored. Queued report(s) ready.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="bannerOpenEmailBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer">
+          View Queue
+        </button>
+        <button id="dismissReconnectBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-emerald-300 hover:text-white transition cursor-pointer">
+          Dismiss
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: FIELD CHECKLIST                                              -->
+    <!-- ===================================================================== -->
+    <section id="fieldChecklistView" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column: Form & Checklist -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Report Metadata & Assignment -->
+          <div class="bg-white text-slate-900 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Report Details &amp; Location</h2>
+                <p class="text-xs text-slate-500">Select data center, hall, installation type, and device.</p>
+              </div>
+              <span id="draftSaveBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                Draft ready
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="recipientEmail" class="block text-xs font-bold text-slate-700 mb-1">Recipient Email</label>
+                <input id="recipientEmail" type="email" readonly class="w-full rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-xs sm:text-sm text-slate-700 font-medium" />
+              </div>
+
+              <div>
+                <label for="reportDate" class="block text-xs font-bold text-slate-700 mb-1">Report Date</label>
+                <input id="reportDate" type="date" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+
+              <div>
+                <label for="autoTimeDisplay" class="block text-xs font-bold text-slate-700 mb-1">Auto Timestamp</label>
+                <div class="flex items-center gap-2">
+                  <input id="autoTimeDisplay" type="text" readonly class="w-full rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-xs text-slate-700 tabular-nums" />
+                  <button id="refreshTimestampBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition shrink-0 cursor-pointer">
+                    Refresh
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label for="techSelect" class="block text-xs font-bold text-slate-700 mb-1">
+                  Tech Name <span class="text-rose-600">*</span>
+                </label>
+                <select id="techSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="">Select Lead / Tech...</option>
+                  <option value="Raymie Telena">Raymie Telena</option>
+                  <option value="Andrew Fitzlaff">Andrew Fitzlaff</option>
+                  <option value="Tyler">Tyler</option>
+                  <option value="Doug">Doug</option>
+                </select>
+                <p id="techError" class="hidden mt-1 text-xs font-semibold text-rose-600">Tech Name is required.</p>
+              </div>
+
+              <div>
+                <label for="dcSelect" class="block text-xs font-bold text-slate-700 mb-1">
+                  Data Center (DC) <span class="text-rose-600">*</span>
+                </label>
+                <select id="dcSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="">Select DC...</option>
+                  <option value="DC7 Base Build">DC7 Base Build</option>
+                </select>
+                <p id="dcError" class="hidden mt-1 text-xs font-semibold text-rose-600">DC is required.</p>
+              </div>
+
+              <div>
+                <label for="dataHallSelect" class="block text-xs font-bold text-slate-700 mb-1">
+                  Data Hall <span class="text-rose-600">*</span>
+                </label>
+                <select id="dataHallSelect" disabled class="w-full rounded-xl border border-slate-300 bg-white disabled:bg-slate-100 px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="">Select DC first...</option>
+                </select>
+                <p id="dataHallError" class="hidden mt-1 text-xs font-semibold text-rose-600">Data Hall is required.</p>
+              </div>
+
+              <div class="sm:col-span-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <label for="installTypeSelect" class="block text-xs font-bold text-slate-700">
+                    Installation Type <span class="text-rose-600">*</span>
+                  </label>
+                  <span id="cameraRequiredBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                    Door Required &bull; Camera Optional
+                  </span>
+                </div>
+                <select id="installTypeSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="">Select Installation Type...</option>
+                  <option value="Access Control">Access Control</option>
+                  <option value="Intrusion / Alarm">Intrusion / Alarm</option>
+                  <option value="Camera">Camera</option>
+                </select>
+                <p id="installTypeError" class="hidden mt-1 text-xs font-semibold text-rose-600">Installation Type is required.</p>
+              </div>
+            </div>
+
+            <!-- Door & Camera Identification -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="pickerDoorSelect" class="text-xs font-bold text-slate-800">
+                    Door Catalog Picker <span id="deviceNameReqStar" class="text-rose-600">*</span>
+                    <span id="deviceNameOptTag" class="hidden text-slate-400 font-normal">(Optional)</span>
+                  </label>
+                  <button id="clearDoorPickerBtn" type="button" class="text-xs font-bold text-slate-600 hover:text-slate-900 underline cursor-pointer">
+                    Clear Door
+                  </button>
+                </div>
+                <select id="pickerDoorSelect" disabled class="w-full rounded-xl border border-slate-300 bg-white disabled:bg-slate-100 px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="">Pick DC, Data Hall &amp; Install Type...</option>
+                </select>
+                <input id="deviceNameInput" type="text" placeholder="Door Name (auto-filled from picker or type manually)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <p id="deviceNameError" class="hidden text-xs font-semibold text-rose-600">Door Name is required.</p>
+                <p id="pickerStatusText" class="hidden text-xs text-slate-500"></p>
+              </div>
+
+              <div id="cameraNamesSubsection" class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2 transition">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="cameraNameSelect" class="text-xs font-bold text-slate-800">
+                    Camera Name <span id="cameraNameReqStar" class="hidden text-rose-600">*</span>
+                  </label>
+                  <span id="cameraSubBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                    Optional
+                  </span>
+                </div>
+                <select id="cameraNameSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="">Select or type Camera Name...</option>
+                </select>
+                <input id="cameraNameInput" type="text" placeholder="Or enter Camera ID / Name manually" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <p id="cameraNameError" class="hidden text-xs font-semibold text-rose-600">Camera Name is required for Camera installations.</p>
+              </div>
+
+              <p id="deviceLocationFeedback" class="hidden text-xs font-bold text-rose-600"></p>
+            </div>
+
+            <!-- Multi-Day Install Tracking -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3">
+              <div class="text-xs font-extrabold uppercase tracking-wide text-slate-700">Multi-Day Install Tracking</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="jobRefInput" class="block text-xs font-bold text-slate-700 mb-1">Tracking DC / Job Ref</label>
+                  <input id="jobRefInput" type="text" placeholder="e.g., DC7-TFO1" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+
+                <div>
+                  <label for="phaseSelect" class="block text-xs font-bold text-slate-700 mb-1">Install Phase</label>
+                  <select id="phaseSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <option value="">Select Phase...</option>
+                    <option value="Rough-In / Conduit">Rough-In / Conduit</option>
+                    <option value="Cable Pull">Cable Pull</option>
+                    <option value="Device Mount & Termination">Device Mount &amp; Termination</option>
+                    <option value="Programming & Testing">Programming &amp; Testing</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="hoursWorkedInput" class="block text-xs font-bold text-slate-700 mb-1">Hours Today</label>
+                  <input id="hoursWorkedInput" type="number" step="0.5" min="0" max="24" placeholder="e.g., 8.0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+
+                <div>
+                  <label for="blockerSelect" class="block text-xs font-bold text-slate-700 mb-1">Constraints / Blockers</label>
+                  <select id="blockerSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <option value="None - On Track">None - On Track</option>
+                    <option value="Waiting on GC / Drywall / Ceiling">Waiting on GC / Drywall / Ceiling</option>
+                    <option value="Waiting on Power / Network">Waiting on Power / Network</option>
+                    <option value="Material / Hardware Shortage">Material / Hardware Shortage</option>
+                    <option value="Access / Escort Delay">Access / Escort Delay</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Checklist Questions -->
+          <div class="bg-white text-slate-900 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Readiness Checklist</h2>
+                  <span id="activeBranchTag" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-emerald-400"></span>
+                  <span id="branchRequiredBadge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-200">
+                    All items required
+                  </span>
+                </div>
+                <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
+                  <span id="completionText" class="tabular-nums">0% (0/0 Ready)</span>
+                  <div class="w-28 h-2 rounded-full bg-slate-200 overflow-hidden">
+                    <div id="completionBar" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <button id="completedToggleBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-100">
+                <span id="completedCheckBox" class="w-4 h-4 rounded border border-slate-400 flex items-center justify-center text-[11px] leading-none bg-white text-transparent">&#10003;</span>
+                <span>Mark Completed</span>
+              </button>
+            </div>
+
+            <p id="questionsValidationFeedback" class="hidden text-xs font-bold text-rose-600"></p>
+
+            <div id="emptyQuestionsState" class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-xs sm:text-sm text-slate-500">
+              Select an <strong>Installation Type</strong> above to load its checklist items.
+            </div>
+
+            <div id="questionsContainer" class="hidden space-y-3"></div>
+
+            <div class="pt-2">
+              <label for="notesInput" class="block text-xs font-bold text-slate-700 mb-1">Field Notes</label>
+              <textarea id="notesInput" rows="3" placeholder="Add termination details, cable labels, punchlist notes, or site observations..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Report Preview & Actions -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white text-slate-900 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4 sticky top-20">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Report Preview &amp; Send</h2>
+                <p class="text-xs text-slate-500">Review formatted report or queue offline.</p>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs bg-slate-950 text-slate-100 rounded-xl p-4 border border-slate-800">
+              <div class="flex gap-2">
+                <span class="font-bold text-slate-400 shrink-0">To:</span>
+                <span id="previewTo" class="text-emerald-300 break-all"></span>
+              </div>
+              <div class="flex gap-2">
+                <span class="font-bold text-slate-400 shrink-0">Subject:</span>
+                <span id="previewSubject" class="font-semibold text-white break-words"></span>
+              </div>
+              <pre id="previewBody" class="mt-2 pt-2 border-t border-slate-800 whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-slate-200 max-h-80 overflow-y-auto"></pre>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button id="openGmailBtn" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
+                Open in Gmail
+              </button>
+              <button id="openOutlookBtn" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-sky-600 hover:bg-sky-500 text-white transition cursor-pointer">
+                Open in Outlook
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button id="copyReportBtn" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white transition inline-flex items-center justify-center gap-2 cursor-pointer">
+                <span id="copyIconDefault">&#128203;</span>
+                <span id="copyIconSuccess" class="hidden text-emerald-400">&#10003;</span>
+                <span id="copyBtnLabel">Copy Report</span>
+              </button>
+
+              <button id="queueOfflineReportBtn" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 transition cursor-pointer">
+                Save to Offline Queue
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offline Report Queue Section -->
+      <div id="offlineQueueSection" class="bg-white text-slate-900 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+          <div class="flex items-center gap-2.5">
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Offline Report Queue</h2>
+            <span id="queueSectionBadgeCount" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-900 text-emerald-400 tabular-nums">0</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="downloadQueueTxtBtn" type="button" disabled class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white transition cursor-pointer">
+              Download .TXT
+            </button>
+            <button id="clearAllQueueBtn" type="button" disabled class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 disabled:opacity-40 text-rose-700 border border-rose-200 transition cursor-pointer">
+              Clear All
+            </button>
+          </div>
+        </div>
+
+        <div id="offlineQueueEmpty" class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-xs sm:text-sm text-slate-500">
+          No reports in the offline queue yet.
+        </div>
+
+        <div id="offlineQueueList" class="hidden space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: NEED HELP                                                   -->
+    <!-- ===================================================================== -->
+    <section id="needHelpView" class="hidden">
+      <div class="bg-white text-slate-900 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm max-w-2xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Field Support / Need Help</h2>
+            <p class="text-xs text-slate-500">Send a quick escalation email to operations/support.</p>
+          </div>
+          <button id="goToStatusReportFromHelpBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition cursor-pointer">
+            Back to Checklist
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="helpTechSelect" class="block text-xs font-bold text-slate-700 mb-1">Technician</label>
+            <select id="helpTechSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900">
+              <option value="Raymie Telena">Raymie Telena</option>
+              <option value="Andrew Fitzlaff">Andrew Fitzlaff</option>
+              <option value="Tyler">Tyler</option>
+              <option value="Doug">Doug</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="helpDcSelect" class="block text-xs font-bold text-slate-700 mb-1">Site / DC</label>
+            <select id="helpDcSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900">
+              <option value="DC7 Base Build">DC7 Base Build</option>
+              <option value="Regional Field">Regional Field</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="helpTopicSelect" class="block text-xs font-bold text-slate-700 mb-1">Topic</label>
+            <select id="helpTopicSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900">
+              <option value="Hardware / BOM">Hardware / BOM</option>
+              <option value="Access / Door Wiring">Access / Door Wiring</option>
+              <option value="Camera / IP Network">Camera / IP Network</option>
+              <option value="Safety / Site Access">Safety / Site Access</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="helpDetailsInput" class="block text-xs font-bold text-slate-700 mb-1">Issue Details</label>
+          <textarea id="helpDetailsInput" rows="4" placeholder="Describe what you need help with, door/camera ID, and urgency..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="sendHelpGmailBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
+            Send via Gmail
+          </button>
+          <button id="sendHelpOutlookBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-sky-600 hover:bg-sky-500 text-white transition cursor-pointer">
+            Send via Outlook
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: PM SUMMARY                                                  -->
+    <!-- ===================================================================== -->
+    <section id="pmSummaryView" class="hidden">
+      <div class="bg-white text-slate-900 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">PM Summary</h2>
+            <p class="text-xs text-slate-500">Aggregated view of queued field reports.</p>
+          </div>
+          <button id="lockPmSummaryBtn" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition cursor-pointer">
+            Lock Summary
+          </button>
+        </div>
+
+        <div id="pmLockGate" class="max-w-sm mx-auto py-8 space-y-4 text-center">
+          <p class="text-xs sm:text-sm font-semibold text-slate-700">Enter the operations password to view PM metrics.</p>
+          <form id="pmUnlockForm" class="space-y-3">
+            <input id="pmPasswordInput" type="password" placeholder="Password" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <p id="pmPasswordError" class="hidden text-xs font-semibold text-rose-600">Incorrect password.</p>
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer">
+              Unlock PM Summary
+            </button>
+          </form>
+        </div>
+
+        <div id="pmSummaryContent" class="hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="pmFilterDc" class="block text-xs font-bold text-slate-700 mb-1">Filter by DC</label>
+              <select id="pmFilterDc" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900">
+                <option value="ALL">All DCs</option>
+                <option value="DC7 Base Build">DC7 Base Build</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="pmFilterTech" class="block text-xs font-bold text-slate-700 mb-1">Filter by Tech</label>
+              <select id="pmFilterTech" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900">
+                <option value="ALL">All Techs</option>
+                <option value="Raymie Telena">Raymie Telena</option>
+                <option value="Andrew Fitzlaff">Andrew Fitzlaff</option>
+                <option value="Tyler">Tyler</option>
+                <option value="Doug">Doug</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="pmFilterStatus" class="block text-xs font-bold text-slate-700 mb-1">Filter by Status</label>
+              <select id="pmFilterStatus" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900">
+                <option value="ALL">All Statuses</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="INCOMPLETE">In Progress</option>
+                <option value="BLOCKED">Blocked / Constraint</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <div class="text-[11px] font-bold text-slate-500 uppercase">Queued Reports</div>
+              <div id="pmKpiCount" class="text-xl font-black text-slate-900 tabular-nums mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <div class="text-[11px] font-bold text-slate-500 uppercase">Completed</div>
+              <div id="pmKpiCompleted" class="text-xl font-black text-emerald-700 tabular-nums mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <div class="text-[11px] font-bold text-slate-500 uppercase">Total Hours</div>
+              <div id="pmKpiHours" class="text-xl font-black text-slate-900 tabular-nums mt-0.5">0.0</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <div class="text-[11px] font-bold text-slate-500 uppercase">Blockers</div>
+              <div id="pmKpiBlockers" class="text-xl font-black text-amber-700 tabular-nums mt-0.5">0</div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead class="bg-slate-900 text-white text-left">
+                <tr>
+                  <th class="px-3.5 py-2.5 font-bold">DC</th>
+                  <th class="px-3.5 py-2.5 font-bold">Device</th>
+                  <th class="px-3.5 py-2.5 font-bold">Phase / Type</th>
+                  <th class="px-3.5 py-2.5 font-bold">Tech</th>
+                  <th class="px-3.5 py-2.5 font-bold">Hours</th>
+                  <th class="px-3.5 py-2.5 font-bold">Status / Constraint</th>
+                </tr>
+              </thead>
+              <tbody id="pmSummaryTableBody" class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td colspan="6" class="px-4 py-6 text-center text-slate-500">
+                    No queued reports match the selected filters.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Landing Password Modal -->
+  <div id="landingPasswordModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="landingModalTitle" class="text-base font-extrabold text-white">Workspace Access</h3>
+          <p id="landingModalSubtitle" class="text-xs text-slate-400 mt-0.5">Enter the operations password to continue.</p>
+        </div>
+        <button id="closeLandingModalBtn" type="button" class="text-slate-400 hover:text-white text-sm font-bold px-1.5 py-0.5 cursor-pointer">&times;</button>
+      </div>
+
+      <form id="landingPasswordForm" class="space-y-3">
+        <input id="landingPasswordInput" type="password" placeholder="Enter password" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <p id="landingPasswordError" class="hidden text-xs font-semibold text-rose-400">Incorrect password. Please try again.</p>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="cancelLandingModalBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer">
+            Unlock
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_RECIPIENT_EMAIL = 'operations@empire-data-tech-helper.com';
+    const LANDING_FIELD_PASSWORD = 'empire';
+    const STORAGE_KEY_DRAFT = 'empire_field_checklist_draft_v1';
+    const STORAGE_KEY_QUEUE = 'empire_field_checklist_queue_v1';
+
+    const state = {
+      recipientEmail: DEFAULT_RECIPIENT_EMAIL,
+      autoTime: '',
+      reportDate: '',
+      dc: '',
+      dataHall: '',
+      cameraName: '',
+      techName: '',
+      installType: '',
+      deviceName: '',
+      jobRef: '',
+      phase: '',
+      hoursWorked: '',
+      blocker: 'None - On Track',
+      completed: false,
+      notes: '',
+      answers: {},
+      queue: [],
+      isOnline: navigator.onLine,
+      reconnectDismissed: false,
+      showValidationErrors: false,
+      activeView: 'field',
+      portalUnlocked: false,
+      pendingTarget: null
+    };
+
+    const toastContainerEl = document.getElementById('toastContainer');
+    const connectivityPillEl = document.getElementById('connectivityPill');
+    const connectivityDotEl = document.getElementById('connectivityDot');
+    const connectivityLabelEl = document.getElementById('connectivityLabel');
+    const liveClockBadgeEl = document.getElementById('liveClockBadge');
+    const headerQueueBadgeBtnEl = document.getElementById('headerQueueBadgeBtn');
+    const headerQueueCountEl = document.getElementById('headerQueueCount');
+    const reconnectBannerEl = document.getElementById('reconnectBanner');
+    const reconnectMessageEl = document.getElementById('reconnectMessage');
+    const bannerOpenEmailBtnEl = document.getElementById('bannerOpenEmailBtn');
+    const dismissReconnectBtnEl = document.getElementById('dismissReconnectBtn');
+
+    const tabFieldFormBtnEl = document.getElementById('tabFieldFormBtn');
+    const tabPmSummaryBtnEl = document.getElementById('tabPmSummaryBtn');
+    const fieldChecklistViewEl = document.getElementById('fieldChecklistView');
+    const pmSummaryViewEl = document.getElementById('pmSummaryView');
+
+    const draftSaveBadgeEl = document.getElementById('draftSaveBadge');
+    const recipientEmailEl = document.getElementById('recipientEmail');
+    const reportDateEl = document.getElementById('reportDate');
+    const autoTimeDisplayEl = document.getElementById('autoTimeDisplay');
+    const refreshTimestampBtnEl = document.getElementById('refreshTimestampBtn');
+    const techSelectEl = document.getElementById('techSelect');
+    const techErrorEl = document.getElementById('techError');
+    const dcSelectEl = document.getElementById('dcSelect');
+    const dcErrorEl = document.getElementById('dcError');
+    const dataHallSelectEl = document.getElementById('dataHallSelect');
+    const dataHallErrorEl = document.getElementById('dataHallError');
+    const installTypeSelectEl = document.getElementById('installTypeSelect');
+    const installTypeErrorEl = document.getElementById('installTypeError');
+    const cameraRequiredBadgeEl = document.getElementById('cameraRequiredBadge');
+    const deviceNameReqStarEl = document.getElementById('deviceNameReqStar');
+    const deviceNameOptTagEl = document.getElementById('deviceNameOptTag');
+    const cameraNameReqStarEl = document.getElementById('cameraNameReqStar');
+    const cameraNameSelectEl = document.getElementById('cameraNameSelect');
+    const cameraNameInputEl = document.getElementById('cameraNameInput');
+    const cameraNameErrorEl = document.getElementById('cameraNameError');
+    const deviceNameInputEl = document.getElementById('deviceNameInput');
+    const deviceNameErrorEl = document.getElementById('deviceNameError');
+    const deviceLocationFeedbackEl = document.getElementById('deviceLocationFeedback');
+
+    const jobRefInputEl = document.getElementById('jobRefInput');
+    const phaseSelectEl = document.getElementById('phaseSelect');
+    const hoursWorkedInputEl = document.getElementById('hoursWorkedInput');
+    const blockerSelectEl = document.getElementById('blockerSelect');
+
+    const activeBranchTagEl = document.getElementById('activeBranchTag');
+    const branchRequiredBadgeEl = document.getElementById('branchRequiredBadge');
+    const completionTextEl = document.getElementById('completionText');
+    const completionBarEl = document.getElementById('completionBar');
+    const completedToggleBtnEl = document.getElementById('completedToggleBtn');
+    const completedCheckBoxEl = document.getElementById('completedCheckBox');
+    const questionsValidationFeedbackEl = document.getElementById('questionsValidationFeedback');
+    const emptyQuestionsStateEl = document.getElementById('emptyQuestionsState');
+    const questionsContainerEl = document.getElementById('questionsContainer');
+    const notesInputEl = document.getElementById('notesInput');
+
+    const previewToEl = document.getElementById('previewTo');
+    const previewSubjectEl = document.getElementById('previewSubject');
+    const previewBodyEl = document.getElementById('previewBody');
+    const openGmailBtnEl = document.getElementById('openGmailBtn');
+    const openOutlookBtnEl = document.getElementById('openOutlookBtn');
+    const copyReportBtnEl = document.getElementById('copyReportBtn');
+    const copyIconDefaultEl = document.getElementById('copyIconDefault');
+    const copyIconSuccessEl = document.getElementById('copyIconSuccess');
+    const copyBtnLabelEl = document.getElementById('copyBtnLabel');
+    const queueOfflineReportBtnEl = document.getElementById('queueOfflineReportBtn');
+
+    const offlineQueueSectionEl = document.getElementById('offlineQueueSection');
+    const queueSectionBadgeCountEl = document.getElementById('queueSectionBadgeCount');
+    const downloadQueueTxtBtnEl = document.getElementById('downloadQueueTxtBtn');
+    const clearAllQueueBtnEl = document.getElementById('clearAllQueueBtn');
+    const offlineQueueEmptyEl = document.getElementById('offlineQueueEmpty');
+    const offlineQueueListEl = document.getElementById('offlineQueueList');
+
+    const pmFilterDcEl = document.getElementById('pmFilterDc');
+    const pmFilterTechEl = document.getElementById('pmFilterTech');
+    const pmFilterStatusEl = document.getElementById('pmFilterStatus');
+    const pmKpiCountEl = document.getElementById('pmKpiCount');
+    const pmKpiCompletedEl = document.getElementById('pmKpiCompleted');
+    const pmKpiHoursEl = document.getElementById('pmKpiHours');
+    const pmKpiBlockersEl = document.getElementById('pmKpiBlockers');
+    const pmSummaryTableBodyEl = document.getElementById('pmSummaryTableBody');
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatAutoTime() {
+      return new Date().toLocaleString([], {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }
+
+    function formatClockTime() {
+      return new Date().toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }
+
+    function parseEmailList(raw) {
+      return String(raw || '')
+        .split(/[,;\s]+/)
+        .map((s) => s.trim())
+        .filter((s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s));
+    }
+
+    function resolveEmail(raw) {
+      const list = parseEmailList(raw);
+      return list.length > 0 ? list.join(', ') : DEFAULT_RECIPIENT_EMAIL;
+    }
+
+    function isEffectivelyOnline() {
+      return Boolean(navigator.onLine) && state.isOnline !== false;
+    }
+
+    function isMobileDevice() {
+      return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    }
+
+    function showToast(message, type = 'info') {
+      if (!toastContainerEl) return;
+      const toast = document.createElement('div');
+      const colorMap = {
+        success: 'bg-emerald-950 text-emerald-200 border-emerald-600/60',
+        error: 'bg-rose-950 text-rose-200 border-rose-600/60',
+        info: 'bg-slate-900 text-slate-100 border-slate-700'
+      };
+      toast.className = `pointer-events-auto rounded-xl border px-4 py-2.5 text-xs font-bold shadow-lg transition ${colorMap[type] || colorMap.info}`;
+      toast.textContent = message;
+      toastContainerEl.appendChild(toast);
+      setTimeout(() => {
+        toast.remove();
+      }, 2800);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => {});
+        return true;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function parseHours(val) {
+      const n = parseFloat(val);
+      return Number.isFinite(n) && n >= 0 ? n : 0;
+    }
+
+    function safeReadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeWriteStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function isValidAnswerForItem(item, val) {
+      if (!item || !Array.isArray(item.options)) return false;
+      return item.options.includes(val);
+    }
+
+    const CHECKLIST_QUESTIONS = {
+      'Access Control': [
+        { id: 'ac_rough_in', label: 'Conduit / pathway rough-in complete & clear?', options: ['Yes', 'No', 'N/A'] },
+        { id: 'ac_cable_pull', label: 'Access / reader / DPS / REX cables pulled & labeled?', options: ['Yes', 'No', 'N/A'] },
+        { id: 'ac_lock_power', label: 'Lock power & controller enclosure ready?', options: ['Yes', 'No', 'N/A'] },
+        { id: 'ac_door_hw', label: 'Door hardware (strike/mag/REX/DPS) installed or staged?', options: ['Yes', 'No', 'N/A'] },
+        { id: 'ac_test', label: 'Continuity / card read / door release verified?', options: ['Yes', 'No', 'N/A'] }
+      ],
+      'Intrusion / Alarm': [
+        { id: 'in_rough_in', label: 'Alarm pathway / backboxes installed?', options: ['Yes', 'No', 'N/A'] },
+        { id: 'in_cable_pull', label: 'Sensor / keypad / horn-strobe cabling pulled & labeled?', options: ['Yes', 'No', 'N/A'] },
+        { id: 'in_panel', label: 'Panel / expansion modules mounted & powered?', options: ['Yes', 'No', 'N/A'] },
+        { id: 'in_zones', label: 'Zones / EOL resistors / tamper verified?', options: ['Yes', 'No', 'N/A'] }
+      ],
+      'Camera': [
+        { id: 'cam_mount', label: 'Camera mount / pendant / junction box secure?', options: ['Yes', 'No', 'N/A'] },
+        { id: 'cam_cable', label: 'Cat6 / PoE drop pulled, terminated & tested?', options: ['Yes', 'No', 'N/A'] },
+        { id: 'cam_aim', label: 'Camera powered, online & field of view aimed?', options: ['Yes', 'No', 'N/A'] },
+        { id: 'cam_vms', label: 'Recording / VMS stream & labeling verified?', options: ['Yes', 'No', 'N/A'] }
+      ]
+    };
+
+    const DC_HALL_DOOR_CATALOG = {
+      'DC7 Base Build': {
+        'FOH': [
+          { door: 'CDR1D7-FOH-01-CR.01', tag: 'FOH.1' },
+          { door: 'CDR1D7-FOH-02-CR.01', tag: 'FOH.2' }
+        ],
+        'BOH': [
+          { door: 'CDR1D7-BOH-01-CR.01', tag: 'BOH.1' },
+          { door: 'CDR1D7-BOH-02-CR.01', tag: 'BOH.2' }
+        ],
+        '1100': [
+          { door: 'CDR1D7-1100-01-CR.01', tag: '1100.1' },
+          { door: 'CDR1D7-1100-02-CR.01', tag: '1100.2' }
+        ],
+        '1200': [
           { door: 'CDR1D7-1000D3-PRE_ACT-MEP-CR.01', tag: '1000D3' },
           { door: 'CDR1D7-1000D2-IDF-IDF-FP.01', tag: '1000D2' },
           { door: 'CDR1D7-5301-ELEC. RM-MEP-FP.02', tag: '5301.1' },
@@ -34,9 +918,6 @@
       }
     };
 
-    // =========================================================================
-    // Additional DOM References for Portal, Help & PM Gate
-    // =========================================================================
     const landingPortalEl = document.getElementById('landingPortal');
     const appHeaderEl = document.getElementById('appHeader');
     const appMainContentEl = document.getElementById('appMainContent');
@@ -79,9 +960,6 @@
     const pmSummaryContentEl = document.getElementById('pmSummaryContent');
     const lockPmSummaryBtnEl = document.getElementById('lockPmSummaryBtn');
 
-    // =========================================================================
-    // State Persistence & View Management
-    // =========================================================================
     function saveDraft() {
       const payload = {
         recipientEmail: state.recipientEmail,
@@ -207,9 +1085,6 @@
       }
     }
 
-    // =========================================================================
-    // Cascading Dropdowns & Field Locking
-    // =========================================================================
     function populateDataHalls() {
       if (!dataHallSelectEl) return;
       const halls = state.dc && DC_HALL_DOOR_CATALOG[state.dc]
@@ -297,9 +1172,6 @@
       }
     }
 
-    // =========================================================================
-    // Checklist Questions, Completion & Independent Completed Toggle
-    // =========================================================================
     function getCompletionStats() {
       const items = CHECKLIST_QUESTIONS[state.installType] || [];
       const total = items.length;
@@ -416,9 +1288,6 @@
       renderCompletionHeader();
     }
 
-    // =========================================================================
-    // Validation & Report Formatting
-    // =========================================================================
     function validateReport() {
       const errors = [];
       const isCamera = state.installType === 'Camera';
@@ -543,7 +1412,8 @@
         lines.push(String(state.notes || '').trim());
       }
 
-      return lines.join('\n').trim();
+      return lines.join('
+').trim();
     }
 
     function updatePreview() {
@@ -552,9 +1422,6 @@
       if (previewBodyEl) previewBodyEl.textContent = buildBody();
     }
 
-    // =========================================================================
-    // Email Launchers, Offline Queue & PM Summary
-    // =========================================================================
     function composeMailtoHref(toAddr, subject, body) {
       return `mailto:${encodeURIComponent(toAddr)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
@@ -673,7 +1540,9 @@
           copyBtn.textContent = 'Copy';
           copyBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer';
           copyBtn.addEventListener('click', () => {
-            if (copyText(`${item.subject}\n\n${item.body}`)) {
+            if (copyText(`${item.subject}
+
+${item.body}`)) {
               showToast('Queued report copied to clipboard.', 'success');
             } else {
               showToast('Could not copy queued report.', 'error');
@@ -776,9 +1645,6 @@
       }
     }
 
-    // =========================================================================
-    // Event Listeners & Initialization
-    // =========================================================================
     function syncInputsFromState() {
       if (recipientEmailEl) recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
       if (autoTimeDisplayEl) autoTimeDisplayEl.value = state.autoTime;
@@ -1020,7 +1886,10 @@
 
       if (copyReportBtnEl) {
         copyReportBtnEl.addEventListener('click', () => {
-          const text = `To: ${resolveEmail(state.recipientEmail)}\nSubject: ${buildSubject()}\n\n${buildBody()}`;
+          const text = `To: ${resolveEmail(state.recipientEmail)}
+Subject: ${buildSubject()}
+
+${buildBody()}`;
           if (copyText(text)) {
             if (copyIconDefaultEl) copyIconDefaultEl.classList.add('hidden');
             if (copyIconSuccessEl) copyIconSuccessEl.classList.remove('hidden');
@@ -1045,8 +1914,15 @@
         downloadQueueTxtBtnEl.addEventListener('click', () => {
           if (state.queue.length === 0) return;
           const content = state.queue
-            .map((r, i) => `=== REPORT ${i + 1} (${r.savedAt}) ===\nSubject: ${r.subject}\n\n${r.body}`)
-            .join('\n\n====================================\n\n');
+            .map((r, i) => `=== REPORT ${i + 1} (${r.savedAt}) ===
+Subject: ${r.subject}
+
+${r.body}`)
+            .join('
+
+====================================
+
+');
           const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
@@ -1108,7 +1984,13 @@
           return;
         }
         const subj = `[Field Help Request] ${dc} | ${topic} | ${tech}`;
-        const body = `Tech: ${tech}\nDC: ${dc}\nCategory: ${topic}\nTime: ${formatAutoTime()}\n\nDetails:\n${details}`;
+        const body = `Tech: ${tech}
+DC: ${dc}
+Category: ${topic}
+Time: ${formatAutoTime()}
+
+Details:
+${details}`;
         if (client === 'gmail') {
           window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(DEFAULT_RECIPIENT_EMAIL)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener,noreferrer');
         } else {
