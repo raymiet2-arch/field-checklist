@@ -1826,15 +1826,21 @@
 
     function syncRequirementIndicators() {
       const camMode = isCameraMode();
+      const doorMode = state.installType === 'Door';
+
+      const doorBlockEl = document.getElementById('doorNameSubsection') ||
+        (clearDoorPickerBtnEl && clearDoorPickerBtnEl.closest('.rounded-xl.border'));
+      const cameraBlockEl = document.getElementById('cameraNamesSubsection');
+      const cameraSubBadgeEl = document.getElementById('cameraSubBadge');
 
       if (deviceNameReqStarEl) {
-        deviceNameReqStarEl.classList.toggle('hidden', camMode);
+        deviceNameReqStarEl.classList.toggle('hidden', !doorMode);
       }
       if (deviceNameOptTagEl) {
-        deviceNameOptTagEl.classList.toggle('hidden', !camMode);
+        deviceNameOptTagEl.classList.toggle('hidden', doorMode);
       }
       if (deviceNameInputEl) {
-        deviceNameInputEl.required = !camMode;
+        deviceNameInputEl.required = doorMode;
       }
 
       if (cameraNameReqStarEl) {
@@ -1843,23 +1849,36 @@
       if (cameraNameInputEl) {
         cameraNameInputEl.required = camMode;
       }
-      const cameraSubBadgeEl = document.getElementById('cameraSubBadge');
+
+      if (doorBlockEl) {
+        doorBlockEl.classList.toggle('opacity-45', !doorMode);
+        doorBlockEl.classList.toggle('grayscale', !doorMode);
+      }
+      if (cameraBlockEl) {
+        cameraBlockEl.classList.toggle('opacity-45', !camMode);
+        cameraBlockEl.classList.toggle('grayscale', !camMode);
+      }
+
       if (cameraRequiredBadgeEl) {
         if (camMode) {
-          cameraRequiredBadgeEl.textContent = 'Camera Required • Door Optional';
+          cameraRequiredBadgeEl.textContent = 'Camera Active (Required)';
           cameraRequiredBadgeEl.className = 'text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full';
+        } else if (doorMode) {
+          cameraRequiredBadgeEl.textContent = 'Door Active (Required)';
+          cameraRequiredBadgeEl.className = 'text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full';
         } else {
-          cameraRequiredBadgeEl.textContent = 'Door Required • Camera Optional';
+          cameraRequiredBadgeEl.textContent = 'Select Door or Camera to activate';
           cameraRequiredBadgeEl.className = 'text-[11px] font-semibold text-slate-500';
         }
       }
+
       if (cameraSubBadgeEl) {
         if (camMode) {
           cameraSubBadgeEl.textContent = 'Required';
           cameraSubBadgeEl.className = 'text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full';
         } else {
-          cameraSubBadgeEl.textContent = 'Optional';
-          cameraSubBadgeEl.className = 'text-[11px] font-semibold text-slate-500';
+          cameraSubBadgeEl.textContent = 'Inactive';
+          cameraSubBadgeEl.className = 'text-[11px] font-semibold text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded-full';
         }
       }
     }
