@@ -397,7 +397,7 @@
               id="cameraNameSelect"
               class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
             >
-              <option value="">Select Camera Name...</option>
+              <option value="">Select DC &amp; Data Hall first...</option>
             </select>
           </div>
 
@@ -1411,6 +1411,7 @@
         dataHallSelectEl.disabled = true;
         dataHallSelectEl.innerHTML = '<option value="">Select DC first...</option>';
         populateDoorsForSelection('', '', '');
+        populateCameraNames('', '', false);
         return;
       }
 
@@ -1418,6 +1419,7 @@
         dataHallSelectEl.disabled = true;
         dataHallSelectEl.innerHTML = '<option value="">No Data Halls listed yet</option>';
         populateDoorsForSelection(selectedDc, '', state.installType);
+        populateCameraNames(selectedDc, '', false);
         if (pickerStatusTextEl) {
           pickerStatusTextEl.textContent = `No Data Halls configured for ${selectedDc}. You can still pick Installation Type and enter Device Name.`;
         }
@@ -1441,8 +1443,10 @@
         dataHallSelectEl.value = prevHall;
         state.dataHall = prevHall;
         populateDoorsForSelection(selectedDc, prevHall, state.installType, true);
+        populateCameraNames(selectedDc, prevHall, keepCurrent);
       } else {
         populateDoorsForSelection(selectedDc, '', state.installType);
+        populateCameraNames(selectedDc, '', false);
         if (pickerStatusTextEl) {
           pickerStatusTextEl.textContent = `Select a Data Hall for ${selectedDc}, then Installation Type.`;
         }
@@ -1518,242 +1522,301 @@
       updateReportPreview();
     }
 
-    const CAMERA_NAMES = [
-      "CDR1D7-1000-GEN-FC.01",
-      "CDR1D7-1000-GEN-FC.06",
-      "CDR1D7-1000-GEN-FC.07",
-      "CDR1D7-1000A15-IDF-FC.01",
-      "CDR1D7-1000N-GEN-FC.07",
-      "CDR1D7-1150-DHS-FC.03",
-      "CDR1D7-1151-MEP-FC.03",
-      "CDR1D7-1151-MEP-FC.04",
-      "CDR1D7-1152-MEP-FC.03",
-      "CDR1D7-1152-MEP-FC.04",
-      "CDR1D7-1103-MEP-FC.01",
-      "CDR1D7-1103-MEP-FC.02",
-      "CDR1D7-1150-DHS-FC.02",
-      "CDR1D7-1000B-GEN-FC.02",
-      "CDR1D7-1000B15-GEN-FC.01",
-      "CDR1D7-1100-DHS-FC.04",
-      "CDR1D7-1103-MEP-FC.03",
-      "CDR1D7-1103-MEP-FC.04",
-      "CDR1D7-1000-GEN-FC.10",
-      "CDR1D7-1000-GEN-FC.11",
-      "CDR1D7-1000-GEN-FC.15",
-      "CDR1D7-1200-DHS-FC.01",
-      "CDR1D7-1201-MEP-FC.01",
-      "CDR1D7-1201-MEP-FC.02",
-      "CDR1D7-1202-MEP-FC.01",
-      "CDR1D7-1202-MEP-FC.02",
-      "CDR1D7-1000-GEN-FC.13",
-      "CDR1D7-1000-GEN-FC.17",
-      "CDR1D7-1000-GEN-FC.18",
-      "CDR1D7-1000-GEN-FC.20",
-      "CDR1D7-1000C-GEN-FC.01",
-      "CDR1D7-1000C-GEN-FC.02",
-      "CDR1D7-1030-GEN-FC.01",
-      "CDR1D7-1030-GEN-FC.02",
-      "CDR1D7-1030-GEN-FC.06",
-      "CDR1D7-1030-GEN-ML4.01",
-      "CDR1D7-1030-GEN-ML4.05",
-      "CDR1D7-1034-IDF-FC.01",
-      "CDR1D7-1200-DHS-FC.02",
-      "CDR1D7-1201-MEP-FC.03",
-      "CDR1D7-1201-MEP-FC.04",
-      "CDR1D7-1202-MEP-FC.03",
-      "CDR1D7-1202-MEP-FC.04",
-      "CDR1D7-1200-DHS-FC.03",
-      "CDR1D7-1203-MEP-FC.01",
-      "CDR1D7-1203-MEP-FC.02",
-      "CDR1D7-1000C-GEN-FC.03",
-      "CDR1D7-1000C-GEN-FC.04",
-      "CDR1D7-1200-DHS-FC.04",
-      "CDR1D7-1203-MEP-FC.03",
-      "CDR1D7-1203-MEP-FC.04",
-      "CDR1D7-1203-GEN-ML4.01",
-      "CDR1D7-1300-DHS-FC.03",
-      "CDR1D7-1000-GEN-FC.23",
-      "CDR1D7-1000-GEN-FC.24",
-      "CDR1D7-1000-GEN-FC.25",
-      "CDR1D7-1300-DHS-FC.01",
-      "CDR1D7-1301-MEP-FC.01",
-      "CDR1D7-1301-MEP-FC.02",
-      "CDR1D7-1302-MEP-FC.01",
-      "CDR1D7-1302-MEP-FC.02",
-      "CDR1D7-1000-GEN-FC.22",
-      "CDR1D7-1000-GEN-FC.26",
-      "CDR1D7-1000-GEN-FC.27",
-      "CDR1D7-1000-GEN-FC.29",
-      "CDR1D7-1000D-GEN-FC.01",
-      "CDR1D7-1000D-GEN-FC.02",
-      "CDR1D7-1000D1-GEN-FC.01",
-      "CDR1D7-1000D2-IDF-FC.01",
-      "CDR1D7-1300-DHS-FC.02",
-      "CDR1D7-1301-MEP-FC.03",
-      "CDR1D7-1301-MEP-FC.04",
-      "CDR1D7-1302-MEP-FC.03",
-      "CDR1D7-1302-MEP-FC.04",
-      "CDR1D7-1303-MEP-FC.01",
-      "CDR1D7-1303-MEP-FC.02",
-      "CDR1D7-1000D-GEN-FC.03",
-      "CDR1D7-1000D-GEN-FC.04",
-      "CDR1D7-1000N-GEN-FC.28",
-      "CDR1D7-1300-DHS-FC.04",
-      "CDR1D7-1303-MEP-FC.03",
-      "CDR1D7-1303-MEP-FC.04",
-      "CDR1D7-1000-GEN-FC.32",
-      "CDR1D7-1000-GEN-FC.33",
-      "CDR1D7-1000-GEN-FC.34",
-      "CDR1D7-1400-DHS-FC.01",
-      "CDR1D7-1401-MEP-FC.01",
-      "CDR1D7-1401-MEP-FC.02",
-      "CDR1D7-1402-MEP-FC.01",
-      "CDR1D7-1402-MEP-FC.02",
-      "CDR1D7-1000-GEN-FC.31",
-      "CDR1D7-1000-GEN-FC.35",
-      "CDR1D7-1000-GEN-FC.36",
-      "CDR1D7-1000-GEN-FC.38",
-      "CDR1D7-1000-GEN-ML4.37",
-      "CDR1D7-1000E-GEN-FC.01",
-      "CDR1D7-1000E-GEN-FC.02",
-      "CDR1D7-1050-GEN-FC.02",
-      "CDR1D7-1050-GEN-FC.03",
-      "CDR1D7-1050-GEN-ML4.01",
-      "CDR1D7-1050-GEN-ML4.05",
-      "CDR1D7-1054-IDF-FC.01",
-      "CDR1D7-1400-DHS-FC.02",
-      "CDR1D7-1401-MEP-FC.03",
-      "CDR1D7-1401-MEP-FC.04",
-      "CDR1D7-1402-MEP-FC.03",
-      "CDR1D7-1402-MEP-FC.04",
-      "CDR1D7-1400-DHS-FC.03",
-      "CDR1D7-1403-MEP-FC.01",
-      "CDR1D7-1403-MEP-FC.02",
-      "CDR1D7-1000E-GEN-FC.03",
-      "CDR1D7-1400-DHS-FC.04",
-      "CDR1D7-1403-MEP-FC.03",
-      "CDR1D7-1403-MEP-FC.04",
-      "CDR1D7-1000-GEN-FC.40",
-      "CDR1D7-1000-GEN-FC.41",
-      "CDR1D7-1000-GEN-FC.42",
-      "CDR1D7-1500-GEN-FC.01",
-      "CDR1D7-1501-MEP-FC.01",
-      "CDR1D7-1501-MEP-FC.02",
-      "CDR1D7-1502-MEP-FC.01",
-      "CDR1D7-1502-MEP-FC.02",
-      "CDR1D7-1000-GEN-FC.44",
-      "CDR1D7-1000-GEN-FC.45",
-      "CDR1D7-1000B-GEN-FC.01",
-      "CDR1D7-1000F-GEN-FC.02",
-      "CDR1D7-1000N-GEN-FC.51",
-      "CDR1D7-1064-IDF-FC.01",
-      "CDR1D7-1500-GEN-FC.02",
-      "CDR1D7-1501-MEP-FC.03",
-      "CDR1D7-1501-MEP-FC.04",
-      "CDR1D7-1502-MEP-FC.03",
-      "CDR1D7-1502-MEP-FC.04",
-      "CDR1D7-1000N-GEN-FC.39",
-      "CDR1D7-1500-GEN-FC.03",
-      "CDR1D7-1503-MEP-FC.01",
-      "CDR1D7-1503-MEP-FC.02",
-      "CDR1D7-1000F15-GEN-FC.02",
-      "CDR1D7-1500-GEN-FC.04",
-      "CDR1D7-1503-MEP-FC.03",
-      "CDR1D7-1503-MEP-FC.04",
-      "CDR1D7-1000-GEN-FC.47",
-      "CDR1D7-1000-GEN-FC.52",
-      "CDR1D7-1000-GEN-FC.53",
-      "CDR1D7-1000-GEN-FC.54",
-      "CDR1D7-1600-DHS-FC.01",
-      "CDR1D7-1601-MEP-FC.01",
-      "CDR1D7-1601-MEP-FC.02",
-      "CDR1D7-1602-MEP-FC.01",
-      "CDR1D7-1602-MEP-FC.02",
-      "CDR1D7-1000-GEN-FC.51",
-      "CDR1D7-1000-GEN-FC.55",
-      "CDR1D7-1000-GEN-FC.56",
-      "CDR1D7-1000F14-IDF-FC.01",
-      "CDR1D7-1600-DHS-FC.02",
-      "CDR1D7-1601-MEP-FC.03",
-      "CDR1D7-1601-MEP-FC.04",
-      "CDR1D7-1602-MEP-FC.03",
-      "CDR1D7-1602-MEP-FC.04",
-      "CDR1D7-1000F-GEN-FC.03",
-      "CDR1D7-1000F-GEN-FC.04",
-      "CDR1D7-1600-DHS-FC.03",
-      "CDR1D7-1603-MEP-FC.01",
-      "CDR1D7-1603-MEP-FC.02",
-      "CDR1D7-1600-DHS-FC.04",
-      "CDR1D7-1603-MEP-FC.03",
-      "CDR1D7-1603-MEP-FC.04",
-      "CDR1D7-1000-GEN-FC.50",
-      "CDR1D7-1000G-GEN-FC.01",
-      "CDR1D7-1000G-GEN-FC.02",
-      "CDR1D7-1000G-GEN-FC.03",
-      "CDR1D7-1000G-GEN-FC.04",
-      "CDR1D7-1000G-GEN-FC.05",
-      "CDR1D7-1000G7-IDF-FC.01",
-      "CDR1D7-1000G7-IDF-FC.02",
-      "CDR1D7-1000G8-MMR-FC.01",
-      "CDR1D7-1000G8-MMR-FC.02",
-      "CDR1D7-1000G9-MEP-FC.01",
-      "CDR1D7-1000G9-MEP-FC.02",
-      "CDR1D7-1000G11-GEN-ML4.01",
-      "CDR1D7-1000G12-MEP-FC.01",
-      "CDR1D7-1000G12-MEP-FC.02",
-      "CDR1D7-1000G15-MEP-FC.01",
-      "CDR1D7-1000G15-MEP-FC.02",
-      "CDR1D7-1000G15-MEP-FC.03",
-      "CDR1D7-1000G15-MEP-FC.04",
-      "CDR1D7-1000H-GEN-FC.01",
-      "CDR1D7-1000H-GEN-FC.02",
-      "CDR1D7-1010-GEN-FC.01",
-      "CDR1D7-1010-GEN-FC.02",
-      "CDR1D7-1010-GEN-FC.04",
-      "CDR1D7-1010-GEN-FC.06",
-      "CDR1D7-1010-GEN-FC.07",
-      "CDR1D7-1010-GEN-ML4.03",
-      "CDR1D7-1010-GEN-ML4.05",
-      "CDR1D7-1025-QTS-ML4.01",
-      "CDR1D7-0131-GEN-ML4.01",
-      "CDR1D7-0150-SCC-FC.01",
-      "CDR1D7-0150-SCC-FC.02",
-      "CDR1D7-0150-SCC-FC.03",
-      "CDR1D7-0150-SCC-FC.04",
-      "CDR1D7-0154-IDF-FC.01",
-      "CDR1D7-0154-IDF-FC.02",
-      "CDR1D7-0160-GEN-FC.01",
-      "CDR1D7-0160-GEN-FC.02",
-      "CDR1D7-0160-GEN-FC.03",
-      "CDR1D7-0160-GEN-FC.05",
-      "CDR1D7-0160-GEN-ML4.04",
-      "CDR1D7-0160-GEN-ML4.06",
-      "CDR1D7-0160-GEN-ML4.07",
-      "CDR1D7-0161-GEN-FC.01",
-      "CDR1D7-0162-GEN-ML4.01",
-      "CDR1D7-1000A-GEN-FC.01",
-      "CDR1D7-1000A-GEN-FC.02",
-      "CDR1D7-1000A-GEN-FC.03",
-      "CDR1D7-0100-GEN-FC.01",
-      "CDR1D7-0101-GEN-FC.01",
-      "CDR1D7-0101-GEN-FC.02",
-      "CDR1D7-0101-GEN-FC.03"
-    ];
+    const DC_HALL_CAMERA_CATALOG = {
+      'DC7 Base Build': {
+        'FOH': [
+          "CDR1D7-0131-GEN-ML4.01",
+          "CDR1D7-0150-SCC-FC.01",
+          "CDR1D7-0150-SCC-FC.02",
+          "CDR1D7-0150-SCC-FC.03",
+          "CDR1D7-0150-SCC-FC.04",
+          "CDR1D7-0154-IDF-FC.01",
+          "CDR1D7-0154-IDF-FC.02",
+          "CDR1D7-0160-GEN-FC.01",
+          "CDR1D7-0160-GEN-FC.02",
+          "CDR1D7-0160-GEN-FC.03",
+          "CDR1D7-0160-GEN-FC.05",
+          "CDR1D7-0160-GEN-ML4.04",
+          "CDR1D7-0160-GEN-ML4.06",
+          "CDR1D7-0160-GEN-ML4.07",
+          "CDR1D7-0161-GEN-FC.01",
+          "CDR1D7-0162-GEN-ML4.01",
+          "CDR1D7-1000A-GEN-FC.01",
+          "CDR1D7-1000A-GEN-FC.02",
+          "CDR1D7-1000A-GEN-FC.03",
+          "CDR1D7-0100-GEN-FC.01",
+          "CDR1D7-0101-GEN-FC.01",
+          "CDR1D7-0101-GEN-FC.02",
+          "CDR1D7-0101-GEN-FC.03"
+        ],
+        'BOH': [
+          "CDR1D7-1000-GEN-FC.50",
+          "CDR1D7-1000G-GEN-FC.01",
+          "CDR1D7-1000G-GEN-FC.02",
+          "CDR1D7-1000G-GEN-FC.03",
+          "CDR1D7-1000G-GEN-FC.04",
+          "CDR1D7-1000G-GEN-FC.05",
+          "CDR1D7-1000G7-IDF-FC.01",
+          "CDR1D7-1000G7-IDF-FC.02",
+          "CDR1D7-1000G8-MMR-FC.01",
+          "CDR1D7-1000G8-MMR-FC.02",
+          "CDR1D7-1000G9-MEP-FC.01",
+          "CDR1D7-1000G9-MEP-FC.02",
+          "CDR1D7-1000G11-GEN-ML4.01",
+          "CDR1D7-1000G12-MEP-FC.01",
+          "CDR1D7-1000G12-MEP-FC.02",
+          "CDR1D7-1000G15-MEP-FC.01",
+          "CDR1D7-1000G15-MEP-FC.02",
+          "CDR1D7-1000G15-MEP-FC.03",
+          "CDR1D7-1000G15-MEP-FC.04",
+          "CDR1D7-1000H-GEN-FC.01",
+          "CDR1D7-1000H-GEN-FC.02",
+          "CDR1D7-1010-GEN-FC.01",
+          "CDR1D7-1010-GEN-FC.02",
+          "CDR1D7-1010-GEN-FC.04",
+          "CDR1D7-1010-GEN-FC.06",
+          "CDR1D7-1010-GEN-FC.07",
+          "CDR1D7-1010-GEN-ML4.03",
+          "CDR1D7-1010-GEN-ML4.05",
+          "CDR1D7-1025-QTS-ML4.01"
+        ],
+        '1100': [
+          "CDR1D7-1000-GEN-FC.01",
+          "CDR1D7-1000-GEN-FC.06",
+          "CDR1D7-1000-GEN-FC.07",
+          "CDR1D7-1000A15-IDF-FC.01",
+          "CDR1D7-1000N-GEN-FC.07",
+          "CDR1D7-1150-DHS-FC.03",
+          "CDR1D7-1151-MEP-FC.03",
+          "CDR1D7-1151-MEP-FC.04",
+          "CDR1D7-1152-MEP-FC.03",
+          "CDR1D7-1152-MEP-FC.04",
+          "CDR1D7-1103-MEP-FC.01",
+          "CDR1D7-1103-MEP-FC.02",
+          "CDR1D7-1150-DHS-FC.02",
+          "CDR1D7-1000B-GEN-FC.02",
+          "CDR1D7-1000B15-GEN-FC.01",
+          "CDR1D7-1100-DHS-FC.04",
+          "CDR1D7-1103-MEP-FC.03",
+          "CDR1D7-1103-MEP-FC.04"
+        ],
+        '1200': [
+          "CDR1D7-1000-GEN-FC.10",
+          "CDR1D7-1000-GEN-FC.11",
+          "CDR1D7-1000-GEN-FC.15",
+          "CDR1D7-1200-DHS-FC.01",
+          "CDR1D7-1201-MEP-FC.01",
+          "CDR1D7-1201-MEP-FC.02",
+          "CDR1D7-1202-MEP-FC.01",
+          "CDR1D7-1202-MEP-FC.02",
+          "CDR1D7-1000-GEN-FC.13",
+          "CDR1D7-1000-GEN-FC.17",
+          "CDR1D7-1000-GEN-FC.18",
+          "CDR1D7-1000-GEN-FC.20",
+          "CDR1D7-1000C-GEN-FC.01",
+          "CDR1D7-1000C-GEN-FC.02",
+          "CDR1D7-1030-GEN-FC.01",
+          "CDR1D7-1030-GEN-FC.02",
+          "CDR1D7-1030-GEN-FC.06",
+          "CDR1D7-1030-GEN-ML4.01",
+          "CDR1D7-1030-GEN-ML4.05",
+          "CDR1D7-1034-IDF-FC.01",
+          "CDR1D7-1200-DHS-FC.02",
+          "CDR1D7-1201-MEP-FC.03",
+          "CDR1D7-1201-MEP-FC.04",
+          "CDR1D7-1202-MEP-FC.03",
+          "CDR1D7-1202-MEP-FC.04",
+          "CDR1D7-1200-DHS-FC.03",
+          "CDR1D7-1203-MEP-FC.01",
+          "CDR1D7-1203-MEP-FC.02",
+          "CDR1D7-1000C-GEN-FC.03",
+          "CDR1D7-1000C-GEN-FC.04",
+          "CDR1D7-1200-DHS-FC.04",
+          "CDR1D7-1203-MEP-FC.03",
+          "CDR1D7-1203-MEP-FC.04",
+          "CDR1D7-1203-GEN-ML4.01",
+          "CDR1D7-1300-DHS-FC.03"
+        ],
+        '1300': [
+          "CDR1D7-1000-GEN-FC.23",
+          "CDR1D7-1000-GEN-FC.24",
+          "CDR1D7-1000-GEN-FC.25",
+          "CDR1D7-1300-DHS-FC.01",
+          "CDR1D7-1301-MEP-FC.01",
+          "CDR1D7-1301-MEP-FC.02",
+          "CDR1D7-1302-MEP-FC.01",
+          "CDR1D7-1302-MEP-FC.02",
+          "CDR1D7-1000-GEN-FC.22",
+          "CDR1D7-1000-GEN-FC.26",
+          "CDR1D7-1000-GEN-FC.27",
+          "CDR1D7-1000-GEN-FC.29",
+          "CDR1D7-1000D-GEN-FC.01",
+          "CDR1D7-1000D-GEN-FC.02",
+          "CDR1D7-1000D1-GEN-FC.01",
+          "CDR1D7-1000D2-IDF-FC.01",
+          "CDR1D7-1300-DHS-FC.02",
+          "CDR1D7-1301-MEP-FC.03",
+          "CDR1D7-1301-MEP-FC.04",
+          "CDR1D7-1302-MEP-FC.03",
+          "CDR1D7-1302-MEP-FC.04",
+          "CDR1D7-1303-MEP-FC.01",
+          "CDR1D7-1303-MEP-FC.02",
+          "CDR1D7-1000D-GEN-FC.03",
+          "CDR1D7-1000D-GEN-FC.04",
+          "CDR1D7-1000N-GEN-FC.28",
+          "CDR1D7-1300-DHS-FC.04",
+          "CDR1D7-1303-MEP-FC.03",
+          "CDR1D7-1303-MEP-FC.04"
+        ],
+        '1400': [
+          "CDR1D7-1000-GEN-FC.32",
+          "CDR1D7-1000-GEN-FC.33",
+          "CDR1D7-1000-GEN-FC.34",
+          "CDR1D7-1400-DHS-FC.01",
+          "CDR1D7-1401-MEP-FC.01",
+          "CDR1D7-1401-MEP-FC.02",
+          "CDR1D7-1402-MEP-FC.01",
+          "CDR1D7-1402-MEP-FC.02",
+          "CDR1D7-1000-GEN-FC.31",
+          "CDR1D7-1000-GEN-FC.35",
+          "CDR1D7-1000-GEN-FC.36",
+          "CDR1D7-1000-GEN-FC.38",
+          "CDR1D7-1000-GEN-ML4.37",
+          "CDR1D7-1000E-GEN-FC.01",
+          "CDR1D7-1000E-GEN-FC.02",
+          "CDR1D7-1030-GEN-FC.02",
+          "CDR1D7-1050-GEN-FC.02",
+          "CDR1D7-1050-GEN-FC.03",
+          "CDR1D7-1050-GEN-ML4.01",
+          "CDR1D7-1050-GEN-ML4.05",
+          "CDR1D7-1054-IDF-FC.01",
+          "CDR1D7-1400-DHS-FC.02",
+          "CDR1D7-1401-MEP-FC.03",
+          "CDR1D7-1401-MEP-FC.04",
+          "CDR1D7-1402-MEP-FC.03",
+          "CDR1D7-1402-MEP-FC.04",
+          "CDR1D7-1400-DHS-FC.03",
+          "CDR1D7-1403-MEP-FC.01",
+          "CDR1D7-1403-MEP-FC.02",
+          "CDR1D7-1000E-GEN-FC.03",
+          "CDR1D7-1400-DHS-FC.04",
+          "CDR1D7-1403-MEP-FC.03",
+          "CDR1D7-1403-MEP-FC.04"
+        ],
+        '1500': [
+          "CDR1D7-1000-GEN-FC.40",
+          "CDR1D7-1000-GEN-FC.41",
+          "CDR1D7-1000-GEN-FC.42",
+          "CDR1D7-1500-GEN-FC.01",
+          "CDR1D7-1501-MEP-FC.01",
+          "CDR1D7-1501-MEP-FC.02",
+          "CDR1D7-1502-MEP-FC.01",
+          "CDR1D7-1502-MEP-FC.02",
+          "CDR1D7-1000-GEN-FC.44",
+          "CDR1D7-1000-GEN-FC.45",
+          "CDR1D7-1000B-GEN-FC.01",
+          "CDR1D7-1000F-GEN-FC.02",
+          "CDR1D7-1000N-GEN-FC.51",
+          "CDR1D7-1064-IDF-FC.01",
+          "CDR1D7-1500-GEN-FC.02",
+          "CDR1D7-1501-MEP-FC.03",
+          "CDR1D7-1501-MEP-FC.04",
+          "CDR1D7-1502-MEP-FC.03",
+          "CDR1D7-1502-MEP-FC.04",
+          "CDR1D7-1000N-GEN-FC.39",
+          "CDR1D7-1500-GEN-FC.03",
+          "CDR1D7-1503-MEP-FC.01",
+          "CDR1D7-1503-MEP-FC.02",
+          "CDR1D7-1000F15-GEN-FC.02",
+          "CDR1D7-1500-GEN-FC.04",
+          "CDR1D7-1503-MEP-FC.03",
+          "CDR1D7-1503-MEP-FC.04"
+        ],
+        '1600': [
+          "CDR1D7-1000-GEN-FC.47",
+          "CDR1D7-1000-GEN-FC.52",
+          "CDR1D7-1000-GEN-FC.53",
+          "CDR1D7-1000-GEN-FC.54",
+          "CDR1D7-1600-DHS-FC.01",
+          "CDR1D7-1601-MEP-FC.01",
+          "CDR1D7-1601-MEP-FC.02",
+          "CDR1D7-1602-MEP-FC.01",
+          "CDR1D7-1602-MEP-FC.02",
+          "CDR1D7-1000-GEN-FC.51",
+          "CDR1D7-1000-GEN-FC.55",
+          "CDR1D7-1000-GEN-FC.56",
+          "CDR1D7-1000F14-IDF-FC.01",
+          "CDR1D7-1600-DHS-FC.02",
+          "CDR1D7-1601-MEP-FC.03",
+          "CDR1D7-1601-MEP-FC.04",
+          "CDR1D7-1602-MEP-FC.03",
+          "CDR1D7-1602-MEP-FC.04",
+          "CDR1D7-1000F-GEN-FC.03",
+          "CDR1D7-1000F-GEN-FC.04",
+          "CDR1D7-1600-DHS-FC.03",
+          "CDR1D7-1603-MEP-FC.01",
+          "CDR1D7-1603-MEP-FC.02",
+          "CDR1D7-1600-DHS-FC.04",
+          "CDR1D7-1603-MEP-FC.03",
+          "CDR1D7-1603-MEP-FC.04"
+        ]
+      }
+    };
 
-    function populateCameraNames() {
+    function populateCameraNames(selectedDc = state.dc, selectedHall = state.dataHall, keepCurrent = false) {
       if (!cameraNameSelectEl) return;
-      cameraNameSelectEl.innerHTML = '<option value="">Select Camera Name...</option>';
-      CAMERA_NAMES.forEach((name) => {
+      const prevCam = keepCurrent ? (state.cameraName || cameraNameSelectEl.value) : '';
+      const dcMap = DC_HALL_CAMERA_CATALOG[selectedDc] || {};
+      const hallCams = selectedHall ? (dcMap[selectedHall] || []) : [];
+
+      cameraNameSelectEl.innerHTML = '';
+
+      if (!selectedDc || !selectedHall) {
+        cameraNameSelectEl.disabled = true;
+        cameraNameSelectEl.innerHTML = '<option value="">Select DC &amp; Data Hall first...</option>';
+        if (!keepCurrent) {
+          state.cameraName = '';
+          if (cameraNameInputEl) cameraNameInputEl.value = '';
+        }
+        return;
+      }
+
+      if (hallCams.length === 0) {
+        cameraNameSelectEl.disabled = true;
+        cameraNameSelectEl.innerHTML = '<option value="">No preset cameras for this Data Hall (type below)</option>';
+        if (!keepCurrent) {
+          state.cameraName = '';
+          if (cameraNameInputEl) cameraNameInputEl.value = '';
+        }
+        return;
+      }
+
+      cameraNameSelectEl.disabled = false;
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = `Select Camera Name (${hallCams.length})...`;
+      cameraNameSelectEl.appendChild(placeholder);
+
+      hallCams.forEach((name) => {
         const opt = document.createElement('option');
         opt.value = name;
         opt.textContent = name;
         cameraNameSelectEl.appendChild(opt);
       });
+
+      if (prevCam && hallCams.includes(prevCam)) {
+        cameraNameSelectEl.value = prevCam;
+        state.cameraName = prevCam;
+        if (cameraNameInputEl) cameraNameInputEl.value = prevCam;
+      } else if (!keepCurrent) {
+        state.cameraName = '';
+        if (cameraNameInputEl) cameraNameInputEl.value = '';
+      }
     }
 
     function resetCameraNames() {
       state.cameraName = '';
-      if (cameraNameSelectEl) cameraNameSelectEl.selectedIndex = 0;
+      populateCameraNames('', '', false);
       if (cameraNameInputEl) cameraNameInputEl.value = '';
     }
 
@@ -1964,6 +2027,7 @@
       if (recipientEmailEl) recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
       if (dcSelectEl) dcSelectEl.selectedIndex = 0;
       populateDataHallsForDc('', false);
+      resetCameraNames();
       resetCameraNames();
       resetCameraNames();
       if (techSelectEl) techSelectEl.selectedIndex = 0;
@@ -3060,6 +3124,7 @@ ${entry.body}`;
         dataHallSelectEl.addEventListener('change', (e) => {
           state.dataHall = e.target.value;
           populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
+          populateCameraNames(state.dc, state.dataHall, false);
           syncValidationFeedback(state.showValidationErrors);
           saveDraft();
           updateReportPreview();
@@ -3230,7 +3295,7 @@ ${entry.body}`;
 
       refreshAutoTime('Initial Load', false, false);
 
-      populateCameraNames();
+      populateCameraNames(state.dc, state.dataHall, false);
       syncRequirementIndicators();
       bindEvents();
       startLiveClock();
