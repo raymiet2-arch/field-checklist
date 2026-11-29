@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lead Tech Daily Field &amp; Multi-Day Log</title>
+  <title>Lead Tech Daily Field & Multi-Day Log</title>
   <link rel="icon" href="data:," />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -59,21 +59,16 @@
   <!-- Top Header -->
   <header class="bg-slate-900 text-white border-b border-slate-800 shadow-sm">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 border border-emerald-500/40 text-xs font-extrabold tracking-tight text-emerald-400 shrink-0">
-          EE
-        </span>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-            <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">
-              Empire Electric &bull; Offline Resilient &bull; Multi-Day Ready
-            </span>
-          </div>
-          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5 truncate">
-            Lead Tech Daily Field Checklist
-          </h1>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">
+            Field Operations &bull; Offline Resilient &bull; Multi-Day Ready
+          </span>
         </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5 truncate">
+          Lead Tech Daily Field Checklist
+        </h1>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
@@ -81,21 +76,12 @@
         <div class="inline-flex rounded-xl bg-slate-800 p-1 border border-slate-700" role="tablist" aria-label="Workspace View">
           <button
             type="button"
-            id="tabPortalBtn"
-            role="tab"
-            aria-selected="false"
-            class="px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer"
-          >
-            Portal Home
-          </button>
-          <button
-            type="button"
             id="tabFieldFormBtn"
             role="tab"
             aria-selected="true"
             class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer"
           >
-            Status Report
+            Field Checklist
           </button>
           <button
             type="button"
@@ -134,148 +120,6 @@
 
   <!-- Main Content -->
   <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-    <!-- LANDING PORTAL VIEW (3 Protected Module Buttons) -->
-    <section id="landingPortalView" class="hidden bg-slate-950 text-white rounded-2xl border border-slate-800 shadow-lg overflow-hidden">
-      <div class="p-6 sm:p-8 space-y-6">
-        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-5">
-          <div>
-            <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-              Empire Electric Field Portal
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">
-              Select a Field Module
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">
-              Choose one of the three modules below. Status Report and Need Help use the field access password; PM Summary uses its dedicated PM password.
-            </p>
-          </div>
-          <button
-            type="button"
-            id="portalBackToChecklistBtn"
-            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition cursor-pointer"
-          >
-            Back to Status Report
-          </button>
-        </div>
-
-        <!-- 3 Module Buttons -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" role="group" aria-label="Field Portal Modules">
-          <button
-            type="button"
-            data-portal-module="help"
-            class="portal-module-btn group text-left rounded-2xl border border-slate-800 bg-slate-900/90 hover:bg-slate-900 hover:border-sky-400/60 p-5 transition cursor-pointer flex flex-col justify-between gap-4"
-          >
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                  Module 1
-                </span>
-                <span class="text-xs font-mono text-slate-400 group-hover:text-sky-300 transition">help.html &rarr;</span>
-              </div>
-              <h3 class="text-lg font-extrabold text-white">Need Help</h3>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                Open field guides, wiring references, and troubleshooting documentation.
-              </p>
-            </div>
-            <span class="inline-flex items-center justify-center rounded-xl bg-sky-600 group-hover:bg-sky-500 text-white text-xs font-bold px-3.5 py-2.5 transition">
-              Open Need Help
-            </span>
-          </button>
-
-          <button
-            type="button"
-            data-portal-module="status"
-            class="portal-module-btn group text-left rounded-2xl border border-emerald-500/40 bg-slate-900 hover:border-emerald-400 p-5 transition cursor-pointer flex flex-col justify-between gap-4"
-          >
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                  Module 2
-                </span>
-                <span class="text-xs font-mono text-emerald-400">Checklist &rarr;</span>
-              </div>
-              <h3 class="text-lg font-extrabold text-white">Status Report</h3>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                Complete the Lead Tech Daily Field Checklist, build email reports, and manage the offline queue.
-              </p>
-            </div>
-            <span class="inline-flex items-center justify-center rounded-xl bg-emerald-500 group-hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-3.5 py-2.5 transition">
-              Open Status Report
-            </span>
-          </button>
-
-          <button
-            type="button"
-            data-portal-module="pm"
-            class="portal-module-btn group text-left rounded-2xl border border-slate-800 bg-slate-900/90 hover:bg-slate-900 hover:border-amber-400/60 p-5 transition cursor-pointer flex flex-col justify-between gap-4"
-          >
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                  Module 3
-                </span>
-                <span class="text-xs font-mono text-slate-400 group-hover:text-amber-300 transition">Roll-Up &rarr;</span>
-              </div>
-              <h3 class="text-lg font-extrabold text-white">PM Summary</h3>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                Review multi-day roll-ups, logged hours, completion status, and constraints across queued reports.
-              </p>
-            </div>
-            <span class="inline-flex items-center justify-center rounded-xl bg-amber-400 group-hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-3.5 py-2.5 transition">
-              Open PM Summary
-            </span>
-          </button>
-        </div>
-
-        <!-- Inline Module Password Prompt -->
-        <div id="portalAuthPanel" class="hidden max-w-md mx-auto rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Module Access Required</span>
-              <h3 id="portalAuthTitle" class="text-base font-extrabold text-white mt-0.5">Unlock Module</h3>
-            </div>
-            <button
-              type="button"
-              id="portalCancelAuthBtn"
-              class="text-xs font-semibold text-slate-400 hover:text-white cursor-pointer"
-            >
-              Cancel
-            </button>
-          </div>
-
-          <p id="portalAuthHint" class="text-xs text-slate-400">
-            Enter the password to continue.
-          </p>
-
-          <form id="portalAuthForm" class="space-y-3" novalidate>
-            <div>
-              <label for="portalPasswordInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-                Password
-              </label>
-              <input
-                type="password"
-                id="portalPasswordInput"
-                autocomplete="current-password"
-                placeholder="Enter module password"
-                class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm font-medium text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
-              />
-              <p id="portalPasswordError" class="hidden mt-1.5 text-xs font-semibold text-rose-400">
-                Incorrect password. Please try again.
-              </p>
-            </div>
-
-            <button
-              type="submit"
-              id="portalAuthSubmitBtn"
-              class="w-full inline-flex items-center justify-center rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm px-4 py-2.5 transition cursor-pointer"
-            >
-              Continue
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-
     <!-- FIELD CHECKLIST VIEW -->
     <div id="fieldChecklistView" class="space-y-6">
       <!-- SECTION 1: Recipient Email, Auto Time & Job Selectors -->
@@ -872,98 +716,99 @@
         </div>
 
         <div id="pmSummaryContent" class="hidden">
-          <div class="p-5 space-y-5">
-            <!-- Filter Controls -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label for="pmFilterDc" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                  Filter by DC
-                </label>
-                <select id="pmFilterDc" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900">
-                  <option value="ALL">All DCs</option>
-                  <option value="DC1 Temp Camera">DC1 Temp Camera</option>
-                  <option value="DC1 TFO">DC1 TFO</option>
-                  <option value="DC2 Temp Camera">DC2 Temp Camera</option>
-                  <option value="DC2 TFO">DC2 TFO</option>
-                  <option value="DC4 Temp Camera">DC4 Temp Camera</option>
-                  <option value="DC4 TFO">DC4 TFO</option>
-                  <option value="DC5 Temp Camera">DC5 Temp Camera</option>
-                  <option value="DC5 TFO">DC5 TFO</option>
-                  <option value="DC6 Temp Camera">DC6 Temp Camera</option>
-                  <option value="DC6 TFO">DC6 TFO</option>
-                  <option value="DC7 Base Build">DC7 Base Build</option>
-                  <option value="DC7 TFO">DC7 TFO</option>
-                </select>
-              </div>
 
-              <div>
-                <label for="pmFilterTech" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                  Filter by Tech
-                </label>
-                <select id="pmFilterTech" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900">
-                  <option value="ALL">All Techs</option>
-                  <option value="Tyler">Tyler</option>
-                  <option value="Gabe">Gabe</option>
-                  <option value="Andrew">Andrew</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="pmFilterStatus" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                  Filter by Status / Blockers
-                </label>
-                <select id="pmFilterStatus" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900">
-                  <option value="ALL">All Reports</option>
-                  <option value="COMPLETED">Completed Only</option>
-                  <option value="INCOMPLETE">Not Completed</option>
-                  <option value="BLOCKED">Constraints Only</option>
-                </select>
-              </div>
+        <div class="p-5 space-y-5">
+          <!-- Filter Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="pmFilterDc" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Filter by DC
+              </label>
+              <select id="pmFilterDc" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900">
+                <option value="ALL">All DCs</option>
+                <option value="DC1 Temp Camera">DC1 Temp Camera</option>
+                <option value="DC1 TFO">DC1 TFO</option>
+                <option value="DC2 Temp Camera">DC2 Temp Camera</option>
+                <option value="DC2 TFO">DC2 TFO</option>
+                <option value="DC4 Temp Camera">DC4 Temp Camera</option>
+                <option value="DC4 TFO">DC4 TFO</option>
+                <option value="DC5 Temp Camera">DC5 Temp Camera</option>
+                <option value="DC5 TFO">DC5 TFO</option>
+                <option value="DC6 Temp Camera">DC6 Temp Camera</option>
+                <option value="DC6 TFO">DC6 TFO</option>
+                <option value="DC7 Base Build">DC7 Base Build</option>
+                <option value="DC7 TFO">DC7 TFO</option>
+              </select>
             </div>
 
-            <!-- KPI Cards -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Filtered Reports</div>
-                <div id="pmKpiCount" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">0</div>
-              </div>
-              <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Completed</div>
-                <div id="pmKpiCompleted" class="text-2xl font-extrabold text-emerald-900 mt-1 tabular-nums">0</div>
-              </div>
-              <div class="rounded-xl border border-sky-200 bg-sky-50/70 p-3.5">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Logged Hours</div>
-                <div id="pmKpiHours" class="text-2xl font-extrabold text-sky-900 mt-1 tabular-nums">0.0</div>
-              </div>
-              <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Constraints</div>
-                <div id="pmKpiBlockers" class="text-2xl font-extrabold text-amber-950 mt-1 tabular-nums">0</div>
-              </div>
+            <div>
+              <label for="pmFilterTech" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Filter by Tech
+              </label>
+              <select id="pmFilterTech" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900">
+                <option value="ALL">All Techs</option>
+                <option value="Tyler">Tyler</option>
+                <option value="Gabe">Gabe</option>
+                <option value="Andrew">Andrew</option>
+              </select>
             </div>
 
-            <!-- Roll-Up Table -->
-            <div class="overflow-x-auto rounded-xl border border-slate-200">
-              <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
-                <thead class="bg-slate-900 text-white text-left text-xs uppercase tracking-wider">
-                  <tr>
-                    <th class="px-3.5 py-2.5">DC</th>
-                    <th class="px-3.5 py-2.5">Device / Tracking DC</th>
-                    <th class="px-3.5 py-2.5">Phase</th>
-                    <th class="px-3.5 py-2.5">Tech</th>
-                    <th class="px-3.5 py-2.5">Hours</th>
-                    <th class="px-3.5 py-2.5">Constraints / Status</th>
-                  </tr>
-                </thead>
-                <tbody id="pmSummaryTableBody" class="divide-y divide-slate-200 bg-white">
-                  <tr>
-                    <td colspan="6" class="px-4 py-6 text-center text-slate-500">
-                      Queue reports in the Status Report tab to see multi-day roll-ups here.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+            <div>
+              <label for="pmFilterStatus" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Filter by Status / Blockers
+              </label>
+              <select id="pmFilterStatus" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900">
+                <option value="ALL">All Reports</option>
+                <option value="COMPLETED">Completed Only</option>
+                <option value="INCOMPLETE">Not Completed</option>
+                <option value="BLOCKED">Constraints Only</option>
+              </select>
             </div>
           </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Filtered Reports</div>
+              <div id="pmKpiCount" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">0</div>
+            </div>
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Completed</div>
+              <div id="pmKpiCompleted" class="text-2xl font-extrabold text-emerald-900 mt-1 tabular-nums">0</div>
+            </div>
+            <div class="rounded-xl border border-sky-200 bg-sky-50/70 p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Logged Hours</div>
+              <div id="pmKpiHours" class="text-2xl font-extrabold text-sky-900 mt-1 tabular-nums">0.0</div>
+            </div>
+            <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Constraints</div>
+              <div id="pmKpiBlockers" class="text-2xl font-extrabold text-amber-950 mt-1 tabular-nums">0</div>
+            </div>
+          </div>
+
+          <!-- Roll-Up Table -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead class="bg-slate-900 text-white text-left text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-3.5 py-2.5">DC</th>
+                  <th class="px-3.5 py-2.5">Device / Tracking DC</th>
+                  <th class="px-3.5 py-2.5">Phase</th>
+                  <th class="px-3.5 py-2.5">Tech</th>
+                  <th class="px-3.5 py-2.5">Hours</th>
+                  <th class="px-3.5 py-2.5">Constraints / Status</th>
+                </tr>
+              </thead>
+              <tbody id="pmSummaryTableBody" class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td colspan="6" class="px-4 py-6 text-center text-slate-500">
+                    Queue reports in the Field Checklist tab to see multi-day roll-ups here.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
         </div>
       </section>
     </div>
@@ -1017,8 +862,6 @@
     const STORAGE_KEY_EMAIL = 'lead_tech_checklist_recipient_email_v1';
     const STORAGE_KEY_DRAFT = 'lead_tech_checklist_draft_v2';
     const STORAGE_KEY_QUEUE = 'lead_tech_checklist_queue_v2';
-    const FIELD_PORTAL_PASSWORD = 'EmpireDC2026!';
-    const PM_SUMMARY_PASSWORD = 'ProMan1290!';
 
     // =========================================================================
     // Checklist Questions
@@ -1104,22 +947,10 @@
     const bannerOpenEmailBtnEl = document.getElementById('bannerOpenEmailBtn');
     const dismissReconnectBtnEl = document.getElementById('dismissReconnectBtn');
 
-    const tabPortalBtnEl = document.getElementById('tabPortalBtn');
     const tabFieldFormBtnEl = document.getElementById('tabFieldFormBtn');
     const tabPmSummaryBtnEl = document.getElementById('tabPmSummaryBtn');
-    const landingPortalViewEl = document.getElementById('landingPortalView');
     const fieldChecklistViewEl = document.getElementById('fieldChecklistView');
     const pmSummaryViewEl = document.getElementById('pmSummaryView');
-
-    const portalBackToChecklistBtnEl = document.getElementById('portalBackToChecklistBtn');
-    const portalAuthPanelEl = document.getElementById('portalAuthPanel');
-    const portalAuthTitleEl = document.getElementById('portalAuthTitle');
-    const portalAuthHintEl = document.getElementById('portalAuthHint');
-    const portalAuthFormEl = document.getElementById('portalAuthForm');
-    const portalPasswordInputEl = document.getElementById('portalPasswordInput');
-    const portalPasswordErrorEl = document.getElementById('portalPasswordError');
-    const portalCancelAuthBtnEl = document.getElementById('portalCancelAuthBtn');
-    const portalModuleButtons = document.querySelectorAll('.portal-module-btn');
 
     const connectivityPillEl = document.getElementById('connectivityPill');
     const connectivityDotEl = document.getElementById('connectivityDot');
@@ -2126,6 +1957,7 @@
       }
     }
 
+
     function clearDoorPicker() {
       if (!isDoorActiveType()) return;
       if (pickerDoorSelectEl) {
@@ -2138,11 +1970,10 @@
     }
 
     // =========================================================================
-    // Landing Portal & Password Protection
+    // PM Summary Password Protection
     // =========================================================================
-    let fieldAccessUnlocked = false;
+    const PM_SUMMARY_PASSWORD = 'ProMan1290!';
     let pmUnlocked = false;
-    let pendingPortalModule = null;
 
     const pmLockGateEl = document.getElementById('pmLockGate');
     const pmSummaryContentEl = document.getElementById('pmSummaryContent');
@@ -2150,96 +1981,6 @@
     const pmPasswordInputEl = document.getElementById('pmPasswordInput');
     const pmPasswordErrorEl = document.getElementById('pmPasswordError');
     const lockPmSummaryBtnEl = document.getElementById('lockPmSummaryBtn');
-
-    function openPortalAuthPrompt(moduleKey) {
-      pendingPortalModule = moduleKey;
-      if (!portalAuthPanelEl) return;
-
-      const isPm = moduleKey === 'pm';
-      if (portalAuthTitleEl) {
-        portalAuthTitleEl.textContent = moduleKey === 'help'
-          ? 'Unlock Need Help'
-          : isPm
-          ? 'Unlock PM Summary'
-          : 'Unlock Status Report';
-      }
-      if (portalAuthHintEl) {
-        portalAuthHintEl.textContent = isPm
-          ? 'Enter the PM Summary password to view multi-day roll-ups.'
-          : 'Enter the field access password to continue.';
-      }
-      if (portalPasswordInputEl) {
-        portalPasswordInputEl.value = '';
-        portalPasswordInputEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-500/30');
-      }
-      if (portalPasswordErrorEl) {
-        portalPasswordErrorEl.classList.add('hidden');
-      }
-
-      portalAuthPanelEl.classList.remove('hidden');
-      if (portalPasswordInputEl) {
-        setTimeout(() => portalPasswordInputEl.focus(), 40);
-      }
-    }
-
-    function closePortalAuthPrompt() {
-      pendingPortalModule = null;
-      if (portalAuthPanelEl) portalAuthPanelEl.classList.add('hidden');
-      if (portalPasswordInputEl) portalPasswordInputEl.value = '';
-      if (portalPasswordErrorEl) portalPasswordErrorEl.classList.add('hidden');
-    }
-
-    function launchPortalModule(moduleKey) {
-      closePortalAuthPrompt();
-      if (moduleKey === 'help') {
-        showToast('Opening Need Help guide...', 'success');
-        window.location.href = './help.html';
-      } else if (moduleKey === 'pm') {
-        pmUnlocked = true;
-        setActiveView('pm', { skipAuth: true });
-        renderPmSummary();
-        showToast('PM Summary unlocked.', 'success');
-      } else {
-        fieldAccessUnlocked = true;
-        setActiveView('field', { skipAuth: true });
-        showToast('Status Report unlocked.', 'success');
-      }
-    }
-
-    function handlePortalModuleClick(moduleKey) {
-      if (moduleKey === 'pm' && pmUnlocked) {
-        launchPortalModule('pm');
-        return;
-      }
-      if (moduleKey !== 'pm' && fieldAccessUnlocked) {
-        launchPortalModule(moduleKey);
-        return;
-      }
-      openPortalAuthPrompt(moduleKey);
-    }
-
-    function handlePortalAuthSubmit(event) {
-      if (event) event.preventDefault();
-      if (!pendingPortalModule) return;
-
-      const entered = portalPasswordInputEl ? portalPasswordInputEl.value : '';
-      const expected = pendingPortalModule === 'pm' ? PM_SUMMARY_PASSWORD : FIELD_PORTAL_PASSWORD;
-
-      if (entered === expected) {
-        launchPortalModule(pendingPortalModule);
-      } else {
-        if (portalPasswordErrorEl) {
-          portalPasswordErrorEl.textContent = 'Incorrect password. Please try again.';
-          portalPasswordErrorEl.classList.remove('hidden');
-        }
-        if (portalPasswordInputEl) {
-          portalPasswordInputEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/30');
-          portalPasswordInputEl.focus();
-          portalPasswordInputEl.select();
-        }
-        showToast('Incorrect password.', 'error');
-      }
-    }
 
     function syncPmLockUI(focusInput = false) {
       if (!pmLockGateEl || !pmSummaryContentEl) return;
@@ -2291,49 +2032,28 @@
     }
 
     // =========================================================================
-    // View Switching (Portal Home vs Status Report vs PM Summary)
+    // View Switching (Field Checklist vs PM Summary)
     // =========================================================================
-    function styleTabButton(btn, isActive) {
-      if (!btn) return;
-      btn.setAttribute('aria-selected', String(isActive));
-      btn.className = isActive
-        ? 'px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer'
-        : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
-    }
+    function setActiveView(viewName) {
+      state.activeView = viewName === 'pm' ? 'pm' : 'field';
+      const isPm = state.activeView === 'pm';
 
-    function setActiveView(viewName, options = {}) {
-      const skipAuth = Boolean(options.skipAuth);
-      if (viewName === 'field' && !skipAuth && !fieldAccessUnlocked) {
-        state.activeView = 'portal';
-        if (landingPortalViewEl) landingPortalViewEl.classList.remove('hidden');
-        if (fieldChecklistViewEl) fieldChecklistViewEl.classList.add('hidden');
-        if (pmSummaryViewEl) pmSummaryViewEl.classList.add('hidden');
-        styleTabButton(tabPortalBtnEl, true);
-        styleTabButton(tabFieldFormBtnEl, false);
-        styleTabButton(tabPmSummaryBtnEl, false);
-        openPortalAuthPrompt('status');
-        return;
-      }
+      fieldChecklistViewEl.classList.toggle('hidden', isPm);
+      pmSummaryViewEl.classList.toggle('hidden', !isPm);
 
-      const normalized = viewName === 'portal' ? 'portal' : (viewName === 'pm' ? 'pm' : 'field');
-      state.activeView = normalized;
-      const isPortal = normalized === 'portal';
-      const isPm = normalized === 'pm';
-      const isField = normalized === 'field';
-
-      if (landingPortalViewEl) landingPortalViewEl.classList.toggle('hidden', !isPortal);
-      if (fieldChecklistViewEl) fieldChecklistViewEl.classList.toggle('hidden', !isField);
-      if (pmSummaryViewEl) pmSummaryViewEl.classList.toggle('hidden', !isPm);
-
-      styleTabButton(tabPortalBtnEl, isPortal);
-      styleTabButton(tabFieldFormBtnEl, isField);
-      styleTabButton(tabPmSummaryBtnEl, isPm);
+      tabFieldFormBtnEl.setAttribute('aria-selected', String(!isPm));
+      tabPmSummaryBtnEl.setAttribute('aria-selected', String(isPm));
 
       if (isPm) {
+        tabPmSummaryBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer';
+        tabFieldFormBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
         syncPmLockUI(!pmUnlocked);
         if (pmUnlocked) {
           renderPmSummary();
         }
+      } else {
+        tabFieldFormBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer';
+        tabPmSummaryBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
       }
     }
 
@@ -2384,6 +2104,7 @@
     }
 
     function saveDraft() {
+      // Fresh form on every page load: do not persist form fields across page opens
       state.recipientEmail = resolveEmail(state.recipientEmail);
       if (draftSaveBadgeEl) {
         draftSaveBadgeEl.textContent = 'Fresh form per open (Queue saved)';
@@ -2410,6 +2131,8 @@
       if (recipientEmailEl) recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
       if (dcSelectEl) dcSelectEl.selectedIndex = 0;
       populateDataHallsForDc('', false);
+      resetCameraNames();
+      resetCameraNames();
       resetCameraNames();
       if (techSelectEl) techSelectEl.selectedIndex = 0;
       if (installTypeSelectEl) installTypeSelectEl.selectedIndex = 0;
@@ -2944,16 +2667,19 @@
 
       if (platform === 'android') {
         if (provider === 'outlook') {
+          // Targets Microsoft Outlook directly on Android even when Gmail is default
           const intentUrl = `intent:${mailtoQuery}#Intent;scheme=mailto;package=com.microsoft.office.outlook;S.browser_fallback_url=${encodeURIComponent(mailtoUrl)};end`;
           return { primary: intentUrl, fallback: mailtoUrl };
         }
         if (provider === 'gmail') {
+          // Targets Gmail directly on Android even when another mail app is default
           const intentUrl = `intent:${mailtoQuery}#Intent;scheme=mailto;package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(mailtoUrl)};end`;
           return { primary: intentUrl, fallback: mailtoUrl };
         }
       }
 
       if (provider === 'outlook') {
+        // iOS / non-Android mobile: use standard mailto: to avoid Outlook's "Redirect failed" error
         return { primary: mailtoUrl, fallback: mailtoUrl };
       }
       if (provider === 'gmail') {
@@ -2971,6 +2697,7 @@
       lastEmailOpenTimestamp = now;
 
       if (!isMobileDevice()) {
+        // PC / Desktop: open webmail compose in a new browser tab, falling back to mailto if pop-up blocked
         const webUrl = buildWebmailUrl(provider, toAddr, subject, body);
         const mailtoUrl = `mailto:${encodeRecipientList(toAddr)}?subject=${encodeURIComponent(subject || '')}&body=${encodeURIComponent(body || '')}`;
         const win = window.open(webUrl, '_blank', 'noopener,noreferrer');
@@ -2980,6 +2707,7 @@
         return;
       }
 
+      // Mobile: launch installed mobile app via custom scheme with mailto fallback
       const { primary, fallback } = buildMobileAppUrl(provider, toAddr, subject, body);
       const trigger = document.createElement('a');
       trigger.href = primary;
@@ -3027,4 +2755,672 @@
       if (jobRefInputEl) jobRefInputEl.selectedIndex = 0;
       if (phaseSelectEl) phaseSelectEl.selectedIndex = 0;
       if (hoursWorkedInputEl) hoursWorkedInputEl.value = '';
-      if (blockerSelectEl) blockerSelectEl
+      if (blockerSelectEl) blockerSelectEl.value = 'None - On Track';
+      if (notesInputEl) notesInputEl.value = '';
+
+      refreshAutoTime('Ready for Next Report', false, false);
+      syncValidationFeedback(false);
+      renderQuestions();
+      updateCompletionAndPreview();
+    }
+
+    function addReportToQueue(silent = false) {
+      refreshAutoTime('Queued', false, true);
+      const report = buildReport();
+
+      const record = {
+        id: `q_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        autoTime: state.autoTime,
+        reportDate: state.reportDate || getTodayISO(),
+        dc: state.dc,
+        techName: state.techName,
+        installType: state.installType,
+        deviceName: (state.deviceName || '').trim(),
+        location: (state.location || '').trim(),
+        jobRef: (state.jobRef || '').trim(),
+        phase: state.phase || '',
+        hoursWorked: parseHours(state.hoursWorked),
+        blocker: state.blocker || 'None - On Track',
+        completed: Boolean(state.completed),
+        to: resolveEmail(state.recipientEmail),
+        subject: report.subject,
+        body: report.body
+      };
+
+      state.queue.unshift(record);
+      saveQueue();
+
+      if (!silent) {
+        showToast(`Queued offline report for ${record.deviceName} (${record.dc}).`, 'success');
+      }
+      return record;
+    }
+
+    let isOpeningProvider = false;
+    function handleOpenProvider(provider) {
+      if (isOpeningProvider) return;
+      if (!validateBeforeAction()) return;
+      const providerLabel = provider === 'gmail' ? 'Gmail' : 'Outlook';
+      isOpeningProvider = true;
+      setTimeout(() => {
+        isOpeningProvider = false;
+      }, 1200);
+
+      if (!isEffectivelyOnline()) {
+        const record = addReportToQueue(true);
+        resetFormForNextReport();
+        showToast(`Offline. Queued ${record.deviceName} and reset form for next report.`, 'info');
+        return;
+      }
+
+      refreshAutoTime(providerLabel, false, false);
+      const report = buildReport();
+      try {
+        openProviderEmail(provider, report.to, report.subject, report.body);
+        resetFormForNextReport();
+        const targetLabel = isMobileDevice() ? `${providerLabel} app` : `${providerLabel} in browser`;
+        showToast(`Opening ${targetLabel} for ${report.to}. Form reset for next report.`, 'success');
+      } catch (err) {
+        const record = addReportToQueue(true);
+        resetFormForNextReport();
+        showToast(`Could not open ${providerLabel}; queued ${record.deviceName} and reset form.`, 'info');
+      }
+    }
+
+    function handleCopyReport() {
+      if (!validateBeforeAction()) return;
+
+      refreshAutoTime('Copied', false, true);
+      const report = buildReport();
+      const fullPayload = `To: ${report.to}
+Subject: ${report.subject}
+
+${report.body}`;
+
+      if (copyText(fullPayload)) {
+        copyBtnLabelEl.textContent = 'Copied!';
+        copyIconDefaultEl.classList.add('hidden');
+        copyIconSuccessEl.classList.remove('hidden');
+        showToast('Report copied to clipboard.', 'success');
+
+        setTimeout(() => {
+          copyBtnLabelEl.textContent = 'Copy Report';
+          copyIconDefaultEl.classList.remove('hidden');
+          copyIconSuccessEl.classList.add('hidden');
+        }, 2000);
+      } else {
+        showToast('Could not copy report to clipboard.', 'error');
+      }
+    }
+
+    function handleQueueOfflineReport() {
+      if (!validateBeforeAction()) return;
+      const record = addReportToQueue(true);
+      resetFormForNextReport();
+      showToast(`Queued report for ${record.deviceName} (${record.dc}). Form reset for next report.`, 'success');
+    }
+
+    // =========================================================================
+    // PM Summary Roll-Up
+    // =========================================================================
+    function getFilteredQueue() {
+      return state.queue.filter((entry) => {
+        if (state.pmFilters.dc !== 'ALL' && entry.dc !== state.pmFilters.dc) return false;
+        if (state.pmFilters.tech !== 'ALL' && entry.techName !== state.pmFilters.tech) return false;
+        const isBlocked = entry.blocker && entry.blocker !== 'None - On Track';
+        if (state.pmFilters.status === 'COMPLETED' && !entry.completed) return false;
+        if (state.pmFilters.status === 'INCOMPLETE' && entry.completed) return false;
+        if (state.pmFilters.status === 'BLOCKED' && !isBlocked) return false;
+        return true;
+      });
+    }
+
+    function renderPmSummary() {
+      if (!pmSummaryTableBodyEl) return;
+      const filtered = getFilteredQueue();
+
+      const totalHours = filtered.reduce((acc, item) => acc + parseHours(item.hoursWorked), 0);
+      const completedCount = filtered.filter((item) => Boolean(item.completed)).length;
+      const blockedCount = filtered.filter((item) => item.blocker && item.blocker !== 'None - On Track').length;
+
+      if (pmKpiCountEl) pmKpiCountEl.textContent = String(filtered.length);
+      if (pmKpiCompletedEl) pmKpiCompletedEl.textContent = String(completedCount);
+      if (pmKpiHoursEl) pmKpiHoursEl.textContent = totalHours.toFixed(1);
+      if (pmKpiBlockersEl) pmKpiBlockersEl.textContent = String(blockedCount);
+
+      pmSummaryTableBodyEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 6;
+        td.className = 'px-4 py-6 text-center text-slate-500';
+        td.textContent = state.queue.length === 0
+          ? 'No queued reports yet. Queue reports in the Field Checklist tab to build a multi-day PM summary.'
+          : 'No queued reports match the active PM filters.';
+        tr.appendChild(td);
+        pmSummaryTableBodyEl.appendChild(tr);
+        return;
+      }
+
+      filtered.forEach((entry) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+
+        const dcTd = document.createElement('td');
+        dcTd.className = 'px-3.5 py-2.5 font-semibold text-slate-900 whitespace-nowrap';
+        dcTd.textContent = entry.dc || '-';
+
+        const devTd = document.createElement('td');
+        devTd.className = 'px-3.5 py-2.5 text-slate-800';
+        devTd.textContent = entry.jobRef
+          ? `${entry.deviceName || '-'} (${entry.jobRef})`
+          : (entry.deviceName || '-');
+
+        const phaseTd = document.createElement('td');
+        phaseTd.className = 'px-3.5 py-2.5 text-slate-600';
+        phaseTd.textContent = entry.phase || entry.installType || '-';
+
+        const techTd = document.createElement('td');
+        techTd.className = 'px-3.5 py-2.5 font-medium text-slate-800 whitespace-nowrap';
+        techTd.textContent = entry.techName || '-';
+
+        const hrsTd = document.createElement('td');
+        hrsTd.className = 'px-3.5 py-2.5 font-mono font-semibold text-slate-900 tabular-nums whitespace-nowrap';
+        hrsTd.textContent = parseHours(entry.hoursWorked).toFixed(2);
+
+        const blockerTd = document.createElement('td');
+        blockerTd.className = 'px-3.5 py-2.5 whitespace-nowrap';
+        const isBlocked = entry.blocker && entry.blocker !== 'None - On Track';
+        const badge = document.createElement('span');
+        badge.className = isBlocked
+          ? 'px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold'
+          : entry.completed
+          ? 'px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold'
+          : 'px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold';
+        badge.textContent = isBlocked ? entry.blocker : (entry.completed ? 'Completed' : 'In Progress');
+        blockerTd.appendChild(badge);
+
+        tr.appendChild(dcTd);
+        tr.appendChild(devTd);
+        tr.appendChild(phaseTd);
+        tr.appendChild(techTd);
+        tr.appendChild(hrsTd);
+        tr.appendChild(blockerTd);
+        pmSummaryTableBodyEl.appendChild(tr);
+      });
+    }
+
+    // =========================================================================
+    // Offline Report Queue Management (Copy, Download .txt, Open Email, Delete, Clear All)
+    // =========================================================================
+    function queueCopyItem(id) {
+      const entry = state.queue.find((item) => item.id === id);
+      if (!entry) return;
+
+      const toAddr = resolveEmail(entry.to) || '[Required]';
+      const text = `To: ${toAddr}
+Subject: ${entry.subject}
+
+${entry.body}`;
+      if (copyText(text)) {
+        showToast(`Copied queued report (${entry.deviceName}).`, 'success');
+      } else {
+        showToast('Failed to copy queued report.', 'error');
+      }
+    }
+
+    function queueOpenEmailItem(id, provider = 'gmail') {
+      const entry = state.queue.find((item) => item.id === id);
+      if (!entry) return;
+
+      if (!isValidEmail(entry.to)) {
+        showToast('Queued report is missing a valid recipient email address.', 'error');
+        return;
+      }
+
+      if (!isEffectivelyOnline()) {
+        showToast('Offline. Reconnect to open email.', 'error');
+        return;
+      }
+
+      const providerLabel = provider === 'outlook' ? 'Outlook' : 'Gmail';
+      openProviderEmail(provider, entry.to, entry.subject, entry.body);
+      showToast(`Opening ${providerLabel} for ${entry.deviceName}...`, 'success');
+    }
+
+    function queueDeleteItem(id) {
+      state.queue = state.queue.filter((item) => item.id !== id);
+      saveQueue();
+      showToast('Deleted report from Offline Report Queue.', 'info');
+    }
+
+    function handleDownloadQueueTxt() {
+      if (state.queue.length === 0) return;
+
+      const content = state.queue
+        .map((entry, idx) => {
+          return [
+            '====================================================================',
+            `REPORT #${idx + 1} | Auto Time: ${entry.autoTime}`,
+            `To:      ${resolveEmail(entry.to) || '[Required]'}`,
+            `Subject: ${entry.subject}`,
+            '====================================================================',
+            entry.body,
+            ''
+          ].join('\n');
+        })
+        .join('\n');
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Lead_Tech_Offline_Queue_${getTodayISO()}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      showToast(`Downloaded ${state.queue.length} queued report(s) as .txt.`, 'success');
+    }
+
+    function handleClearAllQueue() {
+      if (state.queue.length === 0) return;
+      state.queue = [];
+      saveQueue();
+      showToast('Cleared all reports from Offline Report Queue.', 'info');
+    }
+
+    function renderQueue() {
+      const count = state.queue.length;
+      if (headerQueueCountEl) headerQueueCountEl.textContent = String(count);
+      if (queueSectionBadgeCountEl) queueSectionBadgeCountEl.textContent = String(count);
+
+      if (downloadQueueTxtBtnEl) downloadQueueTxtBtnEl.disabled = count === 0;
+      if (clearAllQueueBtnEl) clearAllQueueBtnEl.disabled = count === 0;
+
+      if (count === 0) {
+        if (offlineQueueEmptyEl) offlineQueueEmptyEl.classList.remove('hidden');
+        if (offlineQueueListEl) {
+          offlineQueueListEl.classList.add('hidden');
+          offlineQueueListEl.innerHTML = '';
+        }
+        return;
+      }
+
+      if (offlineQueueEmptyEl) offlineQueueEmptyEl.classList.add('hidden');
+      if (offlineQueueListEl) {
+        offlineQueueListEl.classList.remove('hidden');
+        offlineQueueListEl.innerHTML = '';
+      }
+
+      state.queue.forEach((entry) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+        const info = document.createElement('div');
+        info.className = 'space-y-1 min-w-0';
+
+        const badges = document.createElement('div');
+        badges.className = 'flex flex-wrap items-center gap-1.5';
+
+        const dcBadge = document.createElement('span');
+        dcBadge.className = 'px-2 py-0.5 rounded-md bg-slate-900 text-emerald-300 text-xs font-bold';
+        dcBadge.textContent = entry.dc || '-';
+
+        const typeBadge = document.createElement('span');
+        typeBadge.className = 'text-xs sm:text-sm font-bold text-slate-900';
+        typeBadge.textContent = entry.installType || '-';
+
+        const devBadge = document.createElement('span');
+        devBadge.className = 'px-2 py-0.5 rounded-md bg-white border border-slate-300 text-xs font-bold text-slate-800';
+        devBadge.textContent = `Device: ${entry.deviceName || '-'}`;
+
+        const locBadge = document.createElement('span');
+        locBadge.className = 'px-2 py-0.5 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-600';
+        locBadge.textContent = `Location: ${entry.location || '-'}`;
+
+        const doneBadge = document.createElement('span');
+        doneBadge.className = entry.completed
+          ? 'px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold'
+          : 'px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold';
+        doneBadge.textContent = entry.completed ? 'Completed: Yes' : 'Completed: No';
+
+        badges.appendChild(dcBadge);
+        badges.appendChild(typeBadge);
+        badges.appendChild(devBadge);
+        badges.appendChild(locBadge);
+        badges.appendChild(doneBadge);
+
+        if (parseHours(entry.hoursWorked) > 0) {
+          const hrsBadge = document.createElement('span');
+          hrsBadge.className = 'px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 border border-sky-200 text-xs font-bold tabular-nums';
+          hrsBadge.textContent = `${parseHours(entry.hoursWorked).toFixed(2)}h`;
+          badges.appendChild(hrsBadge);
+        }
+
+        const subline = document.createElement('p');
+        subline.className = 'text-[11px] font-mono text-slate-500';
+        subline.textContent = `To: ${resolveEmail(entry.to) || '[Required]'} • Tech: ${entry.techName || '-'} • Auto Time: ${entry.autoTime || '-'}`;
+
+        info.appendChild(badges);
+        info.appendChild(subline);
+
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-wrap items-center gap-2 shrink-0 self-end sm:self-center';
+
+        const openEmailItemBtn = document.createElement('button');
+        openEmailItemBtn.type = 'button';
+        openEmailItemBtn.textContent = 'Gmail';
+        openEmailItemBtn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer';
+        openEmailItemBtn.addEventListener('click', () => queueOpenEmailItem(entry.id, 'gmail'));
+
+        const openOutlookItemBtn = document.createElement('button');
+        openOutlookItemBtn.type = 'button';
+        openOutlookItemBtn.textContent = 'Outlook';
+        openOutlookItemBtn.className = 'px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold transition cursor-pointer';
+        openOutlookItemBtn.addEventListener('click', () => queueOpenEmailItem(entry.id, 'outlook'));
+
+        const copyItemBtn = document.createElement('button');
+        copyItemBtn.type = 'button';
+        copyItemBtn.textContent = 'Copy';
+        copyItemBtn.className = 'px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition cursor-pointer';
+        copyItemBtn.addEventListener('click', () => queueCopyItem(entry.id));
+
+        const deleteItemBtn = document.createElement('button');
+        deleteItemBtn.type = 'button';
+        deleteItemBtn.textContent = 'Delete';
+        deleteItemBtn.className = 'px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer';
+        deleteItemBtn.addEventListener('click', () => queueDeleteItem(entry.id));
+
+        actions.appendChild(openEmailItemBtn);
+        actions.appendChild(openOutlookItemBtn);
+        actions.appendChild(copyItemBtn);
+        actions.appendChild(deleteItemBtn);
+
+        card.appendChild(info);
+        card.appendChild(actions);
+        if (offlineQueueListEl) offlineQueueListEl.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // Event Listeners & Service Worker Registration
+    // =========================================================================
+    let eventsBound = false;
+    function bindEvents() {
+      if (eventsBound) return;
+      eventsBound = true;
+
+      tabFieldFormBtnEl.addEventListener('click', () => setActiveView('field'));
+      tabPmSummaryBtnEl.addEventListener('click', () => setActiveView('pm'));
+
+      if (pmUnlockFormEl) {
+        pmUnlockFormEl.addEventListener('submit', handlePmUnlockSubmit);
+      }
+      if (pmPasswordInputEl) {
+        pmPasswordInputEl.addEventListener('input', () => {
+          if (pmPasswordErrorEl) pmPasswordErrorEl.classList.add('hidden');
+          pmPasswordInputEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+        });
+      }
+      if (lockPmSummaryBtnEl) {
+        lockPmSummaryBtnEl.addEventListener('click', lockPmSummary);
+      }
+
+      pmFilterDcEl.addEventListener('change', (e) => {
+        state.pmFilters.dc = e.target.value;
+        renderPmSummary();
+      });
+
+      pmFilterTechEl.addEventListener('change', (e) => {
+        state.pmFilters.tech = e.target.value;
+        renderPmSummary();
+      });
+
+      pmFilterStatusEl.addEventListener('change', (e) => {
+        state.pmFilters.status = e.target.value;
+        renderPmSummary();
+      });
+
+      recipientEmailEl.addEventListener('input', (e) => {
+        state.recipientEmail = resolveEmail(e.target.value);
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
+
+      recipientEmailEl.addEventListener('blur', () => {
+        if (!isValidEmail(state.recipientEmail)) {
+          recipientEmailErrorEl.textContent = resolveEmail(state.recipientEmail)
+            ? 'Please enter a valid recipient email address (for example, name@company.com).'
+            : 'Recipient Email is required before emailing, copying, or queueing a report.';
+          recipientEmailErrorEl.classList.remove('hidden');
+          recipientEmailEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+        }
+      });
+
+      refreshTimestampBtnEl.addEventListener('click', () => {
+        refreshAutoTime('Manual Refresh', true, true);
+      });
+
+      reportDateEl.addEventListener('change', (e) => {
+        state.reportDate = e.target.value || getTodayISO();
+        saveDraft();
+        updateReportPreview();
+      });
+
+      if (cameraNameSelectEl) {
+        cameraNameSelectEl.addEventListener('change', (e) => {
+          state.cameraName = e.target.value;
+          if (cameraNameInputEl) cameraNameInputEl.value = e.target.value;
+          syncValidationFeedback(state.showValidationErrors);
+          updateReportPreview();
+        });
+      }
+
+      if (cameraNameInputEl) {
+        cameraNameInputEl.addEventListener('input', (e) => {
+          state.cameraName = e.target.value;
+          syncValidationFeedback(state.showValidationErrors);
+          updateReportPreview();
+        });
+      }
+
+      if (dataHallSelectEl) {
+        dataHallSelectEl.addEventListener('change', (e) => {
+          state.dataHall = e.target.value;
+          populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
+          populateCameraNames(state.dc, state.dataHall, false);
+          syncValidationFeedback(state.showValidationErrors);
+          saveDraft();
+          updateReportPreview();
+        });
+      }
+
+      if (pickerDoorSelectEl) {
+        pickerDoorSelectEl.addEventListener('change', applyPickedDoor);
+      }
+
+      if (clearDoorPickerBtnEl) {
+        clearDoorPickerBtnEl.addEventListener('click', clearDoorPicker);
+      }
+
+      dcSelectEl.addEventListener('change', (e) => {
+        state.dc = e.target.value;
+        populateDataHallsForDc(state.dc, false);
+        populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
+
+      techSelectEl.addEventListener('change', (e) => {
+        state.techName = e.target.value;
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
+
+      installTypeSelectEl.addEventListener('change', (e) => {
+        const selectedBranch = e.target.value;
+        state.installType = selectedBranch;
+        syncRequirementIndicators();
+        state.showValidationErrors = false;
+        const freshAnswers = {};
+        (CHECKLIST_QUESTIONS[selectedBranch] || []).forEach((item) => {
+          freshAnswers[item.id] = null;
+        });
+        state.answers = freshAnswers;
+        populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
+        populateCameraNames(state.dc, state.dataHall, false);
+        syncValidationFeedback(false);
+        saveDraft();
+        renderQuestions();
+        updateCompletionAndPreview();
+      });
+
+      deviceNameInputEl.addEventListener('input', (e) => {
+        state.deviceName = e.target.value;
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
+
+      deviceNameInputEl.addEventListener('blur', () => {
+        if (state.installType === 'Door' && !(state.deviceName || '').trim()) {
+          deviceNameErrorEl.classList.remove('hidden');
+          deviceNameInputEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+        }
+      });
+
+      jobRefInputEl.addEventListener('change', (e) => {
+        state.jobRef = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
+
+      phaseSelectEl.addEventListener('change', (e) => {
+        state.phase = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
+
+      hoursWorkedInputEl.addEventListener('input', (e) => {
+        state.hoursWorked = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
+
+      blockerSelectEl.addEventListener('change', (e) => {
+        state.blocker = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
+
+      completedToggleBtnEl.addEventListener('click', () => {
+        state.completed = !state.completed;
+        renderCompletedToggle();
+        saveDraft();
+        updateReportPreview();
+      });
+
+      notesInputEl.addEventListener('input', (e) => {
+        state.notes = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
+
+      openGmailBtnEl.addEventListener('click', () => handleOpenProvider('gmail'));
+      openOutlookBtnEl.addEventListener('click', () => handleOpenProvider('outlook'));
+      copyReportBtnEl.addEventListener('click', handleCopyReport);
+      queueOfflineReportBtnEl.addEventListener('click', handleQueueOfflineReport);
+
+      downloadQueueTxtBtnEl.addEventListener('click', handleDownloadQueueTxt);
+      clearAllQueueBtnEl.addEventListener('click', handleClearAllQueue);
+
+      headerQueueBadgeBtnEl.addEventListener('click', () => {
+        setActiveView('field');
+        offlineQueueSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      bannerOpenEmailBtnEl.addEventListener('click', () => {
+        reconnectBannerEl.classList.add('hidden');
+        if (state.queue.length > 0 && isEffectivelyOnline()) {
+          const first = state.queue[0];
+          if (!isValidEmail(first.to)) {
+            showToast('Queued report is missing a valid recipient email address.', 'error');
+            return;
+          }
+          openProviderEmail('gmail', first.to, first.subject, first.body);
+          const modeLabel = isMobileDevice() ? 'mobile mail app' : 'browser webmail';
+          showToast(`Opening ${modeLabel} for queued report (${first.deviceName})...`, 'success');
+        }
+      });
+
+      dismissReconnectBtnEl.addEventListener('click', () => {
+        state.reconnectDismissed = true;
+        reconnectBannerEl.classList.add('hidden');
+      });
+
+      window.addEventListener('online', () => handleConnectivityChange(true));
+      window.addEventListener('offline', () => handleConnectivityChange(false));
+    }
+
+    function registerServiceWorker() {
+      try {
+        if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
+        if (!window.location || !['http:', 'https:'].includes(window.location.protocol)) return;
+
+        navigator.serviceWorker
+          .register('./sw.js')
+          .then((reg) => {
+            if (reg && typeof reg.update === 'function') {
+              reg.update().catch(() => {});
+            }
+          })
+          .catch(() => {
+            // Ignored when sw.js is not yet deployed on host
+          });
+      } catch (err) {
+        // Safely guarded
+      }
+    }
+
+    function init() {
+      loadQueue();
+
+      const todayISO = getTodayISO();
+      state.reportDate = todayISO;
+      if (reportDateEl) reportDateEl.value = todayISO;
+
+      loadDraft();
+
+      if (!state.reportDate) {
+        state.reportDate = todayISO;
+        if (reportDateEl) reportDateEl.value = todayISO;
+      }
+
+      refreshAutoTime('Initial Load', false, false);
+
+      populateCameraNames(state.dc, state.dataHall, false);
+      syncRequirementIndicators();
+      bindEvents();
+      startLiveClock();
+      renderQuestions();
+      updateCompletionAndPreview();
+      renderQueue();
+      renderPmSummary();
+      syncConnectivityUI(false);
+      registerServiceWorker();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
