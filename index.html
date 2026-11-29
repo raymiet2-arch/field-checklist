@@ -351,7 +351,7 @@
 
               <div>
                 <label for="deviceNameInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                  Device Name <span class="text-rose-600">*</span>
+                  Device Name / Door <span id="deviceNameReqStar" class="text-rose-600">*</span><span id="deviceNameOptTag" class="hidden text-[10px] font-semibold normal-case text-slate-500 ml-1">(Optional for Camera)</span>
                 </label>
                 <input
                   type="text"
@@ -385,7 +385,7 @@
             <span class="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">C</span>
             <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">Camera Names</h2>
           </div>
-          <span class="text-[11px] font-semibold text-slate-500">Optional</span>
+          <span id="cameraRequiredBadge" class="text-[11px] font-semibold text-slate-500">Optional (Required for Camera)</span>
         </div>
 
         <div class="p-5 space-y-3">
@@ -403,7 +403,7 @@
 
           <div>
             <label for="cameraNameInput" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
-              Camera Name
+              Camera Name <span id="cameraNameReqStar" class="hidden text-rose-600">*</span>
             </label>
             <input
               type="text"
@@ -411,6 +411,9 @@
               placeholder="Select from dropdown or enter Camera Name"
               class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
             />
+            <p id="cameraNameError" class="hidden mt-1 text-xs font-semibold text-rose-600">
+              Camera Name is required when Installation Type is Camera.
+            </p>
           </div>
         </div>
       </section>
@@ -973,6 +976,11 @@
     const deviceNameInputEl = document.getElementById('deviceNameInput');
     const cameraNameSelectEl = document.getElementById('cameraNameSelect');
     const cameraNameInputEl = document.getElementById('cameraNameInput');
+    const cameraNameErrorEl = document.getElementById('cameraNameError');
+    const cameraRequiredBadgeEl = document.getElementById('cameraRequiredBadge');
+    const cameraNameReqStarEl = document.getElementById('cameraNameReqStar');
+    const deviceNameReqStarEl = document.getElementById('deviceNameReqStar');
+    const deviceNameOptTagEl = document.getElementById('deviceNameOptTag');
     const jobRefInputEl = document.getElementById('jobRefInput');
     const phaseSelectEl = document.getElementById('phaseSelect');
     const hoursWorkedInputEl = document.getElementById('hoursWorkedInput');
@@ -1549,6 +1557,41 @@
       if (cameraNameInputEl) cameraNameInputEl.value = '';
     }
 
+    function isCameraMode() {
+      return state.installType === 'Camera';
+    }
+
+    function syncRequirementIndicators() {
+      const camMode = isCameraMode();
+
+      if (deviceNameReqStarEl) {
+        deviceNameReqStarEl.classList.toggle('hidden', camMode);
+      }
+      if (deviceNameOptTagEl) {
+        deviceNameOptTagEl.classList.toggle('hidden', !camMode);
+      }
+      if (deviceNameInputEl) {
+        deviceNameInputEl.required = !camMode;
+      }
+
+      if (cameraNameReqStarEl) {
+        cameraNameReqStarEl.classList.toggle('hidden', !camMode);
+      }
+      if (cameraNameInputEl) {
+        cameraNameInputEl.required = camMode;
+      }
+      if (cameraRequiredBadgeEl) {
+        if (camMode) {
+          cameraRequiredBadgeEl.textContent = 'Required for Camera';
+          cameraRequiredBadgeEl.className = 'text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full';
+        } else {
+          cameraRequiredBadgeEl.textContent = 'Optional (Required for Camera)';
+          cameraRequiredBadgeEl.className = 'text-[11px] font-semibold text-slate-500';
+        }
+      }
+    }
+
+
     function clearDoorPicker() {
       if (pickerDoorSelectEl) {
         pickerDoorSelectEl.value = '';
@@ -1980,11 +2023,14 @@
     // =========================================================================
     function syncValidationFeedback(showErrors = false) {
       const emailValid = isValidEmail(state.recipientEmail);
+      syncRequirementIndicators();
+      const camMode = isCameraMode();
       const dcMissing = !state.dc;
       const dataHallMissing = !state.dataHall;
       const techMissing = !state.techName;
       const installTypeMissing = !state.installType;
-      const deviceMissing = !(state.deviceName || '').trim();
+      const deviceMissing = !camMode && !(state.deviceName || '').trim();
+      const cameraMissing = camMode && !(state.cameraName || '').trim();
       const unansweredQuestions = getUnansweredQuestions();
 
       const errorClasses = ['border-rose-500', 'ring-2', 'ring-rose-200'];
@@ -2035,9 +2081,19 @@
       if (showErrors && deviceMissing) {
         deviceNameInputEl.classList.add(...errorClasses);
         deviceNameErrorEl.classList.remove('hidden');
-      } else if (!deviceMissing) {
+      } else {
         deviceNameInputEl.classList.remove(...errorClasses);
         deviceNameErrorEl.classList.add('hidden');
+      }
+
+      if (cameraNameInputEl && cameraNameErrorEl) {
+        if (showErrors && cameraMissing) {
+          cameraNameInputEl.classList.add(...errorClasses);
+          cameraNameErrorEl.classList.remove('hidden');
+        } else {
+          cameraNameInputEl.classList.remove(...errorClasses);
+          cameraNameErrorEl.classList.add('hidden');
+        }
       }
 
       if (showErrors && (dataHallMissing || deviceMissing)) {
@@ -2087,9 +2143,14 @@
         missing.push('Installation Type');
         if (!firstInvalid) firstInvalid = installTypeSelectEl;
       }
-      if (!(state.deviceName || '').trim()) {
+      const camMode = isCameraMode();
+      if (!camMode && !(state.deviceName || '').trim()) {
         missing.push('Device Name');
         if (!firstInvalid) firstInvalid = deviceNameInputEl;
+      }
+      if (camMode && !(state.cameraName || '').trim()) {
+        missing.push('Camera Name');
+        if (!firstInvalid) firstInvalid = cameraNameInputEl;
       }
 
       const unansweredQuestions = getUnansweredQuestions();
@@ -2124,7 +2185,12 @@
       const dataHall = state.dataHall || '[Not Selected]';
       const techName = state.techName || '[Not Selected]';
       const installType = state.installType || '[Not Selected]';
-      const deviceName = (state.deviceName || '').trim() || '[Required]';
+      const camMode = installType === 'Camera';
+      const camNameTrimmed = (state.cameraName || '').trim();
+      const devNameTrimmed = (state.deviceName || '').trim();
+      const deviceName = camMode
+        ? (devNameTrimmed || '(Not Required for Camera)')
+        : (devNameTrimmed || '[Required]');
       const jobRef = (state.jobRef || '').trim();
       const phase = state.phase || '';
       const hoursVal = parseHours(state.hoursWorked);
@@ -2142,7 +2208,7 @@
         dc,
         dataHall,
         installType,
-        (state.deviceName || '').trim() || 'Device'
+        camMode ? (camNameTrimmed || 'Camera') : (devNameTrimmed || 'Device')
       ];
       if (jobRef) subjectParts.push(jobRef);
       subjectParts.push(state.completed ? 'Completed' : 'Not Completed');
@@ -2784,6 +2850,7 @@ ${entry.body}`;
       if (cameraNameInputEl) {
         cameraNameInputEl.addEventListener('input', (e) => {
           state.cameraName = e.target.value;
+          syncValidationFeedback(state.showValidationErrors);
           updateReportPreview();
         });
       }
@@ -2825,6 +2892,7 @@ ${entry.body}`;
       installTypeSelectEl.addEventListener('change', (e) => {
         const selectedBranch = e.target.value;
         state.installType = selectedBranch;
+        syncRequirementIndicators();
         state.showValidationErrors = false;
         const freshAnswers = {};
         (CHECKLIST_QUESTIONS[selectedBranch] || []).forEach((item) => {
@@ -2846,7 +2914,7 @@ ${entry.body}`;
       });
 
       deviceNameInputEl.addEventListener('blur', () => {
-        if (!(state.deviceName || '').trim()) {
+        if (!isCameraMode() && !(state.deviceName || '').trim()) {
           deviceNameErrorEl.classList.remove('hidden');
           deviceNameInputEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
         }
@@ -2962,6 +3030,7 @@ ${entry.body}`;
       refreshAutoTime('Initial Load', false, false);
 
       populateCameraNames();
+      syncRequirementIndicators();
       bindEvents();
       startLiveClock();
       renderQuestions();
