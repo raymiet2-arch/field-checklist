@@ -146,15 +146,15 @@
               </span>
             </div>
             <input
-              type="email"
+              type="text"
               id="recipientEmail"
-              value="Eelowvoltage@gmail.com"
+              value="zkahley@empireelectricqc.com, Eelowvoltage@gmail.com"
               readonly
               class="w-full rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2.5 text-sm font-bold text-slate-800 cursor-not-allowed focus:outline-none"
             />
             <p id="recipientEmailError" class="hidden mt-1 text-xs font-semibold text-rose-600"></p>
             <p class="text-[11px] text-slate-500 mt-1.5">
-              All field reports are automatically addressed to <code class="text-slate-700 font-semibold">Eelowvoltage@gmail.com</code>.
+              All field reports are automatically addressed to <code class="text-slate-700 font-semibold">zkahley@empireelectricqc.com</code> and <code class="text-slate-700 font-semibold">Eelowvoltage@gmail.com</code>.
             </p>
           </div>
 
@@ -858,7 +858,7 @@
     // =========================================================================
     // Storage Keys & Recipient Configuration
     // =========================================================================
-    const DEFAULT_RECIPIENT_EMAIL = 'Eelowvoltage@gmail.com';
+    const DEFAULT_RECIPIENT_EMAIL = 'zkahley@empireelectricqc.com, Eelowvoltage@gmail.com';
     const STORAGE_KEY_EMAIL = 'lead_tech_checklist_recipient_email_v1';
     const STORAGE_KEY_DRAFT = 'lead_tech_checklist_draft_v2';
     const STORAGE_KEY_QUEUE = 'lead_tech_checklist_queue_v2';
@@ -1088,14 +1088,20 @@
     }
 
     function resolveEmail(value) {
-      const trimmed = typeof value === 'string' ? value.trim() : '';
-      return trimmed || DEFAULT_RECIPIENT_EMAIL;
+      return DEFAULT_RECIPIENT_EMAIL;
+    }
+
+    function parseEmailList(value) {
+      return resolveEmail(value)
+        .split(',')
+        .map((e) => e.trim())
+        .filter(Boolean);
     }
 
     function isValidEmail(value) {
-      const trimmed = resolveEmail(value);
-      if (!trimmed) return false;
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+      const list = parseEmailList(value);
+      if (list.length === 0) return false;
+      return list.every((addr) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(addr));
     }
 
     function isEffectivelyOnline() {
@@ -1477,7 +1483,7 @@
         return;
       }
 
-      pickerDoorSelectEl.disabled = false;
+      pickerDoorSelectEl.disabled = !isDoorActiveType();
       const placeholder = document.createElement('option');
       placeholder.value = '';
       placeholder.textContent = `Select Device / Door (${doors.length})...`;
@@ -1500,6 +1506,7 @@
     }
 
     function applyPickedDoor() {
+      if (!isDoorActiveType()) return;
       const dc = state.dc || (dcSelectEl ? dcSelectEl.value : '');
       const hall = state.dataHall || (dataHallSelectEl ? dataHallSelectEl.value : '');
       const doorIdxRaw = pickerDoorSelectEl ? pickerDoorSelectEl.value : '';
@@ -1794,7 +1801,7 @@
         return;
       }
 
-      cameraNameSelectEl.disabled = false;
+      cameraNameSelectEl.disabled = !isCameraMode();
       const placeholder = document.createElement('option');
       placeholder.value = '';
       placeholder.textContent = `Select Camera Name (${hallCams.length})...`;
@@ -1871,10 +1878,56 @@
       if (doorBlockEl) {
         doorBlockEl.classList.toggle('opacity-45', !doorActive);
         doorBlockEl.classList.toggle('grayscale', !doorActive);
+        doorBlockEl.classList.toggle('pointer-events-none', !doorActive);
+        doorBlockEl.classList.toggle('select-none', !doorActive);
+        doorBlockEl.setAttribute('aria-disabled', String(!doorActive));
       }
+      if (pickerDoorSelectEl) {
+        if (!doorActive) {
+          pickerDoorSelectEl.disabled = true;
+          pickerDoorSelectEl.value = '';
+        } else {
+          const dc = state.dc || (dcSelectEl ? dcSelectEl.value : '');
+          const hall = state.dataHall || (dataHallSelectEl ? dataHallSelectEl.value : '');
+          const doors = (DC_HALL_DOOR_CATALOG[dc] && DC_HALL_DOOR_CATALOG[dc][hall]) || [];
+          pickerDoorSelectEl.disabled = !(dc && hall && state.installType && doors.length > 0);
+        }
+      }
+      if (deviceNameInputEl) {
+        deviceNameInputEl.disabled = !doorActive;
+        if (!doorActive) {
+          deviceNameInputEl.value = '';
+          state.deviceName = '';
+        }
+      }
+      if (clearDoorPickerBtnEl) {
+        clearDoorPickerBtnEl.disabled = !doorActive;
+      }
+
       if (cameraBlockEl) {
         cameraBlockEl.classList.toggle('opacity-45', !camMode);
         cameraBlockEl.classList.toggle('grayscale', !camMode);
+        cameraBlockEl.classList.toggle('pointer-events-none', !camMode);
+        cameraBlockEl.classList.toggle('select-none', !camMode);
+        cameraBlockEl.setAttribute('aria-disabled', String(!camMode));
+      }
+      if (cameraNameSelectEl) {
+        if (!camMode) {
+          cameraNameSelectEl.disabled = true;
+          cameraNameSelectEl.value = '';
+        } else {
+          const dc = state.dc || (dcSelectEl ? dcSelectEl.value : '');
+          const hall = state.dataHall || (dataHallSelectEl ? dataHallSelectEl.value : '');
+          const cams = (DC_HALL_CAMERA_CATALOG[dc] && DC_HALL_CAMERA_CATALOG[dc][hall]) || [];
+          cameraNameSelectEl.disabled = !(dc && hall && cams.length > 0);
+        }
+      }
+      if (cameraNameInputEl) {
+        cameraNameInputEl.disabled = !camMode;
+        if (!camMode) {
+          cameraNameInputEl.value = '';
+          state.cameraName = '';
+        }
       }
 
       if (cameraRequiredBadgeEl) {
@@ -1906,6 +1959,7 @@
 
 
     function clearDoorPicker() {
+      if (!isDoorActiveType()) return;
       if (pickerDoorSelectEl) {
         pickerDoorSelectEl.value = '';
         pickerDoorSelectEl.disabled = true;
@@ -2589,8 +2643,12 @@
     // =========================================================================
     // Email, Copy & Offline Queue Actions
     // =========================================================================
+    function encodeRecipientList(toAddr) {
+      return parseEmailList(toAddr).map((addr) => encodeURIComponent(addr)).join(',');
+    }
+
     function buildWebmailUrl(provider, toAddr, subject, body) {
-      const encTo = encodeURIComponent(resolveEmail(toAddr));
+      const encTo = encodeRecipientList(toAddr);
       const encSub = encodeURIComponent(subject || '');
       const encBody = encodeURIComponent(body || '');
       if (provider === 'outlook') {
@@ -2601,7 +2659,7 @@
 
     function buildMobileAppUrl(provider, toAddr, subject, body) {
       const platform = getDevicePlatform();
-      const encTo = encodeURIComponent(resolveEmail(toAddr));
+      const encTo = encodeRecipientList(toAddr);
       const encSub = encodeURIComponent(subject || '');
       const encBody = encodeURIComponent(body || '');
       const mailtoQuery = `${encTo}?subject=${encSub}&body=${encBody}`;
@@ -2641,7 +2699,7 @@
       if (!isMobileDevice()) {
         // PC / Desktop: open webmail compose in a new browser tab, falling back to mailto if pop-up blocked
         const webUrl = buildWebmailUrl(provider, toAddr, subject, body);
-        const mailtoUrl = `mailto:${encodeURIComponent(resolveEmail(toAddr))}?subject=${encodeURIComponent(subject || '')}&body=${encodeURIComponent(body || '')}`;
+        const mailtoUrl = `mailto:${encodeRecipientList(toAddr)}?subject=${encodeURIComponent(subject || '')}&body=${encodeURIComponent(body || '')}`;
         const win = window.open(webUrl, '_blank', 'noopener,noreferrer');
         if (!win) {
           window.location.href = mailtoUrl;
@@ -3216,6 +3274,7 @@ ${entry.body}`;
         });
         state.answers = freshAnswers;
         populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
+        populateCameraNames(state.dc, state.dataHall, false);
         syncValidationFeedback(false);
         saveDraft();
         renderQuestions();
