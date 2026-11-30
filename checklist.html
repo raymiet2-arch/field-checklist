@@ -3144,32 +3144,8 @@ ${entry.body}`;
       if (eventsBound) return;
       eventsBound = true;
 
-      if (tabPortalBtnEl) tabPortalBtnEl.addEventListener('click', () => setActiveView('portal'));
-      tabFieldFormBtnEl.addEventListener('click', () => setActiveView('field'));
-      tabPmSummaryBtnEl.addEventListener('click', () => setActiveView('pm'));
-
-      portalModuleButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const mod = btn.getAttribute('data-portal-module');
-          if (mod) handlePortalModuleClick(mod);
-        });
-      });
-
-      if (portalAuthFormEl) {
-        portalAuthFormEl.addEventListener('submit', handlePortalAuthSubmit);
-      }
-      if (portalPasswordInputEl) {
-        portalPasswordInputEl.addEventListener('input', () => {
-          if (portalPasswordErrorEl) portalPasswordErrorEl.classList.add('hidden');
-          portalPasswordInputEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-500/30');
-        });
-      }
-      if (portalCancelAuthBtnEl) {
-        portalCancelAuthBtnEl.addEventListener('click', closePortalAuthPrompt);
-      }
-      if (portalBackToChecklistBtnEl) {
-        portalBackToChecklistBtnEl.addEventListener('click', () => setActiveView('field'));
-      }
+      if (tabFieldFormBtnEl) tabFieldFormBtnEl.addEventListener('click', () => setActiveView('field'));
+      if (tabPmSummaryBtnEl) tabPmSummaryBtnEl.addEventListener('click', () => setActiveView('pm'));
 
       if (pmUnlockFormEl) {
         pmUnlockFormEl.addEventListener('submit', handlePmUnlockSubmit);
@@ -3184,47 +3160,59 @@ ${entry.body}`;
         lockPmSummaryBtnEl.addEventListener('click', lockPmSummary);
       }
 
-      pmFilterDcEl.addEventListener('change', (e) => {
-        state.pmFilters.dc = e.target.value;
-        renderPmSummary();
-      });
+      if (pmFilterDcEl) {
+        pmFilterDcEl.addEventListener('change', (e) => {
+          state.pmFilters.dc = e.target.value;
+          renderPmSummary();
+        });
+      }
 
-      pmFilterTechEl.addEventListener('change', (e) => {
-        state.pmFilters.tech = e.target.value;
-        renderPmSummary();
-      });
+      if (pmFilterTechEl) {
+        pmFilterTechEl.addEventListener('change', (e) => {
+          state.pmFilters.tech = e.target.value;
+          renderPmSummary();
+        });
+      }
 
-      pmFilterStatusEl.addEventListener('change', (e) => {
-        state.pmFilters.status = e.target.value;
-        renderPmSummary();
-      });
+      if (pmFilterStatusEl) {
+        pmFilterStatusEl.addEventListener('change', (e) => {
+          state.pmFilters.status = e.target.value;
+          renderPmSummary();
+        });
+      }
 
-      recipientEmailEl.addEventListener('input', (e) => {
-        state.recipientEmail = resolveEmail(e.target.value);
-        syncValidationFeedback(state.showValidationErrors);
-        saveDraft();
-        updateReportPreview();
-      });
+      if (recipientEmailEl) {
+        recipientEmailEl.addEventListener('input', (e) => {
+          state.recipientEmail = resolveEmail(e.target.value);
+          syncValidationFeedback(state.showValidationErrors);
+          saveDraft();
+          updateReportPreview();
+        });
 
-      recipientEmailEl.addEventListener('blur', () => {
-        if (!isValidEmail(state.recipientEmail)) {
-          recipientEmailErrorEl.textContent = resolveEmail(state.recipientEmail)
-            ? 'Please enter a valid recipient email address (for example, name@company.com).'
-            : 'Recipient Email is required before emailing, copying, or queueing a report.';
-          recipientEmailErrorEl.classList.remove('hidden');
-          recipientEmailEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
-        }
-      });
+        recipientEmailEl.addEventListener('blur', () => {
+          if (!isValidEmail(state.recipientEmail)) {
+            recipientEmailErrorEl.textContent = resolveEmail(state.recipientEmail)
+              ? 'Please enter a valid recipient email address (for example, name@company.com).'
+              : 'Recipient Email is required before emailing, copying, or queueing a report.';
+            recipientEmailErrorEl.classList.remove('hidden');
+            recipientEmailEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+          }
+        });
+      }
 
-      refreshTimestampBtnEl.addEventListener('click', () => {
-        refreshAutoTime('Manual Refresh', true, true);
-      });
+      if (refreshTimestampBtnEl) {
+        refreshTimestampBtnEl.addEventListener('click', () => {
+          refreshAutoTime('Manual Refresh', true, true);
+        });
+      }
 
-      reportDateEl.addEventListener('change', (e) => {
-        state.reportDate = e.target.value || getTodayISO();
-        saveDraft();
-        updateReportPreview();
-      });
+      if (reportDateEl) {
+        reportDateEl.addEventListener('change', (e) => {
+          state.reportDate = e.target.value || getTodayISO();
+          saveDraft();
+          updateReportPreview();
+        });
+      }
 
       if (cameraNameSelectEl) {
         cameraNameSelectEl.addEventListener('change', (e) => {
@@ -3262,122 +3250,148 @@ ${entry.body}`;
         clearDoorPickerBtnEl.addEventListener('click', clearDoorPicker);
       }
 
-      dcSelectEl.addEventListener('change', (e) => {
-        state.dc = e.target.value;
-        populateDataHallsForDc(state.dc, false);
-        populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
-        syncValidationFeedback(state.showValidationErrors);
-        saveDraft();
-        updateReportPreview();
-      });
-
-      techSelectEl.addEventListener('change', (e) => {
-        state.techName = e.target.value;
-        syncValidationFeedback(state.showValidationErrors);
-        saveDraft();
-        updateReportPreview();
-      });
-
-      installTypeSelectEl.addEventListener('change', (e) => {
-        const selectedBranch = e.target.value;
-        state.installType = selectedBranch;
-        syncRequirementIndicators();
-        state.showValidationErrors = false;
-        const freshAnswers = {};
-        (CHECKLIST_QUESTIONS[selectedBranch] || []).forEach((item) => {
-          freshAnswers[item.id] = null;
+      if (dcSelectEl) {
+        dcSelectEl.addEventListener('change', (e) => {
+          state.dc = e.target.value;
+          populateDataHallsForDc(state.dc, false);
+          populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
+          syncValidationFeedback(state.showValidationErrors);
+          saveDraft();
+          updateReportPreview();
         });
-        state.answers = freshAnswers;
-        populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
-        populateCameraNames(state.dc, state.dataHall, false);
-        syncValidationFeedback(false);
-        saveDraft();
-        renderQuestions();
-        updateCompletionAndPreview();
-      });
+      }
 
-      deviceNameInputEl.addEventListener('input', (e) => {
-        state.deviceName = e.target.value;
-        syncValidationFeedback(state.showValidationErrors);
-        saveDraft();
-        updateReportPreview();
-      });
+      if (techSelectEl) {
+        techSelectEl.addEventListener('change', (e) => {
+          state.techName = e.target.value;
+          syncValidationFeedback(state.showValidationErrors);
+          saveDraft();
+          updateReportPreview();
+        });
+      }
 
-      deviceNameInputEl.addEventListener('blur', () => {
-        if (state.installType === 'Door' && !(state.deviceName || '').trim()) {
-          deviceNameErrorEl.classList.remove('hidden');
-          deviceNameInputEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
-        }
-      });
+      if (installTypeSelectEl) {
+        installTypeSelectEl.addEventListener('change', (e) => {
+          const selectedBranch = e.target.value;
+          state.installType = selectedBranch;
+          syncRequirementIndicators();
+          state.showValidationErrors = false;
+          const freshAnswers = {};
+          (CHECKLIST_QUESTIONS[selectedBranch] || []).forEach((item) => {
+            freshAnswers[item.id] = null;
+          });
+          state.answers = freshAnswers;
+          populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
+          populateCameraNames(state.dc, state.dataHall, false);
+          syncValidationFeedback(false);
+          saveDraft();
+          renderQuestions();
+          updateCompletionAndPreview();
+        });
+      }
 
-      jobRefInputEl.addEventListener('change', (e) => {
-        state.jobRef = e.target.value;
-        saveDraft();
-        updateReportPreview();
-      });
+      if (deviceNameInputEl) {
+        deviceNameInputEl.addEventListener('input', (e) => {
+          state.deviceName = e.target.value;
+          syncValidationFeedback(state.showValidationErrors);
+          saveDraft();
+          updateReportPreview();
+        });
 
-      phaseSelectEl.addEventListener('change', (e) => {
-        state.phase = e.target.value;
-        saveDraft();
-        updateReportPreview();
-      });
-
-      hoursWorkedInputEl.addEventListener('input', (e) => {
-        state.hoursWorked = e.target.value;
-        saveDraft();
-        updateReportPreview();
-      });
-
-      blockerSelectEl.addEventListener('change', (e) => {
-        state.blocker = e.target.value;
-        saveDraft();
-        updateReportPreview();
-      });
-
-      completedToggleBtnEl.addEventListener('click', () => {
-        state.completed = !state.completed;
-        renderCompletedToggle();
-        saveDraft();
-        updateReportPreview();
-      });
-
-      notesInputEl.addEventListener('input', (e) => {
-        state.notes = e.target.value;
-        saveDraft();
-        updateReportPreview();
-      });
-
-      openGmailBtnEl.addEventListener('click', () => handleOpenProvider('gmail'));
-      openOutlookBtnEl.addEventListener('click', () => handleOpenProvider('outlook'));
-      copyReportBtnEl.addEventListener('click', handleCopyReport);
-      queueOfflineReportBtnEl.addEventListener('click', handleQueueOfflineReport);
-
-      downloadQueueTxtBtnEl.addEventListener('click', handleDownloadQueueTxt);
-      clearAllQueueBtnEl.addEventListener('click', handleClearAllQueue);
-
-      headerQueueBadgeBtnEl.addEventListener('click', () => {
-        setActiveView('field');
-        offlineQueueSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-
-      bannerOpenEmailBtnEl.addEventListener('click', () => {
-        reconnectBannerEl.classList.add('hidden');
-        if (state.queue.length > 0 && isEffectivelyOnline()) {
-          const first = state.queue[0];
-          if (!isValidEmail(first.to)) {
-            showToast('Queued report is missing a valid recipient email address.', 'error');
-            return;
+        deviceNameInputEl.addEventListener('blur', () => {
+          if (state.installType === 'Door' && !(state.deviceName || '').trim()) {
+            deviceNameErrorEl.classList.remove('hidden');
+            deviceNameInputEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
           }
-          openProviderEmail('gmail', first.to, first.subject, first.body);
-          const modeLabel = isMobileDevice() ? 'mobile mail app' : 'browser webmail';
-          showToast(`Opening ${modeLabel} for queued report (${first.deviceName})...`, 'success');
-        }
-      });
+        });
+      }
 
-      dismissReconnectBtnEl.addEventListener('click', () => {
-        state.reconnectDismissed = true;
-        reconnectBannerEl.classList.add('hidden');
-      });
+      if (jobRefInputEl) {
+        jobRefInputEl.addEventListener('change', (e) => {
+          state.jobRef = e.target.value;
+          saveDraft();
+          updateReportPreview();
+        });
+      }
+
+      if (phaseSelectEl) {
+        phaseSelectEl.addEventListener('change', (e) => {
+          state.phase = e.target.value;
+          saveDraft();
+          updateReportPreview();
+        });
+      }
+
+      if (hoursWorkedInputEl) {
+        hoursWorkedInputEl.addEventListener('input', (e) => {
+          state.hoursWorked = e.target.value;
+          saveDraft();
+          updateReportPreview();
+        });
+      }
+
+      if (blockerSelectEl) {
+        blockerSelectEl.addEventListener('change', (e) => {
+          state.blocker = e.target.value;
+          saveDraft();
+          updateReportPreview();
+        });
+      }
+
+      if (completedToggleBtnEl) {
+        completedToggleBtnEl.addEventListener('click', () => {
+          state.completed = !state.completed;
+          renderCompletedToggle();
+          saveDraft();
+          updateReportPreview();
+        });
+      }
+
+      if (notesInputEl) {
+        notesInputEl.addEventListener('input', (e) => {
+          state.notes = e.target.value;
+          saveDraft();
+          updateReportPreview();
+        });
+      }
+
+      if (openGmailBtnEl) openGmailBtnEl.addEventListener('click', () => handleOpenProvider('gmail'));
+      if (openOutlookBtnEl) openOutlookBtnEl.addEventListener('click', () => handleOpenProvider('outlook'));
+      if (copyReportBtnEl) copyReportBtnEl.addEventListener('click', handleCopyReport);
+      if (queueOfflineReportBtnEl) queueOfflineReportBtnEl.addEventListener('click', handleQueueOfflineReport);
+
+      if (downloadQueueTxtBtnEl) downloadQueueTxtBtnEl.addEventListener('click', handleDownloadQueueTxt);
+      if (clearAllQueueBtnEl) clearAllQueueBtnEl.addEventListener('click', handleClearAllQueue);
+
+      if (headerQueueBadgeBtnEl) {
+        headerQueueBadgeBtnEl.addEventListener('click', () => {
+          setActiveView('field');
+          if (offlineQueueSectionEl) offlineQueueSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      if (bannerOpenEmailBtnEl) {
+        bannerOpenEmailBtnEl.addEventListener('click', () => {
+          reconnectBannerEl.classList.add('hidden');
+          if (state.queue.length > 0 && isEffectivelyOnline()) {
+            const first = state.queue[0];
+            if (!isValidEmail(first.to)) {
+              showToast('Queued report is missing a valid recipient email address.', 'error');
+              return;
+            }
+            openProviderEmail('gmail', first.to, first.subject, first.body);
+            const modeLabel = isMobileDevice() ? 'mobile mail app' : 'browser webmail';
+            showToast(`Opening ${modeLabel} for queued report (${first.deviceName})...`, 'success');
+          }
+        });
+      }
+
+      if (dismissReconnectBtnEl) {
+        dismissReconnectBtnEl.addEventListener('click', () => {
+          state.reconnectDismissed = true;
+          reconnectBannerEl.classList.add('hidden');
+        });
+      }
 
       window.addEventListener('online', () => handleConnectivityChange(true));
       window.addEventListener('offline', () => handleConnectivityChange(false));
