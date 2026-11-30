@@ -3,754 +3,189 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Field Guides &amp; Wiring Diagrams</title>
+  <title>Tech Guide &amp; Wiring Diagrams &bull; Need Help?</title>
+  <link rel="icon" href="data:," />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-alt: #0b1120;
-      --border: #334155;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0284c7;
-      --wire-red: #ef4444;
-      --wire-black: #111827;
-      --wire-green: #22c55e;
-      --wire-white: #f8fafc;
-      --wire-cat6: #3b82f6;
-      --badge-bg: rgba(56, 189, 248, 0.14);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      padding-bottom: 4rem;
-    }
-
-    /* Sticky Top Navigation & Controls */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1rem;
-    }
-
-    .header-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--surface);
-      color: var(--text);
-      text-decoration: none;
-      border: 1px solid var(--border);
-      padding: 0.5rem 0.9rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .back-btn:hover {
-      background: #273549;
-      border-color: var(--accent);
-    }
-
-    .page-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .search-input {
-      flex: 1 1 260px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.65rem 0.95rem;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent);
-    }
-
-    .filter-pills {
-      display: flex;
-      gap: 0.45rem;
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
-
-    .pill {
-      background: var(--surface);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      padding: 0.45rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s;
-    }
-
-    .pill:hover {
-      color: var(--text);
-      border-color: #475569;
-    }
-
-    .pill.active {
-      background: var(--accent);
-      color: #0f172a;
-      border-color: var(--accent);
-    }
-
-    /* Main Container */
-    main {
-      max-width: 1080px;
-      margin: 1.25rem auto 0;
-      padding: 0 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    /* Core Field Rule Callout */
-    .rule-banner {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(30, 41, 59, 0.9));
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 1rem 1.15rem;
-    }
-
-    .rule-banner h2 {
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      margin-bottom: 0.3rem;
-    }
-
-    .rule-banner p {
-      font-size: 0.95rem;
-      color: var(--text);
-    }
-
-    /* Quick-Reference Termination Matrix */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .card-header {
-      padding: 1rem 1.2rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .card-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-    }
-
-    .badge {
-      background: var(--badge-bg);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .card-body {
-      padding: 1.2rem;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-      text-align: left;
-    }
-
-    th, td {
-      padding: 0.75rem 0.85rem;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    th {
-      background: var(--surface-alt);
-      color: var(--accent);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Wire Color Swatches */
-    .swatch {
-      display: inline-block;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      margin-right: 5px;
-      vertical-align: middle;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
-    .swatch.red { background: var(--wire-red); }
-    .swatch.black { background: var(--wire-black); }
-    .swatch.green { background: var(--wire-green); }
-    .swatch.white { background: var(--wire-white); }
-    .swatch.cat6 { background: var(--wire-cat6); }
-
-    /* Guide Grid */
-    .guides-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-    }
-
-    .guide-steps {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      margin-bottom: 1rem;
-    }
-
-    .guide-steps li {
-      position: relative;
-      padding-left: 1.45rem;
-      font-size: 0.95rem;
-    }
-
-    .guide-steps li::before {
-      content: "▸";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: bold;
-    }
-
-    .diagram-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.85rem;
-      overflow-x: auto;
-    }
-
-    .diagram-caption {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 0.5rem;
-      text-align: center;
-    }
-
-    /* Field Lingo Grid */
-    .lingo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 0.9rem;
-    }
-
-    .lingo-item {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.9rem;
-    }
-
-    .lingo-term {
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 0.98rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .lingo-def {
-      font-size: 0.9rem;
-      color: #e2e8f0;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 2.5rem 1rem;
-      color: var(--text-muted);
-      display: none;
-    }
-
-    svg {
-      display: block;
-      margin: 0 auto;
-      max-width: 100%;
-      height: auto;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
   </style>
 </head>
-<body>
-
-  <header>
-    <div class="header-inner">
-      <div class="top-bar">
-        <a href="index.html" class="back-btn" onclick="if (history.length > 1) { history.back(); return false; }">
-          <span>←</span> Back to Field Report
-        </a>
-        <div class="page-title">Field Guides &amp; Wiring Diagrams</div>
+<body class="bg-slate-100 text-slate-900 min-h-screen antialiased selection:bg-emerald-200 selection:text-slate-950">
+  <header class="bg-slate-900 text-white border-b border-slate-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <a href="./index.html" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 underline">
+            &larr; Landing Page
+          </a>
+          <span class="text-slate-600">&bull;</span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-sky-400">
+            Tech Guide &amp; Wiring Diagrams
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">
+          Need Help? &bull; Tech Guide &amp; Wiring Reference
+        </h1>
       </div>
 
-      <div class="search-row">
-        <input
-          type="search"
-          id="searchInput"
-          class="search-input"
-          placeholder="Search devices, wire colors, hinges, intercom, lingo..."
-          aria-label="Search guides and wiring diagrams"
-        />
-        <div class="filter-pills" role="tablist">
-          <button class="pill active" data-filter="all">All Guides</button>
-          <button class="pill" data-filter="diagram">Wiring Diagrams</button>
-          <button class="pill" data-filter="table">Quick Reference</button>
-          <button class="pill" data-filter="lingo">Field Lingo</button>
-        </div>
+      <div class="inline-flex rounded-xl bg-slate-800 p-1 border border-slate-700" role="navigation" aria-label="Page Switcher">
+        <a
+          href="./checklist.html"
+          class="px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition"
+        >
+          Status Report
+        </a>
+        <a
+          href="./pm-summary.html"
+          class="px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition"
+        >
+          PM Summary
+        </a>
+        <a
+          href="./help.html"
+          aria-current="page"
+          class="px-3 py-1 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition"
+        >
+          Need Help?
+        </a>
       </div>
     </div>
   </header>
 
-  <main id="contentContainer">
-    <!-- Core Field Rule -->
-    <section class="rule-banner" data-category="lingo" data-keywords="core rule define by what you see wire colors conductor counts terminations no power talk">
-      <h2>Core Field Rule — Define by What You See</h2>
-      <p>
-        Describe every connection strictly by <strong>what is physically visible</strong>: wire colors, conductor counts, and exact terminal landings at the device or head end. Never use confusing line-voltage or IT jargon when explaining field terminations.
-      </p>
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Quick Navigation Strip -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 class="text-base font-extrabold text-slate-900">Field Technician Reference</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+          Standard wire pull, door hardware, camera, and intercom wiring notes for field installations.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="./checklist.html" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+          Go to Status Report &rarr;
+        </a>
+        <a href="./pm-summary.html" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+          Go to PM Summary &rarr;
+        </a>
+      </div>
     </section>
 
-    <!-- Quick-Reference Termination Matrix -->
-    <section class="card filterable-section" data-category="table" data-keywords="quick reference termination table door contact sounder transfer hinge cylinder recessed flat cameras intercom dry contact">
-      <div class="card-header">
-        <h2 class="card-title">Quick-Reference Termination Table</h2>
-        <span class="badge">Standard Landings</span>
+    <!-- Wiring Diagrams (SVG Schematics) -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Diagram 1: Access Door & Lock / REX / CR / BR -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700">Wiring Diagram 1: Access Door Assembly</h3>
+          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Door / CR / BR / REX</span>
+        </div>
+        <div class="p-4 space-y-3">
+          <svg viewBox="0 0 520 250" class="w-full h-auto rounded-xl border border-slate-200 bg-slate-950 text-white">
+            <rect x="18" y="20" width="140" height="210" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2" />
+            <text x="88" y="44" text-anchor="middle" fill="#34d399" font-size="12" font-weight="bold">PANEL / MER / IDF</text>
+            <text x="88" y="72" text-anchor="middle" fill="#cbd5e1" font-size="10">Access / ADO Cable</text>
+            <text x="88" y="122" text-anchor="middle" fill="#cbd5e1" font-size="10">Reader / Biometric</text>
+            <text x="88" y="172" text-anchor="middle" fill="#cbd5e1" font-size="10">Lock / REX / Contact</text>
+            <text x="88" y="212" text-anchor="middle" fill="#94a3b8" font-size="9">Leave Slack &amp; Label</text>
+
+            <rect x="345" y="20" width="157" height="210" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2" />
+            <text x="423" y="44" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="bold">DOOR / FRAME</text>
+            <rect x="362" y="60" width="123" height="34" rx="5" fill="#1e293b" stroke="#475569" />
+            <text x="423" y="81" text-anchor="middle" fill="#f8fafc" font-size="10">Card Reader (CR)</text>
+            <rect x="362" y="106" width="123" height="34" rx="5" fill="#1e293b" stroke="#475569" />
+            <text x="423" y="127" text-anchor="middle" fill="#f8fafc" font-size="10">Biometric (BR) + IP</text>
+            <rect x="362" y="152" width="123" height="34" rx="5" fill="#1e293b" stroke="#475569" />
+            <text x="423" y="173" text-anchor="middle" fill="#f8fafc" font-size="10">REX / Sounder / DC</text>
+            <rect x="362" y="194" width="123" height="26" rx="5" fill="#1e293b" stroke="#475569" />
+            <text x="423" y="211" text-anchor="middle" fill="#fbbf24" font-size="10">Lock Power / Relays</text>
+
+            <line x1="158" y1="76" x2="362" y2="76" stroke="#34d399" stroke-width="2.5" stroke-dasharray="5,3" />
+            <text x="260" y="70" text-anchor="middle" fill="#34d399" font-size="10">Reader / Composite</text>
+
+            <line x1="158" y1="123" x2="362" y2="123" stroke="#38bdf8" stroke-width="2.5" />
+            <text x="260" y="117" text-anchor="middle" fill="#38bdf8" font-size="10">Cat6 / Data + Power</text>
+
+            <line x1="158" y1="169" x2="362" y2="169" stroke="#fbbf24" stroke-width="2.5" />
+            <text x="260" y="163" text-anchor="middle" fill="#fbbf24" font-size="10">REX / DPS / Sounder</text>
+
+            <line x1="158" y1="207" x2="362" y2="207" stroke="#f87171" stroke-width="2.5" />
+            <text x="260" y="201" text-anchor="middle" fill="#f87171" font-size="10">Fail-Safe / Fail-Secure Lock</text>
+          </svg>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Verify drywall and paint status, confirm reader/biometric mounting, terminate REX and lock circuits cleanly, and check BR programming before marking Door complete.
+          </p>
+        </div>
       </div>
-      <div class="card-body">
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Hardware Device</th>
-                <th>Cable / Media</th>
-                <th>Primary Wire Colors</th>
-                <th>Termination Point / Function</th>
-                <th>Notes &amp; Orientation</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Door Contact</strong></td>
-                <td>2-Conductor</td>
-                <td>Standard Pair</td>
-                <td>First hardware in sequence</td>
-                <td>Documented first; refer to final wiring diagram</td>
-              </tr>
-              <tr>
-                <td><strong>Sounder</strong></td>
-                <td>2-Conductor</td>
-                <td><span class="swatch red"></span>Red (+) / <span class="swatch black"></span>Black (-)</td>
-                <td>Red to (+), Black to (-)</td>
-                <td><strong>Mount with terminations facing the bottom</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Transfer Hinge</strong></td>
-                <td>4-Conductor</td>
-                <td>
-                  <span class="swatch red"></span>Red, <span class="swatch black"></span>Black,
-                  <span class="swatch green"></span>Green, <span class="swatch white"></span>White
-                </td>
-                <td><strong>Red/Black:</strong> Lock<br><strong>Green/White:</strong> REX</td>
-                <td>Identical landing for cylinder, recessed, or flat hinge</td>
-              </tr>
-              <tr>
-                <td><strong>Cameras</strong></td>
-                <td>Network Cable</td>
-                <td>Standard RJ45 Pairs</td>
-                <td>Direct RJ45 port connection</td>
-                <td>Literally just plug the RJ45 connector into the camera</td>
-              </tr>
-              <tr>
-                <td><strong>Intercom (Main)</strong></td>
-                <td>Cat6</td>
-                <td>4-Pair Network</td>
-                <td>Network Port / Data</td>
-                <td>Primary system operation</td>
-              </tr>
-              <tr>
-                <td><strong>Intercom (Signal)</strong></td>
-                <td>Tail Leads</td>
-                <td>Rear Cable Tail</td>
-                <td>Control Panel Dry Contact Input</td>
-                <td>Closed circuit signals head end (wire order does not matter)</td>
-              </tr>
-            </tbody>
-          </table>
+
+      <!-- Diagram 2: IP Camera & Intercom -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700">Wiring Diagram 2: Camera &amp; Intercom</h3>
+          <span class="text-[11px] font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-full">Cat6 / PoE / Intercom</span>
+        </div>
+        <div class="p-4 space-y-3">
+          <svg viewBox="0 0 520 250" class="w-full h-auto rounded-xl border border-slate-200 bg-slate-950 text-white">
+            <rect x="18" y="20" width="145" height="210" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2" />
+            <text x="90" y="44" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="bold">IDF / MDF SWITCH</text>
+            <text x="90" y="78" text-anchor="middle" fill="#cbd5e1" font-size="10">PoE Switch Port</text>
+            <text x="90" y="94" text-anchor="middle" fill="#94a3b8" font-size="9">Cat6 Home Run</text>
+            <text x="90" y="156" text-anchor="middle" fill="#cbd5e1" font-size="10">Intercom / Door I/O</text>
+            <text x="90" y="172" text-anchor="middle" fill="#94a3b8" font-size="9">Cat6 + Access Wire</text>
+
+            <rect x="342" y="20" width="160" height="96" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2" />
+            <text x="422" y="44" text-anchor="middle" fill="#34d399" font-size="11" font-weight="bold">IP CAMERA ENDPOINT</text>
+            <text x="422" y="66" text-anchor="middle" fill="#cbd5e1" font-size="10">J-Box &amp; Mud Ring</text>
+            <text x="422" y="84" text-anchor="middle" fill="#cbd5e1" font-size="10">Mount + Aim + IP</text>
+            <text x="422" y="102" text-anchor="middle" fill="#fbbf24" font-size="9">Verify Link &amp; Stream</text>
+
+            <rect x="342" y="134" width="160" height="96" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2" />
+            <text x="422" y="158" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="bold">INTERCOM STATION</text>
+            <text x="422" y="180" text-anchor="middle" fill="#cbd5e1" font-size="10">Wall / Pedestal Mount</text>
+            <text x="422" y="198" text-anchor="middle" fill="#cbd5e1" font-size="10">Audio + Strike Trigger</text>
+            <text x="422" y="216" text-anchor="middle" fill="#94a3b8" font-size="9">Test Call &amp; Release</text>
+
+            <line x1="163" y1="74" x2="342" y2="74" stroke="#38bdf8" stroke-width="2.5" />
+            <text x="252" y="68" text-anchor="middle" fill="#38bdf8" font-size="10">Cat6 (PoE)</text>
+
+            <line x1="163" y1="168" x2="342" y2="168" stroke="#fbbf24" stroke-width="2.5" />
+            <text x="252" y="162" text-anchor="middle" fill="#fbbf24" font-size="10">Cat6 + Access Wire</text>
+          </svg>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Confirm J-box and mud ring installation, pull Cat6 cleanly, mount and IP the camera, and verify audio/door release on intercoms.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- Dynamic Guides & Wiring Diagrams Container -->
-    <section id="guidesList" class="guides-grid"></section>
-
-    <!-- Field Lingo Glossary -->
-    <section class="card filterable-section" data-category="lingo" data-keywords="field lingo glossary head end landing conductor dc door contact data center sounder transfer hinge rex lock circuit network cable cat6 rj45 dry contact wet contact continuity closed circuit west campus east campus substation">
-      <div class="card-header">
-        <h2 class="card-title">Complete Field Lingo &amp; Contact Definitions</h2>
-        <span class="badge">Field Terminology</span>
+    <!-- Tech Guide Checklist & Workflow Reference -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+      <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">Tech Guide: Daily Field Checklist &amp; Reporting Steps</h2>
       </div>
-      <div class="card-body">
-        <div id="lingoGrid" class="lingo-grid"></div>
-      </div>
-    </section>
-
-    <div id="emptyState" class="empty-state">
-      No matching guides, wire colors, or field terms found. Try clearing your search or switching tabs.
-    </div>
-  </main>
-
-  <script>
-    /**
-     * ============================================================================
-     * MODULAR DATA SECTION: ADD NEW GUIDES, DIAGRAMS, OR LINGO BELOW
-     * To add a new guide later, simply copy one object in `FIELD_GUIDES` and paste!
-     * ============================================================================
-     */
-    const FIELD_GUIDES = [
-      {
-        id: "transfer-hinge",
-        category: "diagram",
-        badge: "4-Conductor Wiring",
-        title: "Transfer Hinge (Cylinder, Recessed, or Flat Hinge)",
-        keywords: "transfer hinge cylinder recessed flat 4-conductor red black green white lock rex request to exit head end",
-        steps: [
-          "<strong>Applies to all hinge styles:</strong> Wired identically whether installing a cylinder hinge, recessed hinge, or flat hinge.",
-          "<strong>Cable Run:</strong> Pull a <strong>4-conductor</strong> cable from the head end to the frame hinge prep.",
-          "<strong>Lock Circuit:</strong> Land the <strong>Red</strong> and <strong>Black</strong> wires for the lock.",
-          "<strong>REX (Request to Exit):</strong> Land the <strong>Green</strong> and <strong>White</strong> wires for the exit trigger circuit."
-        ],
-        caption: "Point-to-Point Landing: Head End 4-Conductor to Electrified Transfer Hinge",
-        svg: `
-          <svg viewBox="0 0 720 210" width="720" height="210" role="img" aria-label="Transfer Hinge 4-Conductor Wiring Diagram">
-            <!-- Head End Box -->
-            <rect x="20" y="25" width="180" height="160" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-            <text x="110" y="52" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">HEAD END PANEL</text>
-            <text x="110" y="70" fill="#94a3b8" font-size="11" text-anchor="middle">4-Conductor Home Run</text>
-
-            <!-- Terminals Left -->
-            <circle cx="185" cy="92" r="5" fill="#ef4444"/>
-            <circle cx="185" cy="116" r="5" fill="#94a3b8"/>
-            <circle cx="185" cy="140" r="5" fill="#22c55e"/>
-            <circle cx="185" cy="164" r="5" fill="#f8fafc"/>
-
-            <!-- Wires -->
-            <line x1="190" y1="92" x2="495" y2="92" stroke="#ef4444" stroke-width="4"/>
-            <text x="342" y="85" fill="#fca5a5" font-size="12" font-weight="bold" text-anchor="middle">RED WIRE — LOCK CIRCUIT</text>
-
-            <line x1="190" y1="116" x2="495" y2="116" stroke="#64748b" stroke-width="4"/>
-            <text x="342" y="109" fill="#cbd5e1" font-size="12" font-weight="bold" text-anchor="middle">BLACK WIRE — LOCK CIRCUIT</text>
-
-            <line x1="190" y1="140" x2="495" y2="140" stroke="#22c55e" stroke-width="4"/>
-            <text x="342" y="133" fill="#86efac" font-size="12" font-weight="bold" text-anchor="middle">GREEN WIRE — REX (REQUEST TO EXIT)</text>
-
-            <line x1="190" y1="164" x2="495" y2="164" stroke="#f8fafc" stroke-width="4"/>
-            <text x="342" y="157" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">WHITE WIRE — REX (REQUEST TO EXIT)</text>
-
-            <!-- Hinge Box -->
-            <rect x="495" y="25" width="205" height="160" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-            <text x="597" y="52" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">TRANSFER HINGE</text>
-            <text x="597" y="69" fill="#94a3b8" font-size="11" text-anchor="middle">Cylinder / Recessed / Flat</text>
-
-            <text x="515" y="96" fill="#fca5a5" font-size="12" font-weight="bold">Lock Lead (+)</text>
-            <text x="515" y="120" fill="#cbd5e1" font-size="12" font-weight="bold">Lock Lead (-)</text>
-            <text x="515" y="144" fill="#86efac" font-size="12" font-weight="bold">REX Leg A</text>
-            <text x="515" y="168" fill="#f8fafc" font-size="12" font-weight="bold">REX Leg B</text>
-          </svg>
-        `
-      },
-      {
-        id: "sounder-wiring",
-        category: "diagram",
-        badge: "2-Conductor Wiring",
-        title: "Door Sounder Wiring & Physical Orientation",
-        keywords: "sounder audible 2-conductor red positive black negative mount terminations bottom orientation",
-        steps: [
-          "<strong>Cabling Setup:</strong> Run a <strong>2-conductor</strong> cable (Red and Black) from the head end to the sounder location.",
-          "<strong>Red Wire:</strong> Land to the <strong>positive (+)</strong> lead.",
-          "<strong>Black Wire:</strong> Land to the <strong>negative (-)</strong> lead.",
-          "<strong>Physical Mounting:</strong> Mount and orient the sounder so that the <strong>terminations face the bottom</strong>."
-        ],
-        caption: "Point-to-Point Landing: 2-Conductor Sounder with Bottom-Facing Terminations",
-        svg: `
-          <svg viewBox="0 0 720 195" width="720" height="195" role="img" aria-label="Sounder 2-Conductor Wiring and Orientation Diagram">
-            <!-- Head End -->
-            <rect x="20" y="25" width="180" height="145" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-            <text x="110" y="55" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">HEAD END PANEL</text>
-            <text x="110" y="75" fill="#94a3b8" font-size="11" text-anchor="middle">2-Conductor Cable</text>
-
-            <!-- Wires -->
-            <line x1="200" y1="95" x2="495" y2="95" stroke="#ef4444" stroke-width="4"/>
-            <text x="347" y="87" fill="#fca5a5" font-size="12" font-weight="bold" text-anchor="middle">RED WIRE → POSITIVE (+)</text>
-
-            <line x1="200" y1="130" x2="495" y2="130" stroke="#64748b" stroke-width="4"/>
-            <text x="347" y="122" fill="#cbd5e1" font-size="12" font-weight="bold" text-anchor="middle">BLACK WIRE → NEGATIVE (-)</text>
-
-            <!-- Sounder Device -->
-            <rect x="495" y="20" width="205" height="155" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-            <text x="597" y="48" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">DOOR SOUNDER</text>
-            <rect x="520" y="64" width="155" height="76" rx="6" fill="#0f172a" stroke="#475569"/>
-            <text x="545" y="99" fill="#fca5a5" font-size="12" font-weight="bold">(+) Red Lead</text>
-            <text x="545" y="133" fill="#cbd5e1" font-size="12" font-weight="bold">(-) Black Lead</text>
-            <text x="597" y="162" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">▼ TERMINATIONS AT BOTTOM ▼</text>
-          </svg>
-        `
-      },
-      {
-        id: "intercom-and-cameras",
-        category: "diagram",
-        badge: "Cat6 & Dry Contact",
-        title: "Intercom & IP Camera Field Connections",
-        keywords: "intercom camera cameras cat6 network cable rj45 dry contact closed circuit continuity rear tail",
-        steps: [
-          "<strong>IP Cameras:</strong> Pull a standard network cable terminated with an RJ45 plug—<strong>literally just plug the RJ45 connector into the camera</strong>.",
-          "<strong>Intercom Main Connection:</strong> Runs on a dedicated <strong>Cat6 network cable</strong> for primary communications and network connection.",
-          "<strong>Intercom Head-End Signaling:</strong> Uses the wire tail coming out the back of the intercom as a <strong>dry contact</strong> to signal the main control panel.",
-          "<strong>Dry Contact Rule:</strong> Wire order/polarity does not matter—it simply completes a <strong>closed circuit (continuity)</strong> with minimal voltage."
-        ],
-        caption: "Point-to-Point Landing: Cat6 Network & Rear Tail Dry Contact Signaling",
-        svg: `
-          <svg viewBox="0 0 720 220" width="720" height="220" role="img" aria-label="Intercom and IP Camera Wiring Diagram">
-            <!-- Network Switch / Head End -->
-            <rect x="20" y="20" width="195" height="180" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-            <text x="117" y="48" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">HEAD END / NETWORK</text>
-            <text x="117" y="88" fill="#93c5fd" font-size="12" font-weight="bold" text-anchor="middle">Network Switch Port</text>
-            <line x1="35" y1="115" x2="200" y2="115" stroke="#334155"/>
-            <text x="117" y="148" fill="#86efac" font-size="12" font-weight="bold" text-anchor="middle">Main Control Panel</text>
-            <text x="117" y="166" fill="#94a3b8" font-size="11" text-anchor="middle">(Dry Contact Input)</text>
-
-            <!-- Cat6 Camera Line -->
-            <line x1="215" y1="58" x2="495" y2="58" stroke="#3b82f6" stroke-width="4"/>
-            <text x="355" y="50" fill="#93c5fd" font-size="11" font-weight="bold" text-anchor="middle">CAT6 NETWORK CABLE (RJ45 PLUG)</text>
-
-            <!-- Cat6 Intercom Line -->
-            <line x1="215" y1="95" x2="495" y2="128" stroke="#3b82f6" stroke-width="4"/>
-            <text x="355" y="96" fill="#93c5fd" font-size="11" font-weight="bold" text-anchor="middle">DEDICATED CAT6 CABLE</text>
-
-            <!-- Dry Contact Pair -->
-            <line x1="215" y1="158" x2="495" y2="158" stroke="#22c55e" stroke-width="3" stroke-dasharray="6,4"/>
-            <text x="355" y="176" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">REAR TAIL LEAD — DRY CONTACT (POLARITY FREE)</text>
-
-            <!-- Camera Box -->
-            <rect x="495" y="20" width="205" height="68" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-            <text x="597" y="48" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle">IP CAMERA</text>
-            <text x="597" y="68" fill="#93c5fd" font-size="11" text-anchor="middle">Direct RJ45 Plug-In</text>
-
-            <!-- Intercom Box -->
-            <rect x="495" y="102" width="205" height="98" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-            <text x="597" y="128" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle">INTERCOM UNIT</text>
-            <text x="597" y="150" fill="#93c5fd" font-size="11" text-anchor="middle">RJ45 Network Port</text>
-            <text x="597" y="172" fill="#86efac" font-size="11" text-anchor="middle">Rear Tail → Closed Circuit</text>
-          </svg>
-        `
-      },
-      {
-        id: "door-contact-sequence",
-        category: "diagram",
-        badge: "Sequence #1",
-        title: "Door Contact (DC) — First Hardware in Sequence",
-        keywords: "door contact dc sequence first magnetic sensor open closed status 2-conductor",
-        steps: [
-          "<strong>Sequence Position:</strong> Documented and tracked as the <strong>first access control hardware component</strong> in the door installation sequence.",
-          "<strong>Function:</strong> Magnetic/physical sensor at the door opening that monitors open or closed door status.",
-          "<strong>Cable Media:</strong> Standard 2-conductor pair run back to the head end (refer to site-specific final schematic for exact terminal block numbers)."
-        ],
-        caption: "Door Installation Sequence #1: Door Contact Status Loop to Head End",
-        svg: `
-          <svg viewBox="0 0 720 165" width="720" height="165" role="img" aria-label="Door Contact Sequence Wiring Diagram">
-            <rect x="20" y="25" width="180" height="115" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-            <text x="110" y="68" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">HEAD END PANEL</text>
-            <text x="110" y="90" fill="#94a3b8" font-size="11" text-anchor="middle">Door Status Zone</text>
-
-            <line x1="200" y1="72" x2="495" y2="72" stroke="#f8fafc" stroke-width="3"/>
-            <line x1="200" y1="92" x2="495" y2="92" stroke="#94a3b8" stroke-width="3"/>
-            <text x="347" y="60" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">2-CONDUCTOR PAIR (CLOSED LOOP WHEN DOOR SHUT)</text>
-
-            <rect x="495" y="25" width="205" height="115" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-            <text x="597" y="65" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">DOOR CONTACT (DC)</text>
-            <text x="597" y="88" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">1st Hardware in Sequence</text>
-            <text x="597" y="108" fill="#94a3b8" font-size="11" text-anchor="middle">Frame &amp; Door Magnet</text>
-          </svg>
-        `
-      }
-    ];
-
-    const FIELD_LINGO = [
-      { term: "Head End", def: "The central control panel/enclosure location where all field cables run back to and land on the main control panel / main board." },
-      { term: "Landing / Land", def: "Physically connecting and securing stripped conductors onto their designated screw terminals or wire leads at the device or head-end board." },
-      { term: "Conductor / Multi-Conductor", def: "Standard low-voltage jacketed cable containing individual color-coded insulated wires (e.g., 2-conductor red/black or 4-conductor red/black/green/white)." },
-      { term: "DC (Dual Meaning)", def: "(1) Door Contact: magnetic/physical sensor monitoring open/closed door status. (2) Data Center: facility building designation (DC1–DC7, Base Builds, TFOs)." },
-      { term: "Sounder", def: "Audible notification device at the door wired with 2-conductor (Red to +, Black to -) and mounted so terminations face the bottom." },
-      { term: "Transfer Hinge", def: "Electrified door hinge passing wiring from frame into door; wired identically whether cylinder, recessed, or flat hinge." },
-      { term: "REX (Request to Exit)", def: "Exit-side switch/trigger circuit landed on the Green and White wires on transfer hinges that signals the main panel when someone exits." },
-      { term: "Lock Circuit", def: "Physical lock wiring landed on Red and Black wires (on transfer hinges, Red/Black land for lock; on 2-conductor leads, Red to + and Black to -)." },
-      { term: "Dry Contact", def: "Connection where wire order/polarity does not matter—it only matters that the wires connect to complete a closed circuit (continuity) with minimal voltage." },
-      { term: "Wet Contact", def: "Connection carrying active 12V–24V transfer over the circuit, meaning wire polarity/leads matter." },
-      { term: "Continuity / Closed Circuit", def: "A complete, unbroken electrical path between two connected wires (verified when a dry contact closes to signal the main control panel)." },
-      { term: "Site Designations", def: "West Campus & East Campus (campus field build sectors) and Substation (utility/electrical substation perimeter & access infrastructure, e.g., Hayden)." }
-    ];
-
-    // Render Guides
-    const guidesList = document.getElementById("guidesList");
-    FIELD_GUIDES.forEach(guide => {
-      const article = document.createElement("article");
-      article.className = "card filterable-section";
-      article.dataset.category = guide.category;
-      article.dataset.keywords = `${guide.title} ${guide.keywords} ${guide.steps.join(" ")}`.toLowerCase();
-
-      article.innerHTML = `
-        <div class="card-header">
-          <h2 class="card-title">${guide.title}</h2>
-          <span class="badge">${guide.badge}</span>
-        </div>
-        <div class="card-body">
-          <ul class="guide-steps">
-            ${guide.steps.map(step => `<li>${step}</li>`).join("")}
+      <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+          <h3 class="font-extrabold text-slate-900">1. Wire Pulls (Access, ADO, Security Rack)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-slate-600">
+            <li>Verify whether string is already in the pathway.</li>
+            <li>Record whether wire is left in the Overhead J-box or run down to equipment locations.</li>
+            <li>Note any pathway obstructions or multi-day constraints in the report.</li>
           </ul>
-          <div class="diagram-box">
-            ${guide.svg}
-            <div class="diagram-caption">${guide.caption}</div>
-          </div>
         </div>
-      `;
-      guidesList.appendChild(article);
-    });
-
-    // Render Field Lingo
-    const lingoGrid = document.getElementById("lingoGrid");
-    FIELD_LINGO.forEach(item => {
-      const div = document.createElement("div");
-      div.className = "lingo-item";
-      div.dataset.keywords = `${item.term} ${item.def}`.toLowerCase();
-      div.innerHTML = `
-        <div class="lingo-term">${item.term}</div>
-        <div class="lingo-def">${item.def}</div>
-      `;
-      lingoGrid.appendChild(div);
-    });
-
-    // Live Search & Category Filtering
-    const searchInput = document.getElementById("searchInput");
-    const pills = document.querySelectorAll(".pill");
-    const emptyState = document.getElementById("emptyState");
-    let activeFilter = "all";
-
-    function applyFilters() {
-      const query = searchInput.value.trim().toLowerCase();
-      const sections = document.querySelectorAll(".filterable-section, .rule-banner");
-      let visibleCount = 0;
-
-      sections.forEach(sec => {
-        const cat = sec.dataset.category;
-        const matchesTab = activeFilter === "all" || cat === activeFilter;
-
-        if (!matchesTab) {
-          sec.style.display = "none";
-          return;
-        }
-
-        // Special handling for individual lingo cards inside the glossary section
-        if (sec.querySelector("#lingoGrid")) {
-          const items = sec.querySelectorAll(".lingo-item");
-          let visibleItems = 0;
-          items.forEach(item => {
-            const match = !query || item.dataset.keywords.includes(query);
-            item.style.display = match ? "" : "none";
-            if (match) visibleItems++;
-          });
-          sec.style.display = visibleItems > 0 ? "" : "none";
-          if (visibleItems > 0) visibleCount++;
-          return;
-        }
-
-        const keywords = (sec.dataset.keywords || sec.textContent).toLowerCase();
-        const matchesQuery = !query || keywords.includes(query);
-        sec.style.display = matchesQuery ? "" : "none";
-        if (matchesQuery) visibleCount++;
-      });
-
-      emptyState.style.display = visibleCount === 0 ? "block" : "none";
-    }
-
-    searchInput.addEventListener("input", applyFilters);
-
-    pills.forEach(pill => {
-      pill.addEventListener("click", () => {
-        pills.forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
-        activeFilter = pill.dataset.filter;
-        applyFilters();
-      });
-    });
-  </script>
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+          <h3 class="font-extrabold text-slate-900">2. Sending &amp; Queueing Reports</h3>
+          <ul class="list-disc pl-5 space-y-1 text-slate-600">
+            <li>Select DC, Data Hall, Installation Type, and target Door or Camera Name.</li>
+            <li>Answer all required checklist questions for the selected installation type.</li>
+            <li>Use <strong>Open Gmail</strong>, <strong>Open Outlook</strong>, <strong>Copy Report</strong>, or <strong>Queue / Save Offline Report</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
