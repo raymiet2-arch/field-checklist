@@ -1,109 +1,72 @@
-import os, base64, io
-from PIL import Image
-
-print("Current dir files:", os.listdir("."))
-
-# Recreate the clean index.html file in the sandbox so it exists as a file on disk
-im = Image.open("input_file_7.png")
-im_small = im.resize((632, 179), Image.Resampling.LANCZOS)
-buf = io.BytesIO()
-im_small.save(buf, format="PNG", optimize=True)
-logo_data_uri = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("utf-8")
-
-updated_index_html = f"""<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Empire Electric &bull; Field Operations Portal</title>
+  <title>Field Operations Portal</title>
   <link rel="icon" href="data:," />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body {{
+    body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }}
-    .empire-accent-bar {{
-      height: 4px;
-      background: linear-gradient(90deg, #f97316 0%, #ea580c 45%, #c2410c 100%);
-    }}
+    }
   </style>
 </head>
-<body class="bg-stone-100 text-zinc-900 min-h-screen antialiased selection:bg-orange-200 selection:text-zinc-950 flex flex-col">
-  <!-- Top Brand Accent Stripe -->
-  <div class="empire-accent-bar w-full"></div>
-
-  <!-- Header with Empire Electric Logo Badge -->
-  <header class="bg-zinc-950 text-white border-b border-zinc-800 shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-4 min-w-0">
-        <!-- Logo Plinth in Header -->
-        <a
-          href="./index.html"
-          class="bg-white rounded-xl px-3 py-2 shadow-sm border border-zinc-700/80 flex items-center shrink-0 hover:border-orange-500 transition"
-          title="Empire Electric Field Operations"
-        >
-          <img
-            src="{logo_data_uri}"
-            alt="Empire Electric Logo"
-            class="h-8 sm:h-10 w-auto object-contain block"
-          />
+<body class="bg-stone-100 text-neutral-900 min-h-screen antialiased selection:bg-orange-200 selection:text-neutral-950">
+  <header class="bg-neutral-900 text-white border-b border-neutral-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4">
+        <a href="./index.html" class="bg-white rounded-lg px-2.5 py-1.5 flex items-center shrink-0">
+          <img src="./Full-Logo-Empire.png" alt="Empire Electric" class="h-8 sm:h-9 w-auto object-contain block" />
         </a>
-
-        <div class="min-w-0">
+        <div>
           <div class="flex items-center gap-2">
-            <span class="inline-block w-2 h-2 rounded-full bg-orange-500"></span>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-orange-400">
-              Commercial Low-Voltage &bull; Field Operations Portal
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#E8611A]"></span>
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#F07828]">
+              Field Operations &bull; Multi-Page Portal
             </span>
           </div>
-          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white mt-0.5 truncate">
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">
             Field Operations Landing Page
           </h1>
         </div>
       </div>
-
-      <span class="text-xs font-mono text-zinc-400">Select a workspace below</span>
+      <span class="text-xs font-mono text-neutral-400">Select a workspace below</span>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-1">
-    <section class="bg-white rounded-2xl shadow-sm border border-stone-200/90 p-6 sm:p-8 space-y-6">
-      <div class="flex flex-wrap items-end justify-between gap-2 pb-4 border-b border-stone-200/80">
-        <div class="space-y-1">
-          <h2 class="text-2xl font-extrabold tracking-tight text-zinc-900">
-            Choose Where to Go
-          </h2>
-          <p class="text-sm text-zinc-600">
-            Each button opens its dedicated page directly.
-          </p>
-        </div>
-        <span class="text-xs font-bold uppercase tracking-wider text-orange-700 bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">
-          Empire Electric Field Suite
-        </span>
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <section class="bg-white rounded-2xl shadow-sm border border-neutral-200/90 p-6 sm:p-8 space-y-6">
+      <div class="space-y-1.5">
+        <h2 class="text-2xl font-extrabold tracking-tight text-neutral-900">
+          Choose Where to Go
+        </h2>
+        <p class="text-sm text-neutral-600">
+          Each button opens its dedicated page directly.
+        </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <!-- Button 1: Need Help? -> Tech Guide & Wiring Diagram Page -->
         <a
           href="./help.html"
-          class="group rounded-2xl border-2 border-stone-200 hover:border-orange-500 bg-stone-50/70 hover:bg-orange-50/30 p-6 transition flex flex-col justify-between gap-5 shadow-2xs"
+          class="group rounded-2xl border-2 border-neutral-200 hover:border-[#525252] bg-neutral-50 hover:bg-neutral-100/70 p-6 transition flex flex-col justify-between gap-5 shadow-2xs"
         >
-          <div class="space-y-2.5">
-            <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-zinc-200/80 text-zinc-800 border border-zinc-300/80">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-neutral-200 text-[#4D4D4F] border border-neutral-300">
               Tech Guide &amp; Wiring
             </span>
-            <h3 class="text-xl font-extrabold text-zinc-900 group-hover:text-orange-700 transition">
+            <h3 class="text-xl font-extrabold text-neutral-900 group-hover:text-[#4D4D4F]">
               Need Help?
             </h3>
-            <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+            <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
               Open the tech guide and wiring diagram reference page.
             </p>
           </div>
-          <span class="inline-flex items-center justify-between w-full rounded-xl bg-zinc-700 group-hover:bg-zinc-800 text-white font-bold text-sm px-4 py-3 transition">
+          <span class="inline-flex items-center justify-between w-full rounded-xl bg-[#4D4D4F] group-hover:bg-[#3A3A3C] text-white font-bold text-sm px-4 py-3 transition">
             <span>Open Need Help?</span>
             <span aria-hidden="true">&rarr;</span>
           </span>
@@ -112,20 +75,20 @@ updated_index_html = f"""<!DOCTYPE html>
         <!-- Button 2: Status Report -> Lead Tech Daily Field Page -->
         <a
           href="./checklist.html"
-          class="group rounded-2xl border-2 border-orange-500 hover:border-orange-600 bg-orange-50/40 hover:bg-orange-50/75 p-6 transition flex flex-col justify-between gap-5 shadow-2xs"
+          class="group rounded-2xl border-2 border-[#E8611A]/60 hover:border-[#D45112] bg-orange-50/40 hover:bg-orange-50/80 p-6 transition flex flex-col justify-between gap-5 shadow-2xs"
         >
-          <div class="space-y-2.5">
-            <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-orange-100 text-orange-900 border border-orange-300">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-orange-100 text-[#C2450E] border border-orange-200">
               Daily Field Form
             </span>
-            <h3 class="text-xl font-extrabold text-zinc-900 group-hover:text-orange-800 transition">
+            <h3 class="text-xl font-extrabold text-neutral-900 group-hover:text-[#C2450E]">
               Status Report
             </h3>
-            <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+            <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
               Open the Lead Tech Daily Field Checklist page, email report builder, and offline queue.
             </p>
           </div>
-          <span class="inline-flex items-center justify-between w-full rounded-xl bg-orange-600 group-hover:bg-orange-700 text-white font-bold text-sm px-4 py-3 transition">
+          <span class="inline-flex items-center justify-between w-full rounded-xl bg-[#E8611A] group-hover:bg-[#C94B10] text-white font-bold text-sm px-4 py-3 transition">
             <span>Open Status Report</span>
             <span aria-hidden="true">&rarr;</span>
           </span>
@@ -134,20 +97,20 @@ updated_index_html = f"""<!DOCTYPE html>
         <!-- Button 3: PM Summary -> PM Summary Page -->
         <a
           href="./pm-summary.html"
-          class="group rounded-2xl border-2 border-stone-200 hover:border-zinc-900 bg-stone-50/70 hover:bg-stone-100/80 p-6 transition flex flex-col justify-between gap-5 shadow-2xs"
+          class="group rounded-2xl border-2 border-neutral-200 hover:border-neutral-900 bg-neutral-50 hover:bg-neutral-100/70 p-6 transition flex flex-col justify-between gap-5 shadow-2xs"
         >
-          <div class="space-y-2.5">
-            <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-neutral-200/90 text-neutral-800 border border-neutral-300">
               Multi-Day Roll-Up
             </span>
-            <h3 class="text-xl font-extrabold text-zinc-900 group-hover:text-zinc-950 transition">
+            <h3 class="text-xl font-extrabold text-neutral-900 group-hover:text-neutral-950">
               PM Summary
             </h3>
-            <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+            <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
               Open the PM Summary page to filter queued reports, hours, completion, and constraints.
             </p>
           </div>
-          <span class="inline-flex items-center justify-between w-full rounded-xl bg-zinc-950 group-hover:bg-zinc-800 text-white font-bold text-sm px-4 py-3 transition">
+          <span class="inline-flex items-center justify-between w-full rounded-xl bg-neutral-900 group-hover:bg-neutral-800 text-white font-bold text-sm px-4 py-3 transition">
             <span>Open PM Summary</span>
             <span aria-hidden="true">&rarr;</span>
           </span>
@@ -155,16 +118,5 @@ updated_index_html = f"""<!DOCTYPE html>
       </div>
     </section>
   </main>
-
-  <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-4 text-xs text-zinc-500 flex flex-wrap items-center justify-between gap-2">
-    <span>Empire Electric &bull; Field Operations Portal</span>
-    <span class="font-mono">index.html</span>
-  </footer>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(updated_index_html)
-
-print("Wrote index.html, exists:", os.path.exists("index.html"), "size:", os.path.getsize("index.html"))
