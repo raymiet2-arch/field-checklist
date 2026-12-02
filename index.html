@@ -570,6 +570,151 @@
         </div>
       </section>
 
+
+      <!-- SECTION 3C: Daily Staffing & Shift Plan (Per DC & Data Hall) -->
+      <section id="hallStaffingSection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-slate-900 text-emerald-400 text-[11px] font-extrabold uppercase">Staffing</span>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">
+              Daily Staffing &amp; Shift Plan (DC &amp; Data Hall)
+            </h2>
+          </div>
+          <span id="staffingActiveTargetBadge" class="text-[11px] font-bold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full">
+            Select DC &amp; Data Hall above
+          </span>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="staffOnsiteInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Number of Staff Onsite
+              </label>
+              <input
+                type="number"
+                id="staffOnsiteInput"
+                min="0"
+                step="1"
+                placeholder="e.g. 4"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+              />
+            </div>
+
+            <div>
+              <label for="plannedHoursInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Planned Work Hours for the Day
+              </label>
+              <input
+                type="number"
+                id="plannedHoursInput"
+                min="0"
+                max="24"
+                step="0.25"
+                placeholder="e.g. 10.0"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+              />
+            </div>
+          </div>
+
+          <!-- Shift(s) Being Worked -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                Shift(s) Being Worked
+              </label>
+              <span class="text-[11px] text-slate-500">Select one or more shifts</span>
+            </div>
+            <div id="shiftOptionsGroup" class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                data-shift="Day Shift"
+                aria-pressed="false"
+                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+              >
+                Day Shift
+              </button>
+              <button
+                type="button"
+                data-shift="Swing / 2nd Shift"
+                aria-pressed="false"
+                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+              >
+                Swing / 2nd Shift
+              </button>
+              <button
+                type="button"
+                data-shift="Night / 3rd Shift"
+                aria-pressed="false"
+                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+              >
+                Night / 3rd Shift
+              </button>
+              <button
+                type="button"
+                data-shift="Weekend / OT"
+                aria-pressed="false"
+                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+              >
+                Weekend / OT
+              </button>
+            </div>
+            <div class="mt-2">
+              <input
+                type="text"
+                id="shiftCustomInput"
+                placeholder="Optional shift window or details (e.g. 06:00 - 16:30)"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+              />
+            </div>
+          </div>
+
+          <!-- Planned Work Activities for the Day -->
+          <div>
+            <label for="plannedActivitiesInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Planned Work Activities for the Day
+            </label>
+            <textarea
+              id="plannedActivitiesInput"
+              rows="3"
+              placeholder="List planned activities for this DC &amp; Data Hall (e.g. pull access &amp; ADO cables in 1100, mount CRs/BRs, terminate panels)..."
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+            ></textarea>
+          </div>
+
+          <!-- Save / Log Entry for Current DC & Data Hall -->
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
+            <p class="text-[11px] text-slate-500">
+              Automatically included in your report. Save entries below to track multiple DCs &amp; Data Halls for the day.
+            </p>
+            <button
+              type="button"
+              id="saveHallStaffingBtn"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs font-bold shadow-2xs transition cursor-pointer"
+            >
+              <span>Save DC &amp; Data Hall Plan</span>
+            </button>
+          </div>
+
+          <!-- Saved Per-DC / Data Hall Entries List -->
+          <div id="savedHallStaffingWrapper" class="hidden pt-2 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                Saved DC &amp; Data Hall Plans (<span id="savedHallStaffingCount">0</span>)
+              </span>
+              <button
+                type="button"
+                id="clearHallStaffingBtn"
+                class="text-[11px] font-bold text-rose-600 hover:text-rose-800 underline cursor-pointer"
+              >
+                Clear Saved Plans
+              </button>
+            </div>
+            <div id="savedHallStaffingList" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
       <!-- SECTION 4: Report Preview & Actions -->
       <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
         <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between">
@@ -862,6 +1007,7 @@
     const STORAGE_KEY_EMAIL = 'lead_tech_checklist_recipient_email_v1';
     const STORAGE_KEY_DRAFT = 'lead_tech_checklist_draft_v2';
     const STORAGE_KEY_QUEUE = 'lead_tech_checklist_queue_v2';
+    const STORAGE_KEY_HALL_STAFFING = 'lead_tech_hall_staffing_v1';
 
     // =========================================================================
     // Checklist Questions
@@ -926,6 +1072,12 @@
       blocker: 'None - On Track',
       completed: false,
       notes: '',
+      staffOnsite: '',
+      plannedHours: '',
+      shiftsWorked: [],
+      shiftCustom: '',
+      plannedActivities: '',
+      hallStaffingPlans: [],
       answers: {},
       showValidationErrors: false,
       isOnline: typeof navigator !== 'undefined' ? Boolean(navigator.onLine) : true,
@@ -1002,6 +1154,17 @@
     const questionsContainerEl = document.getElementById('questionsContainer');
     const questionsValidationFeedbackEl = document.getElementById('questionsValidationFeedback');
     const notesInputEl = document.getElementById('notesInput');
+    const staffingActiveTargetBadgeEl = document.getElementById('staffingActiveTargetBadge');
+    const staffOnsiteInputEl = document.getElementById('staffOnsiteInput');
+    const plannedHoursInputEl = document.getElementById('plannedHoursInput');
+    const shiftOptionsGroupEl = document.getElementById('shiftOptionsGroup');
+    const shiftCustomInputEl = document.getElementById('shiftCustomInput');
+    const plannedActivitiesInputEl = document.getElementById('plannedActivitiesInput');
+    const saveHallStaffingBtnEl = document.getElementById('saveHallStaffingBtn');
+    const savedHallStaffingWrapperEl = document.getElementById('savedHallStaffingWrapper');
+    const savedHallStaffingCountEl = document.getElementById('savedHallStaffingCount');
+    const savedHallStaffingListEl = document.getElementById('savedHallStaffingList');
+    const clearHallStaffingBtnEl = document.getElementById('clearHallStaffingBtn');
 
     const previewToEl = document.getElementById('previewTo');
     const previewSubjectEl = document.getElementById('previewSubject');
@@ -2683,6 +2846,8 @@
       if (hoursWorkedInputEl) hoursWorkedInputEl.value = '';
       if (blockerSelectEl) blockerSelectEl.value = 'None - On Track';
       if (notesInputEl) notesInputEl.value = '';
+      clearCurrentStaffingInputs();
+      syncStaffingTargetBadge();
       if (draftSaveBadgeEl) {
         draftSaveBadgeEl.textContent = 'Fresh form per open (Queue saved)';
       }
@@ -2701,6 +2866,8 @@
     function saveQueue() {
       safeWriteStorage(STORAGE_KEY_QUEUE, state.queue);
       renderQueue();
+      renderSavedHallStaffingList();
+      syncStaffingTargetBadge();
       renderPmSummary();
       syncReconnectBanner();
     }
@@ -3087,6 +3254,239 @@
       return true;
     }
 
+
+    // =========================================================================
+    // Daily Staffing & Shift Plan (Per DC & Data Hall)
+    // =========================================================================
+    function loadHallStaffingPlans() {
+      const saved = safeReadStorage(STORAGE_KEY_HALL_STAFFING, []);
+      state.hallStaffingPlans = Array.isArray(saved) ? saved : [];
+    }
+
+    function saveHallStaffingPlansStorage() {
+      safeWriteStorage(STORAGE_KEY_HALL_STAFFING, state.hallStaffingPlans);
+      renderSavedHallStaffingList();
+    }
+
+    function syncShiftPillsUI() {
+      if (!shiftOptionsGroupEl) return;
+      const buttons = shiftOptionsGroupEl.querySelectorAll('.shift-pill-btn');
+      buttons.forEach((btn) => {
+        const shiftName = btn.getAttribute('data-shift') || '';
+        const active = Array.isArray(state.shiftsWorked) && state.shiftsWorked.includes(shiftName);
+        btn.setAttribute('aria-pressed', String(active));
+        if (active) {
+          btn.className = 'shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-emerald-700 bg-emerald-600 text-white shadow-2xs transition cursor-pointer';
+        } else {
+          btn.className = 'shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer';
+        }
+      });
+    }
+
+    function syncStaffingTargetBadge() {
+      if (!staffingActiveTargetBadgeEl) return;
+      if (state.dc && state.dataHall) {
+        staffingActiveTargetBadgeEl.textContent = `${state.dc} • Hall ${state.dataHall}`;
+        staffingActiveTargetBadgeEl.className = 'text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full';
+      } else if (state.dc) {
+        staffingActiveTargetBadgeEl.textContent = `${state.dc} • Select Data Hall`;
+        staffingActiveTargetBadgeEl.className = 'text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full';
+      } else {
+        staffingActiveTargetBadgeEl.textContent = 'Select DC & Data Hall above';
+        staffingActiveTargetBadgeEl.className = 'text-[11px] font-bold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full';
+      }
+    }
+
+    function clearCurrentStaffingInputs() {
+      state.staffOnsite = '';
+      state.plannedHours = '';
+      state.shiftsWorked = [];
+      state.shiftCustom = '';
+      state.plannedActivities = '';
+      if (staffOnsiteInputEl) staffOnsiteInputEl.value = '';
+      if (plannedHoursInputEl) plannedHoursInputEl.value = '';
+      if (shiftCustomInputEl) shiftCustomInputEl.value = '';
+      if (plannedActivitiesInputEl) plannedActivitiesInputEl.value = '';
+      syncShiftPillsUI();
+    }
+
+    function loadSavedStaffingForCurrentSelection() {
+      syncStaffingTargetBadge();
+      if (!state.dc || !state.dataHall) return;
+      const existing = state.hallStaffingPlans.find(
+        (p) => p.dc === state.dc && p.dataHall === state.dataHall
+      );
+      if (existing) {
+        state.staffOnsite = existing.staffOnsite || '';
+        state.plannedHours = existing.plannedHours || '';
+        state.shiftsWorked = Array.isArray(existing.shiftsWorked) ? [...existing.shiftsWorked] : [];
+        state.shiftCustom = existing.shiftCustom || '';
+        state.plannedActivities = existing.plannedActivities || '';
+
+        if (staffOnsiteInputEl) staffOnsiteInputEl.value = state.staffOnsite;
+        if (plannedHoursInputEl) plannedHoursInputEl.value = state.plannedHours;
+        if (shiftCustomInputEl) shiftCustomInputEl.value = state.shiftCustom;
+        if (plannedActivitiesInputEl) plannedActivitiesInputEl.value = state.plannedActivities;
+        syncShiftPillsUI();
+      }
+    }
+
+    function getFormattedShiftLabel(shiftsArr, customText) {
+      const list = Array.isArray(shiftsArr) ? shiftsArr.filter(Boolean) : [];
+      const custom = (customText || '').trim();
+      if (list.length > 0 && custom) return `${list.join(', ')} (${custom})`;
+      if (list.length > 0) return list.join(', ');
+      if (custom) return custom;
+      return '';
+    }
+
+    function hasAnyStaffingData(entry) {
+      if (!entry) return false;
+      const staff = String(entry.staffOnsite || '').trim();
+      const hrs = String(entry.plannedHours || '').trim();
+      const shiftStr = getFormattedShiftLabel(entry.shiftsWorked, entry.shiftCustom);
+      const act = String(entry.plannedActivities || '').trim();
+      return Boolean(staff || hrs || shiftStr || act);
+    }
+
+    function handleSaveHallStaffingEntry() {
+      if (!state.dc || !state.dataHall) {
+        showToast('Select a DC and Data Hall in Section 2 before saving a staffing plan.', 'error');
+        if (!state.dc && dcSelectEl) dcSelectEl.focus();
+        else if (!state.dataHall && dataHallSelectEl) dataHallSelectEl.focus();
+        return;
+      }
+
+      const currentEntry = {
+        dc: state.dc,
+        dataHall: state.dataHall,
+        staffOnsite: String(state.staffOnsite || '').trim(),
+        plannedHours: String(state.plannedHours || '').trim(),
+        shiftsWorked: Array.isArray(state.shiftsWorked) ? [...state.shiftsWorked] : [],
+        shiftCustom: String(state.shiftCustom || '').trim(),
+        plannedActivities: String(state.plannedActivities || '').trim()
+      };
+
+      if (!hasAnyStaffingData(currentEntry)) {
+        showToast('Enter at least one staffing, hours, shift, or activity detail to save.', 'error');
+        if (staffOnsiteInputEl) staffOnsiteInputEl.focus();
+        return;
+      }
+
+      const idx = state.hallStaffingPlans.findIndex(
+        (p) => p.dc === currentEntry.dc && p.dataHall === currentEntry.dataHall
+      );
+      if (idx >= 0) {
+        state.hallStaffingPlans[idx] = currentEntry;
+      } else {
+        state.hallStaffingPlans.push(currentEntry);
+      }
+
+      saveHallStaffingPlansStorage();
+      updateReportPreview();
+      showToast(`Saved staffing & shift plan for ${currentEntry.dc} - ${currentEntry.dataHall}.`, 'success');
+    }
+
+    function renderSavedHallStaffingList() {
+      if (!savedHallStaffingWrapperEl || !savedHallStaffingListEl || !savedHallStaffingCountEl) return;
+      const plans = state.hallStaffingPlans || [];
+      savedHallStaffingCountEl.textContent = String(plans.length);
+
+      if (plans.length === 0) {
+        savedHallStaffingWrapperEl.classList.add('hidden');
+        savedHallStaffingListEl.innerHTML = '';
+        return;
+      }
+
+      savedHallStaffingWrapperEl.classList.remove('hidden');
+      savedHallStaffingListEl.innerHTML = '';
+
+      plans.forEach((plan, index) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-slate-200 bg-slate-50 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5';
+
+        const left = document.createElement('div');
+        left.className = 'space-y-0.5 min-w-0';
+
+        const titleRow = document.createElement('div');
+        titleRow.className = 'flex flex-wrap items-center gap-1.5';
+
+        const badge = document.createElement('span');
+        badge.className = 'px-2 py-0.5 rounded-md bg-slate-900 text-emerald-300 text-xs font-bold';
+        badge.textContent = `${plan.dc} • ${plan.dataHall}`;
+        titleRow.appendChild(badge);
+
+        if (plan.staffOnsite) {
+          const staffSpan = document.createElement('span');
+          staffSpan.className = 'px-2 py-0.5 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-800';
+          staffSpan.textContent = `Staff: ${plan.staffOnsite}`;
+          titleRow.appendChild(staffSpan);
+        }
+
+        if (plan.plannedHours) {
+          const hrsSpan = document.createElement('span');
+          hrsSpan.className = 'px-2 py-0.5 rounded-md bg-sky-50 border border-sky-200 text-xs font-semibold text-sky-900';
+          hrsSpan.textContent = `Planned Hrs: ${plan.plannedHours}`;
+          titleRow.appendChild(hrsSpan);
+        }
+
+        const shiftStr = getFormattedShiftLabel(plan.shiftsWorked, plan.shiftCustom);
+        if (shiftStr) {
+          const shiftSpan = document.createElement('span');
+          shiftSpan.className = 'px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900';
+          shiftSpan.textContent = `Shift: ${shiftStr}`;
+          titleRow.appendChild(shiftSpan);
+        }
+
+        left.appendChild(titleRow);
+
+        if (plan.plannedActivities) {
+          const actP = document.createElement('p');
+          actP.className = 'text-xs text-slate-600 truncate';
+          actP.textContent = `Activities: ${plan.plannedActivities}`;
+          left.appendChild(actP);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-2 shrink-0 self-end sm:self-center';
+
+        const loadBtn = document.createElement('button');
+        loadBtn.type = 'button';
+        loadBtn.textContent = 'Load';
+        loadBtn.className = 'px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition cursor-pointer';
+        loadBtn.addEventListener('click', () => {
+          state.dc = plan.dc;
+          if (dcSelectEl) dcSelectEl.value = plan.dc;
+          populateDataHallsForDc(plan.dc, false);
+          state.dataHall = plan.dataHall;
+          if (dataHallSelectEl) dataHallSelectEl.value = plan.dataHall;
+          populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
+          populateCameraNames(state.dc, state.dataHall, false);
+          loadSavedStaffingForCurrentSelection();
+          updateReportPreview();
+          showToast(`Loaded ${plan.dc} - ${plan.dataHall} into form.`, 'info');
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.textContent = 'Remove';
+        delBtn.className = 'px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer';
+        delBtn.addEventListener('click', () => {
+          state.hallStaffingPlans.splice(index, 1);
+          saveHallStaffingPlansStorage();
+          updateReportPreview();
+          showToast(`Removed ${plan.dc} - ${plan.dataHall} staffing plan.`, 'info');
+        });
+
+        actions.appendChild(loadBtn);
+        actions.appendChild(delBtn);
+
+        card.appendChild(left);
+        card.appendChild(actions);
+        savedHallStaffingListEl.appendChild(card);
+      });
+    }
+
     function buildReport() {
       const to = resolveEmail(state.recipientEmail) || '[Required]';
       const dc = state.dc || '[Not Selected]';
@@ -3157,6 +3557,50 @@
         items.forEach((item) => {
           const val = isValidAnswerForItem(item, state.answers[item.id]) ? state.answers[item.id] : 'Unanswered';
           lines.push(`${item.label} ${val}`);
+        });
+      }
+
+      const activeStaffing = {
+        dc: state.dc || '[Not Selected]',
+        dataHall: state.dataHall || '[Not Selected]',
+        staffOnsite: String(state.staffOnsite || '').trim(),
+        plannedHours: String(state.plannedHours || '').trim(),
+        shiftsWorked: Array.isArray(state.shiftsWorked) ? [...state.shiftsWorked] : [],
+        shiftCustom: String(state.shiftCustom || '').trim(),
+        plannedActivities: String(state.plannedActivities || '').trim()
+      };
+
+      const additionalPlans = (state.hallStaffingPlans || []).filter(
+        (p) => !(p.dc === state.dc && p.dataHall === state.dataHall)
+      );
+
+      if (hasAnyStaffingData(activeStaffing) || additionalPlans.length > 0) {
+        lines.push('');
+        lines.push('DAILY STAFFING & SHIFT PLAN (DC & DATA HALL):');
+        lines.push('----------------------------------------');
+
+        const allPlansToPrint = [];
+        if (hasAnyStaffingData(activeStaffing)) {
+          allPlansToPrint.push(activeStaffing);
+        }
+        additionalPlans.forEach((p) => allPlansToPrint.push(p));
+
+        allPlansToPrint.forEach((plan, i) => {
+          if (i > 0) lines.push('');
+          lines.push(`DC / Data Hall:            ${plan.dc} - ${plan.dataHall}`);
+          if (plan.staffOnsite) {
+            lines.push(`Number of Staff Onsite:    ${plan.staffOnsite}`);
+          }
+          if (plan.plannedHours) {
+            lines.push(`Planned Work Hours (Day):  ${plan.plannedHours}`);
+          }
+          const shiftText = getFormattedShiftLabel(plan.shiftsWorked, plan.shiftCustom);
+          if (shiftText) {
+            lines.push(`Shift(s) Being Worked:     ${shiftText}`);
+          }
+          if (plan.plannedActivities) {
+            lines.push(`Planned Work Activities:   ${plan.plannedActivities}`);
+          }
         });
       }
 
@@ -3297,6 +3741,8 @@
       if (hoursWorkedInputEl) hoursWorkedInputEl.value = '';
       if (blockerSelectEl) blockerSelectEl.value = 'None - On Track';
       if (notesInputEl) notesInputEl.value = '';
+      clearCurrentStaffingInputs();
+      syncStaffingTargetBadge();
 
       refreshAutoTime('Ready for Next Report', false, false);
       syncValidationFeedback(false);
@@ -3773,6 +4219,7 @@ ${entry.body}`;
           state.dataHall = e.target.value;
           populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
           populateCameraNames(state.dc, state.dataHall, false);
+          loadSavedStaffingForCurrentSelection();
           syncValidationFeedback(state.showValidationErrors);
           saveDraft();
           updateReportPreview();
@@ -3791,6 +4238,7 @@ ${entry.body}`;
         state.dc = e.target.value;
         populateDataHallsForDc(state.dc, false);
         populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
+        syncStaffingTargetBadge();
         syncValidationFeedback(state.showValidationErrors);
         saveDraft();
         updateReportPreview();
@@ -3872,6 +4320,65 @@ ${entry.body}`;
         updateReportPreview();
       });
 
+      if (staffOnsiteInputEl) {
+        staffOnsiteInputEl.addEventListener('input', (e) => {
+          state.staffOnsite = e.target.value;
+          updateReportPreview();
+        });
+      }
+
+      if (plannedHoursInputEl) {
+        plannedHoursInputEl.addEventListener('input', (e) => {
+          state.plannedHours = e.target.value;
+          updateReportPreview();
+        });
+      }
+
+      if (shiftOptionsGroupEl) {
+        shiftOptionsGroupEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('.shift-pill-btn');
+          if (!btn) return;
+          const shiftName = btn.getAttribute('data-shift');
+          if (!shiftName) return;
+          if (!Array.isArray(state.shiftsWorked)) state.shiftsWorked = [];
+          const idx = state.shiftsWorked.indexOf(shiftName);
+          if (idx >= 0) {
+            state.shiftsWorked.splice(idx, 1);
+          } else {
+            state.shiftsWorked.push(shiftName);
+          }
+          syncShiftPillsUI();
+          updateReportPreview();
+        });
+      }
+
+      if (shiftCustomInputEl) {
+        shiftCustomInputEl.addEventListener('input', (e) => {
+          state.shiftCustom = e.target.value;
+          updateReportPreview();
+        });
+      }
+
+      if (plannedActivitiesInputEl) {
+        plannedActivitiesInputEl.addEventListener('input', (e) => {
+          state.plannedActivities = e.target.value;
+          updateReportPreview();
+        });
+      }
+
+      if (saveHallStaffingBtnEl) {
+        saveHallStaffingBtnEl.addEventListener('click', handleSaveHallStaffingEntry);
+      }
+
+      if (clearHallStaffingBtnEl) {
+        clearHallStaffingBtnEl.addEventListener('click', () => {
+          state.hallStaffingPlans = [];
+          saveHallStaffingPlansStorage();
+          updateReportPreview();
+          showToast('Cleared saved DC & Data Hall staffing plans.', 'info');
+        });
+      }
+
       openGmailBtnEl.addEventListener('click', () => handleOpenProvider('gmail'));
       openOutlookBtnEl.addEventListener('click', () => handleOpenProvider('outlook'));
       copyReportBtnEl.addEventListener('click', handleCopyReport);
@@ -3930,6 +4437,7 @@ ${entry.body}`;
 
     function init() {
       loadQueue();
+      loadHallStaffingPlans();
 
       const todayISO = getTodayISO();
       state.reportDate = todayISO;
