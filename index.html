@@ -694,4 +694,3037 @@
                   Password
                 </label>
                 <input
-                  type="
+                  type="password"
+                  id="pmPasswordInput"
+                  autocomplete="current-password"
+                  placeholder="Enter PM Summary password"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
+                />
+                <p id="pmPasswordError" class="hidden mt-1 text-xs font-semibold text-rose-600">
+                  Incorrect password. Please try again.
+                </p>
+              </div>
+              <button
+                type="submit"
+                id="pmUnlockBtn"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-4 py-2.5 transition cursor-pointer"
+              >
+                <span>Unlock PM Summary</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div id="pmSummaryContent" class="hidden">
+
+        <div class="p-5 space-y-5">
+          <!-- Filter Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="pmFilterDc" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Filter by DC
+              </label>
+              <select id="pmFilterDc" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900">
+                <option value="ALL">All DCs</option>
+                <option value="DC1 Temp Camera">DC1 Temp Camera</option>
+                <option value="DC1 TFO">DC1 TFO</option>
+                <option value="DC2 Temp Camera">DC2 Temp Camera</option>
+                <option value="DC2 TFO">DC2 TFO</option>
+                <option value="DC4 Temp Camera">DC4 Temp Camera</option>
+                <option value="DC4 TFO">DC4 TFO</option>
+                <option value="DC5 Temp Camera">DC5 Temp Camera</option>
+                <option value="DC5 TFO">DC5 TFO</option>
+                <option value="DC6 Temp Camera">DC6 Temp Camera</option>
+                <option value="DC6 TFO">DC6 TFO</option>
+                <option value="DC7 Base Build">DC7 Base Build</option>
+                <option value="DC7 TFO">DC7 TFO</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="pmFilterTech" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Filter by Tech
+              </label>
+              <select id="pmFilterTech" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900">
+                <option value="ALL">All Techs</option>
+                <option value="Tyler">Tyler</option>
+                <option value="Gabe">Gabe</option>
+                <option value="Andrew">Andrew</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="pmFilterStatus" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Filter by Status / Blockers
+              </label>
+              <select id="pmFilterStatus" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900">
+                <option value="ALL">All Reports</option>
+                <option value="COMPLETED">Completed Only</option>
+                <option value="INCOMPLETE">Not Completed</option>
+                <option value="BLOCKED">Constraints Only</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Filtered Reports</div>
+              <div id="pmKpiCount" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">0</div>
+            </div>
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Completed</div>
+              <div id="pmKpiCompleted" class="text-2xl font-extrabold text-emerald-900 mt-1 tabular-nums">0</div>
+            </div>
+            <div class="rounded-xl border border-sky-200 bg-sky-50/70 p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Logged Hours</div>
+              <div id="pmKpiHours" class="text-2xl font-extrabold text-sky-900 mt-1 tabular-nums">0.0</div>
+            </div>
+            <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Constraints</div>
+              <div id="pmKpiBlockers" class="text-2xl font-extrabold text-amber-950 mt-1 tabular-nums">0</div>
+            </div>
+          </div>
+
+          <!-- Roll-Up Table -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead class="bg-slate-900 text-white text-left text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-3.5 py-2.5">DC</th>
+                  <th class="px-3.5 py-2.5">Device / Tracking DC</th>
+                  <th class="px-3.5 py-2.5">Phase</th>
+                  <th class="px-3.5 py-2.5">Tech</th>
+                  <th class="px-3.5 py-2.5">Hours</th>
+                  <th class="px-3.5 py-2.5">Constraints / Status</th>
+                </tr>
+              </thead>
+              <tbody id="pmSummaryTableBody" class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td colspan="6" class="px-4 py-6 text-center text-slate-500">
+                    Queue reports in the Field Checklist tab to see multi-day roll-ups here.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SECTION 5: Offline Report Queue Management -->
+    <section id="offlineQueueSection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+      <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold flex items-center justify-center tabular-nums">
+            <span id="queueSectionBadgeCount">0</span>
+          </span>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">Offline Report Queue</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            id="downloadQueueTxtBtn"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-900 disabled:opacity-40 disabled:cursor-not-allowed text-white transition cursor-pointer"
+          >
+            Download .txt
+          </button>
+          <button
+            type="button"
+            id="clearAllQueueBtn"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 disabled:opacity-40 disabled:cursor-not-allowed text-rose-700 border border-rose-200 transition cursor-pointer"
+          >
+            Clear All
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5">
+        <div id="offlineQueueEmpty" class="text-center py-7 px-4 border-2 border-dashed border-slate-200 rounded-xl bg-slate-50/60">
+          <p class="text-sm font-semibold text-slate-600">No reports in Offline Report Queue.</p>
+          <p class="text-xs text-slate-400 mt-1">
+            Use <span class="font-semibold text-slate-600">Queue / Save Offline Report</span> to store reports locally in <code class="text-slate-600">localStorage</code>.
+          </p>
+        </div>
+
+        <div id="offlineQueueList" class="space-y-3 hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // Storage Keys & Recipient Configuration
+    // =========================================================================
+    const DEFAULT_RECIPIENT_EMAIL = 'zkahley@empireelectricqc.com, Eelowvoltage@gmail.com';
+    const STORAGE_KEY_EMAIL = 'lead_tech_checklist_recipient_email_v1';
+    const STORAGE_KEY_DRAFT = 'lead_tech_checklist_draft_v2';
+    const STORAGE_KEY_QUEUE = 'lead_tech_checklist_queue_v2';
+
+    // =========================================================================
+    // Checklist Questions
+    // =========================================================================
+    const CHECKLIST_QUESTIONS = {
+      'Access Wire Pull': [
+        { id: 'awp_1', label: 'Is string in pathway?', options: ['Yes', 'No'] },
+        { id: 'awp_2', label: 'Is the wire left in the Overhead J-box or ran down to the equipment locations?', options: ['Overhead J-box', 'Equipment Locations'] }
+      ],
+      'ADO Wire Pull': [
+        { id: 'ado_1', label: 'Is string in pathway?', options: ['Yes', 'No'] },
+        { id: 'ado_2', label: 'Is the wire left in the Overhead J-box or ran down to the equipment locations?', options: ['Overhead J-box', 'Equipment Locations'] }
+      ],
+      'Security Rack Wire Pull': [
+        { id: 'srwp_1', label: 'Is string in pathway?', options: ['Yes', 'No'] },
+        { id: 'srwp_2', label: 'Is the wire left in the Overhead J-box or ran down to the equipment locations?', options: ['Overhead J-box', 'Equipment Locations'] }
+      ],
+      'Door': [
+        { id: 'door_1', label: 'Is drywall installed?', options: ['Yes', 'No'] },
+        { id: 'door_2', label: 'Is wall painted?', options: ['Yes', 'No'] },
+        { id: 'door_3', label: 'Is Access Wire pulled?', options: ['Yes', 'No'] },
+        { id: 'door_4', label: 'Is CR installed?', options: ['Yes', 'No'] },
+        { id: 'door_5', label: 'Is BR installed?', options: ['Yes', 'No'] },
+        { id: 'door_6', label: 'Is sounder installed?', options: ['Yes', 'No'] },
+        { id: 'door_7', label: 'Is DC installed?', options: ['Yes', 'No'] },
+        { id: 'door_8', label: 'Is REX and lock terminated?', options: ['Yes', 'No'] },
+        { id: 'door_9', label: 'If BR is present, is it programmed?', options: ['Yes', 'No', 'N/A'] }
+      ],
+      'Camera': [
+        { id: 'cam_1', label: 'Is J-box installed?', options: ['Yes', 'No'] },
+        { id: 'cam_2', label: 'Is mud ring installed?', options: ['Yes', 'No'] },
+        { id: 'cam_3', label: 'Is Cat6 pulled?', options: ['Yes', 'No'] },
+        { id: 'cam_4', label: 'Is camera installed?', options: ['Yes', 'No'] },
+        { id: 'cam_5', label: 'Is camera IPed?', options: ['Yes', 'No'] }
+      ],
+      'Intercom': [
+        { id: 'int_1', label: 'Is drywall installed?', options: ['Yes', 'No'] },
+        { id: 'int_2', label: 'Is wall painted?', options: ['Yes', 'No'] },
+        { id: 'int_3', label: 'Is Cat6 pulled?', options: ['Yes', 'No'] },
+        { id: 'int_4', label: 'Is Access Wire pulled?', options: ['Yes', 'No'] },
+        { id: 'int_5', label: 'Is intercom installed?', options: ['Yes', 'No'] }
+      ]
+    };
+
+    // =========================================================================
+    // Application State
+    // =========================================================================
+    const state = {
+      activeView: 'field',
+      recipientEmail: DEFAULT_RECIPIENT_EMAIL,
+      autoTime: '',
+      reportDate: '',
+      dc: '',
+      dataHall: '',
+      cameraName: '',
+      techName: '',
+      installType: '',
+      deviceName: '',
+      jobRef: '',
+      phase: '',
+      hoursWorked: '',
+      blocker: 'None - On Track',
+      completed: false,
+      notes: '',
+      answers: {},
+      showValidationErrors: false,
+      isOnline: typeof navigator !== 'undefined' ? Boolean(navigator.onLine) : true,
+      reconnectDismissed: false,
+      pmFilters: {
+        dc: 'ALL',
+        tech: 'ALL',
+        status: 'ALL'
+      },
+      queue: []
+    };
+
+    // =========================================================================
+    // DOM Element References
+    // =========================================================================
+    const toastContainerEl = document.getElementById('toastContainer');
+    const reconnectBannerEl = document.getElementById('reconnectBanner');
+    const reconnectMessageEl = document.getElementById('reconnectMessage');
+    const bannerOpenEmailBtnEl = document.getElementById('bannerOpenEmailBtn');
+    const dismissReconnectBtnEl = document.getElementById('dismissReconnectBtn');
+
+    const tabFieldFormBtnEl = document.getElementById('tabFieldFormBtn');
+    const tabPmSummaryBtnEl = document.getElementById('tabPmSummaryBtn');
+    const fieldChecklistViewEl = document.getElementById('fieldChecklistView');
+    const pmSummaryViewEl = document.getElementById('pmSummaryView');
+
+    const connectivityPillEl = document.getElementById('connectivityPill');
+    const connectivityDotEl = document.getElementById('connectivityDot');
+    const connectivityLabelEl = document.getElementById('connectivityLabel');
+    const headerQueueBadgeBtnEl = document.getElementById('headerQueueBadgeBtn');
+    const headerQueueCountEl = document.getElementById('headerQueueCount');
+
+    const draftSaveBadgeEl = document.getElementById('draftSaveBadge');
+    const recipientEmailEl = document.getElementById('recipientEmail');
+    const recipientEmailErrorEl = document.getElementById('recipientEmailError');
+    const liveClockBadgeEl = document.getElementById('liveClockBadge');
+    const refreshTimestampBtnEl = document.getElementById('refreshTimestampBtn');
+    const autoTimeDisplayEl = document.getElementById('autoTimeDisplay');
+    const reportDateEl = document.getElementById('reportDate');
+    const timestampMetaTextEl = document.getElementById('timestampMetaText');
+
+    const dcSelectEl = document.getElementById('dcSelect');
+    const dcErrorEl = document.getElementById('dcError');
+    const techSelectEl = document.getElementById('techSelect');
+    const techErrorEl = document.getElementById('techError');
+    const installTypeSelectEl = document.getElementById('installTypeSelect');
+    const installTypeErrorEl = document.getElementById('installTypeError');
+
+    const dataHallSelectEl = document.getElementById('dataHallSelect');
+    const dataHallErrorEl = document.getElementById('dataHallError');
+    const deviceNameInputEl = document.getElementById('deviceNameInput');
+    const cameraNameSelectEl = document.getElementById('cameraNameSelect');
+    const cameraNameInputEl = document.getElementById('cameraNameInput');
+    const cameraNameErrorEl = document.getElementById('cameraNameError');
+    const cameraRequiredBadgeEl = document.getElementById('cameraRequiredBadge');
+    const cameraNameReqStarEl = document.getElementById('cameraNameReqStar');
+    const deviceNameReqStarEl = document.getElementById('deviceNameReqStar');
+    const deviceNameOptTagEl = document.getElementById('deviceNameOptTag');
+    const jobRefInputEl = document.getElementById('jobRefInput');
+    const phaseSelectEl = document.getElementById('phaseSelect');
+    const hoursWorkedInputEl = document.getElementById('hoursWorkedInput');
+    const blockerSelectEl = document.getElementById('blockerSelect');
+    const deviceNameErrorEl = document.getElementById('deviceNameError');
+    const deviceLocationFeedbackEl = document.getElementById('deviceLocationFeedback');
+
+    const activeBranchTagEl = document.getElementById('activeBranchTag');
+    const branchRequiredBadgeEl = document.getElementById('branchRequiredBadge');
+    const completionTextEl = document.getElementById('completionText');
+    const completionBarEl = document.getElementById('completionBar');
+    const completedToggleBtnEl = document.getElementById('completedToggleBtn');
+    const completedCheckBoxEl = document.getElementById('completedCheckBox');
+
+    const emptyQuestionsStateEl = document.getElementById('emptyQuestionsState');
+    const questionsContainerEl = document.getElementById('questionsContainer');
+    const questionsValidationFeedbackEl = document.getElementById('questionsValidationFeedback');
+    const notesInputEl = document.getElementById('notesInput');
+
+    const previewToEl = document.getElementById('previewTo');
+    const previewSubjectEl = document.getElementById('previewSubject');
+    const previewBodyEl = document.getElementById('previewBody');
+
+    const openGmailBtnEl = document.getElementById('openGmailBtn');
+    const openOutlookBtnEl = document.getElementById('openOutlookBtn');
+    const copyReportBtnEl = document.getElementById('copyReportBtn');
+    const copyIconDefaultEl = document.getElementById('copyIconDefault');
+    const copyIconSuccessEl = document.getElementById('copyIconSuccess');
+    const copyBtnLabelEl = document.getElementById('copyBtnLabel');
+    const queueOfflineReportBtnEl = document.getElementById('queueOfflineReportBtn');
+
+    const pmFilterDcEl = document.getElementById('pmFilterDc');
+    const pmFilterTechEl = document.getElementById('pmFilterTech');
+    const pmFilterStatusEl = document.getElementById('pmFilterStatus');
+    const pmKpiCountEl = document.getElementById('pmKpiCount');
+    const pmKpiCompletedEl = document.getElementById('pmKpiCompleted');
+    const pmKpiHoursEl = document.getElementById('pmKpiHours');
+    const pmKpiBlockersEl = document.getElementById('pmKpiBlockers');
+    const pmSummaryTableBodyEl = document.getElementById('pmSummaryTableBody');
+
+    const offlineQueueSectionEl = document.getElementById('offlineQueueSection');
+    const queueSectionBadgeCountEl = document.getElementById('queueSectionBadgeCount');
+    const downloadQueueTxtBtnEl = document.getElementById('downloadQueueTxtBtn');
+    const clearAllQueueBtnEl = document.getElementById('clearAllQueueBtn');
+    const offlineQueueEmptyEl = document.getElementById('offlineQueueEmpty');
+    const offlineQueueListEl = document.getElementById('offlineQueueList');
+
+    // =========================================================================
+    // Utility Helpers
+    // =========================================================================
+    function getDevicePlatform() {
+      if (typeof navigator === 'undefined' || typeof window === 'undefined') return 'desktop';
+      const ua = navigator.userAgent || navigator.vendor || '';
+      if (/Android/i.test(ua)) return 'android';
+      if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+      const isMobileUA = /webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+      const isSmallTouchScreen =
+        window.matchMedia &&
+        window.matchMedia('(max-width: 768px)').matches &&
+        (('ontouchstart' in window) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0));
+      return (isMobileUA || isSmallTouchScreen) ? 'mobile_other' : 'desktop';
+    }
+
+    function isMobileDevice() {
+      return getDevicePlatform() !== 'desktop';
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatAutoTime(dateObj = new Date()) {
+      try {
+        return dateObj.toLocaleString(undefined, {
+          year: 'numeric',
+          month: 'short',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          timeZoneName: 'short'
+        });
+      } catch (err) {
+        return dateObj.toISOString();
+      }
+    }
+
+    function formatClockTime(dateObj = new Date()) {
+      try {
+        return dateObj.toLocaleTimeString(undefined, {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+      } catch (err) {
+        return dateObj.toTimeString().slice(0, 8);
+      }
+    }
+
+    function resolveEmail(value) {
+      return DEFAULT_RECIPIENT_EMAIL;
+    }
+
+    function parseEmailList(value) {
+      return resolveEmail(value)
+        .split(',')
+        .map((e) => e.trim())
+        .filter(Boolean);
+    }
+
+    function isValidEmail(value) {
+      const list = parseEmailList(value);
+      if (list.length === 0) return false;
+      return list.every((addr) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(addr));
+    }
+
+    function isEffectivelyOnline() {
+      return Boolean(state.isOnline);
+    }
+
+    function isValidAnswerForItem(item, value) {
+      const allowed = Array.isArray(item && item.options) ? item.options : ['Yes', 'No'];
+      return typeof value === 'string' && allowed.includes(value);
+    }
+
+    function parseHours(val) {
+      const num = parseFloat(val);
+      return Number.isFinite(num) && num > 0 ? num : 0;
+    }
+
+    function showToast(message, variant = 'info') {
+      if (!toastContainerEl) return;
+      const styles = {
+        success: 'bg-emerald-900 text-emerald-100 border-emerald-700',
+        error: 'bg-rose-900 text-rose-100 border-rose-700',
+        info: 'bg-slate-900 text-slate-100 border-slate-700'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-semibold transition-all duration-200 ${styles[variant] || styles.info}`;
+      el.textContent = message;
+      toastContainerEl.appendChild(el);
+
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-1');
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
+    }
+
+    function safeReadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw);
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function safeWriteStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        // Ignore storage write restrictions
+      }
+    }
+
+    function copyText(text) {
+      if (typeof document === 'undefined') return false;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+
+      let copied = false;
+      try {
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        copied = document.execCommand('copy');
+      } catch (err) {
+        copied = false;
+      } finally {
+        document.body.removeChild(textarea);
+      }
+      return copied;
+    }
+
+    // =========================================================================
+    // Cascading Selector: DC -> Data Hall -> Device Name / Door
+    // =========================================================================
+    const DC_HALL_DOOR_CATALOG = {
+      'DC1 TFO': {
+        'FOH': [],
+        '1100': [],
+        '1150': [],
+        '1200': [],
+        '1250': [],
+        '1300': [],
+        '1350': [],
+        '1400': [],
+        '1450': [],
+        '1500': [],
+        '1550': [],
+        '1600': [],
+        '1650': [],
+        'BOH': []
+      },
+      'DC2 TFO': {
+        'BOH': [
+          { door: 'CDR1D2-1010-DOCK-GEN-FP.01', tag: '1010.1' },
+          { door: 'CDR1D2-1010A-FLEX-GEN-CR.01', tag: '1010A' }
+        ],
+        'FOH': [
+          { door: 'CDR1D2-0105-KITCH-GEN-CR.01', tag: '0105.1' },
+          { door: 'CDR1D2-0105-KITCH-GEN-CR.01', tag: '0105.2' },
+          { door: 'CDR1D2-0107-KITCH STR-STR-CR.01', tag: '0107' },
+          { door: 'CDR1D2-0108-LACTN RM-GEN-CR.01', tag: '0108' },
+          { door: 'CDR1D2-0112A-SEC. VEST-GEN-CR.01', tag: '0112A' },
+          { door: 'CDR1D2-0112A-SEC. VEST-GEN-FP.01', tag: '0112A.1' },
+          { door: 'CDR1D2-0112B-SEC. VEST-GEN-CR.01', tag: '0112B' },
+          { door: 'CDR1D2-0112B-SEC. VEST.-GEN-CR.01', tag: '0112B.1' },
+          { door: 'CDR1D2-0115-NBH-GEN-CR.01', tag: '0115.1' },
+          { door: 'CDR1D2-0115-NBH-GEN-CR.01', tag: '0115.3' },
+          { door: 'CDR1D2-0135-IDF-IDF-FP.01', tag: '0135' },
+          { door: 'CDR1D2-0135-IDF-IDF-CR.02', tag: '0135' },
+          { door: 'CDR1D2-0136-MAINT.-GEN-CR.01', tag: '0136' },
+          { door: 'CDR1D2-0136-MAINT.-GEN-CR.02', tag: '0136' },
+          { door: 'CDR1D2-0138-TEN STR-GEN-CR.01', tag: '0115.2' },
+          { door: 'CDR1D2-0138-TEN STR-STR-CR.01', tag: '0115.4' },
+          { door: 'CDR1D2-0147-FAC STR-STR-FP.01', tag: '0147' },
+          { door: 'CDR1D2-0147-FAC STR-STR-CR.02', tag: '0147' },
+          { door: 'CDR1D2-0147-FAC STR-STR-FP.01', tag: '0147.1' },
+          { door: 'CDR1D2-0147-FAC STR-STR-CR.02', tag: '0147.1' },
+          { door: 'CDR1D2-0150-SEC SUITE-SCC-FP.01', tag: '0150.1' },
+          { door: 'CDR1D2-0150-SEC SUITE-SCC-FP.02', tag: '0150.1' },
+          { door: 'CDR1D2-0160-LDG DOCK-GEN-FP.01', tag: '0160A' },
+          { door: 'CDR1D2-0161-TRASH-GEN-FP.01', tag: '0161A' },
+          { door: 'CDR1D2-0161-TRASH-GEN-FP.01', tag: '0161C' }
+        ],
+        '1100': [
+          { door: 'CDR1D2-0159-IDF-IDF-FP.01', tag: '0159' },
+          { door: 'CDR1D2-0159-IDF-IDF-CR.02', tag: '0159' },
+          { door: 'CDR1D2-1000A7-IDF-IDF-CR.02', tag: '1000A7' },
+          { door: 'CDR1D2-1000A8-OSE-OSE-FP.01', tag: '1000A8' },
+          { door: 'CDR1D2-1000A8-OSE-OSE-CR.02', tag: '1000A8' },
+          { door: 'CDR1D2-1000B1-OSE-OSE-FP.01', tag: '1000B1' },
+          { door: 'CDR1D2-1000B1-OSE-OSE-CR.02', tag: '1000B1' }
+        ],
+        '1150': [
+          { door: 'CDR1D2-1000A15-IDF-IDF-CR.02', tag: '1000A15' },
+          { door: 'CDR1D2-1000A16-OSE-OSE-FP.01', tag: '1000A16' },
+          { door: 'CDR1D2-1000A16-OSE-OSE-CR.02', tag: '1000A16' },
+          { door: 'CDR1D2-1000B10-NET STO-STO-FP.01', tag: '1000B10' },
+          { door: 'CDR1D2-1000B10-NET STO-STO-CR.02', tag: '1000B10' }
+        ],
+        '1200': [
+          { door: 'CDR1D2-1000B5-IDF-IDF-CR.02', tag: '1000B5' },
+          { door: 'CDR1D2-1000B6-SPOKE-SPOKE-FP.01', tag: '1000B6' },
+          { door: 'CDR1D2-1000B6-SPOKE-SPOKE-CR.02', tag: '1000B6' },
+          { door: 'CDR1D2-1000B6-SPOKE-SPOKE-FP.01', tag: '1000B6.1' },
+          { door: 'CDR1D2-1000B6-SPOKE-SPOKE-CR.02', tag: '1000B6.1' },
+          { door: 'CDR1D2-1000C1-ERAD-ERAD-FP.01', tag: '1000C1' },
+          { door: 'CDR1D2-1000C1-ERAD-ERAD-CR.02', tag: '1000C1' },
+          { door: 'CDR1D2-1000D6-SPOKE-SPOKE-FP.01', tag: '1677' },
+          { door: 'CDR1D2-1000D6-SPOKE-SPOKE-CR.02', tag: '1677' }
+        ],
+        '1250': [
+          { door: 'CDR1D2-1000B14-IDF-IDF-CR.02', tag: '1000B14' },
+          { door: 'CDR1D2-1000B15-SEC STR-STR-FP.01', tag: '1000B15' },
+          { door: 'CDR1D2-1000B15-SEC STR-STR-CR.02', tag: '1000B15' },
+          { door: 'CDR1D2-1251-MHE HUB-MEP-FP.01', tag: '0156' }
+        ],
+        '1300': [
+          { door: 'CDR1D2-1000D1-STR-STR-FP.01', tag: '1000D1' },
+          { door: 'CDR1D2-1000D1-STR-STR-CR.02', tag: '1000D1' },
+          { door: 'CDR1D2-1000D1-STR-STR-FP.01', tag: '1000D1.1' },
+          { door: 'CDR1D2-1000D1-STR-STR-CR.02', tag: '1000D1.1' },
+          { door: 'CDR1D2-1030-DOCK-GEN-FP.01', tag: '1030.1' },
+          { door: 'CDR1D2-1034-IDF-IDF-CR.02', tag: '1034' }
+        ],
+        '1350': [
+          { door: 'CDR1D2-100D10-NET STR-STR-FP.01', tag: '1000D10.1' },
+          { door: 'CDR1D2-1000D10-NET STR-STR-FP.01', tag: '1000D10' },
+          { door: 'CDR1D2-1000D10-NET STR-STR-CR.02', tag: '1000D10' },
+          { door: 'CDR1D2-1000D10-NET STR-STR-CR.02', tag: '1000D10.1' },
+          { door: 'CDR1D2-1040-DOCK-GEN-FP.01', tag: '1040.1' },
+          { door: 'CDR1D2-1044-IDF-IDF-CR.02', tag: '1044' }
+        ],
+        '1400': [
+          { door: 'CDR1D2-1000D5-IDF-IDF-CR.02', tag: '' },
+          { door: 'CDR1D2-1000D6-SPOKE-SPOKE-FP.01', tag: '' },
+          { door: 'CDR1D2-1000D6-SPOKE-SPOKE-CR.02', tag: '' },
+          { door: 'CDR1D2-1050-DOCK-GEN-FP.01', tag: '' }
+        ],
+        '1450': [
+          { door: 'CDR1D2-1000D14-IDF-IDF-CR.02', tag: '1000D14' },
+          { door: 'CDR1D2-1000D15-STR-STR-FP.01', tag: '1000D15' },
+          { door: 'CDR1D2-1000D15-STR-STR-CR.02', tag: '1000D15' }
+        ],
+        '1500': [
+          { door: 'CDR1D2-1000F1-ENS STR-STR-FP.01', tag: '1000F1' },
+          { door: 'CDR1D2-1000F1-ENS STR-STR-CR.02', tag: '1000F1' },
+          { door: 'CDR1D2-1000F1-ENS STR-STR-FP.01', tag: '1000F1.1' },
+          { door: 'CDR1D2-1000F1-ENS STR-STR-CR.02', tag: '1000F1.1' },
+          { door: 'CDR1D2-1080-IDF-IDF-CR.02', tag: '1080' }
+        ],
+        '1550': [
+          { door: 'CDR1D2-1000F10-OSE-OSE-FP.01', tag: '1000F10' },
+          { door: 'CDR1D2-1000F10-OSE-OSE-CR.02', tag: '1000F10' },
+          { door: 'CDR1D2-1000S-DOCK-GEN-FP.01', tag: '1060.1' },
+          { door: 'CDR1D2-1064-IDF-IDF-CR.02', tag: '1064' }
+        ],
+        '1600': [
+          { door: 'CDR1D2-1000F5-IDF-IDF-CR.02', tag: '1000F5' },
+          { door: 'CDR1D2-1000F6-SPOKE-SPOKE-FP.01', tag: '1000F6' },
+          { door: 'CDR1D2-1000F6-SPOKE-SPOKE-CR.02', tag: '1000F6' },
+          { door: 'CDR1D2-1000F6-SPOKE-SPOKE-FP.01', tag: '1000F6.1' },
+          { door: 'CDR1D2-1000F6-SPOKE-SPOKE-CR.02', tag: '1000F6.1' }
+        ],
+        '1650': [
+          { door: 'CDR1D2-0172-IDF-IDF-FP.01', tag: '0172' },
+          { door: 'CDR1D2-0172-IDF-IDF-CR.02', tag: '0172' },
+          { door: 'CDR1D2-1000F14-IDF-IDF-CR.02', tag: '1000F14' },
+          { door: 'CDR1D2-1000F15-SEC STR-STR-FP.01', tag: '1000F15' },
+          { door: 'CDR1D2-1000F15-SEC STR-STR-CR.02', tag: '1000F15' }
+        ]
+      },
+      'DC7 Base Build': {
+        'FOH': [
+          { door: 'CDR1D7-1000A14-PRE_ACT-MEP-CR.01', tag: '1000A14' },
+          { door: 'CDR1D7-1000A15-IDF-IDF-FP.01', tag: '1000A15' },
+          { door: 'CDR1D7-5101-ELEC. RM-MEP-FP.01', tag: '5101.1' },
+          { door: 'CDR1D7-5154-ELEC. RM-MEP-FP.01', tag: '5154.1' },
+          { door: 'CDR1D7-1150-DHS-DHS-FP.02', tag: '1150.2' },
+          { door: 'CDR1D7-1152-CDU GAL-MEP-FP.01', tag: '1152.1' },
+          { door: 'CDR1D7-1151-PDU GAL-MEP-FP.01', tag: '1151.1' },
+          { door: 'CDR1D7-1153-CDU GAL-MEP-FP.01', tag: '1153.1' },
+          { door: 'CDR1D7-1150-DHS-DHS-CR.04', tag: '1150.4' },
+          { door: 'CDR1D7-1153-CDU GAL-MEP-FP.02', tag: '1153.2' },
+          { door: 'CDR1D7-5101-ELEC. RM-MEP-FP.01', tag: '5101.2' },
+          { door: 'CDR1D7-1150-DHS-DHS-CR.03', tag: '1150.3' },
+          { door: 'CDR1D7-1150-DHS-DHS-FP.03', tag: '1150.3' },
+          { door: 'CDR1D7-1150-DHS-DHS-FP.04', tag: '1150.4' },
+          { door: 'CDR1D7-1152-CDU GAL-MEP-FP.02', tag: '1152.2' },
+          { door: 'CDR1D7-1151-PDU GAL-MEP-FP.02', tag: '1151.2' },
+          { door: 'CDR1D7-1150-DHS-DHS-CR.01', tag: '1150.1' },
+          { door: 'CDR1D7-1150-DHS-DHS-FP.01', tag: '1150.1' },
+          { door: 'CDR1D7-1150-DHS-DHS-CR.02', tag: '1150.2' },
+          { door: 'CDR1D7-1000B.1-COR_EXT-GEN-CR.01', tag: '1000B.1' },
+          { door: 'CDR1D7-1000B.1-COR_EXT-GEN-FP.01', tag: '1000B.1' },
+          { door: 'CDR1D7-5101-ELEC. RM-MEP-FP.02', tag: '5101.2' }
+        ],
+        'BOH': [
+          { door: 'CDR1D7-1000A14-PRE_ACT-MEP-CR.01', tag: '1000A14' },
+          { door: 'CDR1D7-1000A15-IDF-IDF-FP.01', tag: '1000A15' },
+          { door: 'CDR1D7-5101-ELEC. RM-MEP-FP.01', tag: '5101.1' },
+          { door: 'CDR1D7-5154-ELEC. RM-MEP-FP.01', tag: '5154.1' },
+          { door: 'CDR1D7-1150-DHS-DHS-FP.02', tag: '1150.2' },
+          { door: 'CDR1D7-1152-CDU GAL-MEP-FP.01', tag: '1152.1' },
+          { door: 'CDR1D7-1151-PDU GAL-MEP-FP.01', tag: '1151.1' },
+          { door: 'CDR1D7-1153-CDU GAL-MEP-FP.01', tag: '1153.1' },
+          { door: 'CDR1D7-1150-DHS-DHS-CR.04', tag: '1150.4' },
+          { door: 'CDR1D7-1153-CDU GAL-MEP-FP.02', tag: '1153.2' },
+          { door: 'CDR1D7-5101-ELEC. RM-MEP-FP.01', tag: '5101.2' },
+          { door: 'CDR1D7-1150-DHS-DHS-CR.03', tag: '1150.3' },
+          { door: 'CDR1D7-1150-DHS-DHS-FP.03', tag: '1150.3' },
+          { door: 'CDR1D7-1150-DHS-DHS-FP.04', tag: '1150.4' },
+          { door: 'CDR1D7-1152-CDU GAL-MEP-FP.02', tag: '1152.2' },
+          { door: 'CDR1D7-1151-PDU GAL-MEP-FP.02', tag: '1151.2' },
+          { door: 'CDR1D7-1150-DHS-DHS-CR.01', tag: '1150.1' },
+          { door: 'CDR1D7-1150-DHS-DHS-FP.01', tag: '1150.1' },
+          { door: 'CDR1D7-1150-DHS-DHS-CR.02', tag: '1150.2' },
+          { door: 'CDR1D7-1000B.1-COR_EXT-GEN-CR.01', tag: '1000B.1' },
+          { door: 'CDR1D7-1000B.1-COR_EXT-GEN-FP.01', tag: '1000B.1' },
+          { door: 'CDR1D7-5101-ELEC. RM-MEP-FP.02', tag: '5101.2' }
+        ],
+        '1100': [
+          { door: 'CDR1D7-1000C3-PRE_ACT-MEP-CR.01', tag: '1000C3' },
+          { door: 'CDR1D7-1034-IDF-IDF-FP.01', tag: '1000C2' },
+          { door: 'CDR1D7-5201-ELEC. RM-MEP-FP.02', tag: '5201.1' },
+          { door: 'CDR1D7-5204-ELEC. RM-MEP-FP.01', tag: '5204.1' },
+          { door: 'CDR1D7-1200-DHS-DHS-FP.02', tag: '1200.1' },
+          { door: 'CDR1D7-1202-CDU GAL-MEP-FP.01', tag: '1202.1' },
+          { door: 'CDR1D7-1201-PDU GAL-MEP-FP.01', tag: '1201.1' },
+          { door: 'CDR1D7-1203-CDU GAL-MEP-FP.01', tag: '1203.1' },
+          { door: 'CDR1D7-1250-DHS-DHS-CR.04', tag: '1250.4' },
+          { door: 'CDR1D7-1203-CDU GAL-MEP-FP.02', tag: '1203.2' },
+          { door: 'CDR1D7-5204-ELEC. RM-MEP-FP.02', tag: '5204.4' },
+          { door: 'CDR1D7-1250-DHS-DHS-CR.03', tag: '1250.3' },
+          { door: 'CDR1D7-1200-DHS-DHS-FP.03', tag: '1200.4' },
+          { door: 'CDR1D7-1200-DHS-DHS-FP.04', tag: '1200.3' },
+          { door: 'CDR1D7-1202-CDU GAL-MEP-IR.02', tag: '1202.2' },
+          { door: 'CDR1D7-1201-PDU GAL-MEP-FP.02', tag: '1201.2' },
+          { door: 'CDR1D7-1250-DHS-DHS-CR.01', tag: '1250.1' },
+          { door: 'CDR1D7-1200-DHS-DHS-FP.01', tag: '1200.2' },
+          { door: 'CDR1D7-1250-DHS-DHS-CR.02', tag: '1250.2' },
+          { door: 'CDR1D7-1000N-COR-GEN-CR.01', tag: '1000C.1' },
+          { door: 'CDR1D7-1000-COR-GEN-FP.01', tag: '0823' },
+          { door: 'CDR1D7-1040-DOCK-GEN-CR.04', tag: '1040.1' },
+          { door: 'CDR1D7-1030-DOCK-GEN-FP.03', tag: '1040.2' },
+          { door: 'CDR1D7-1030-DOCK-GEN-FP.04', tag: '1030' },
+          { door: 'CDR1D7-1040-DOCK-GEN-FP.01', tag: '1040.3' },
+          { door: 'CDR1D7-1030-DOCK-GEN-CR.02', tag: '1030.4' },
+          { door: 'CDR1D7-1040-DOCK-GEN-CR.02', tag: '1030.4' },
+          { door: 'CDR1D7-1030-DOCK-GEN-FP.03', tag: '1030.3' },
+          { door: 'CDR1D7-1030-DOCK-GEN-CR.03', tag: '1030.3' },
+          { door: 'CDR1D7-5201-ELEC. RM-MEP-FP.01', tag: '5201.2' }
+        ],
+        '1200': [
+          { door: 'CDR1D7-1000D3-PRE_ACT-MEP-CR.01', tag: '1000D3' },
+          { door: 'CDR1D7-1000D2-IDF-IDF-FP.01', tag: '1000D2' },
+          { door: 'CDR1D7-5301-ELEC. RM-MEP-FP.02', tag: '5301.1' },
+          { door: 'CDR1D7-5304-ELEC. RM-MEP-FP.01', tag: '5304.1' },
+          { door: 'CDR1D7-1300-DHS-DHS-FP.02', tag: '1300.1' },
+          { door: 'CDR1D7-1302-CDU GAL-MEP-FP.01', tag: '1302.1' },
+          { door: 'CDR1D7-1301-PDU GAL-MEP-FP.01', tag: '1301.1' },
+          { door: 'CDR1D7-1303-CDU GAL-MEP-FP.01', tag: '1303.1' },
+          { door: 'CDR1D7-1350-DHS-DHS-CR.04', tag: '1350.4' },
+          { door: 'CDR1D7-1303-CDU GAL-MEP-FP.02', tag: '1303.2' },
+          { door: 'CDR1D7-5304-ELEC. RM-MEP-FP.01', tag: '5304.2' },
+          { door: 'CDR1D7-1350-DHS-DHS-FP.03', tag: '1350.3' },
+          { door: 'CDR1D7-1300-DHS-DHS-FP.03', tag: '1300.4' },
+          { door: 'CDR1D7-1300-DHS-DHS-FP.04', tag: '1300.3' },
+          { door: 'CDR1D7-1302-CDU GAL-MEP-FP.02', tag: '1302.2' },
+          { door: 'CDR1D7-1301-PDU GAL-MEP-FP.02', tag: '1301.2' },
+          { door: 'CDR1D7-1350-DHS-DHS-CR.01', tag: '1350.1' },
+          { door: 'CDR1D7-1300-DHS-DHS-FP.01', tag: '1300.2' },
+          { door: 'CDR1D7-1350-DHS-DHS-CR.02', tag: '1350.2' },
+          { door: 'CDR1D7-1000D-COR-GEN-CR.01', tag: '1000D.2' },
+          { door: 'CDR1D7-1000D-COR-GEN-FP.01', tag: '1000D.2' },
+          { door: 'CDR1D7-5301-ELEC. RM-MEP-FP.01', tag: '5301.2' }
+        ],
+        '1300': [
+          { door: 'CDR1D7-1000E3-PRE_ACT-MEP-CR.01', tag: '1000E3' },
+          { door: 'CDR1D7-1000E2-IDF-IDF-FP.01', tag: '1000E2' },
+          { door: 'CDR1D7-5401-ELEC. RM-MEP-FP.02', tag: '5401.1' },
+          { door: 'CDR1D7-5404-ELEC. RM-MEP-FP.01', tag: '5404.1' },
+          { door: 'CDR1D7-1400-DHS-DHS-FP.02', tag: '1400.1' },
+          { door: 'CDR1D7-1452-CDU GAL-MEP-FP.01', tag: '1402.1' },
+          { door: 'CDR1D7-1401-PDU GAL-MEP-FP.01', tag: '1401.1' },
+          { door: 'CDR1D7-1403-CDU GAL-MEP-FP.01', tag: '1403.1' },
+          { door: 'CDR1D7-1450-DHS-DHS-CR.04', tag: '1450.4' },
+          { door: 'CDR1D7-1403-CDU GAL-MEP-FP.02', tag: '1403.2' },
+          { door: 'CDR1D7-5451-ELEC. RM-MEP-FP.01', tag: '5451.2' },
+          { door: 'CDR1D7-1450-DHS-DHS-CR.03', tag: '1450.3' },
+          { door: 'CDR1D7-1400-DHS-DHS-FP.03', tag: '1400.4' },
+          { door: 'CDR1D7-1400-DHS-DHS-FP.04', tag: '1400.3' },
+          { door: 'CDR1D7-1402-CDU GAL-MEP-FP.02', tag: '1402.2' },
+          { door: 'CDR1D7-1401-PDU GAL-MEP-FP.02', tag: '1401.2' },
+          { door: 'CDR1D7-1450-DHS-DHS-CR.01', tag: '1450.1' },
+          { door: 'CDR1D7-1400-DHS-DHS-FP.01', tag: '1400.2' },
+          { door: 'CDR1D7-1450-DHS-DHS-CR.02', tag: '1450.2' },
+          { door: 'CDR1D7-1000E-DOCK-GEN-CR.01', tag: '1000E.1' },
+          { door: 'CDR1D7-1000E-COR-GEN-FP.01', tag: '1000E.2' },
+          { door: 'CDR1D7-1060-DOCK-GEN-CR.04', tag: '1060.1' },
+          { door: 'CDR1D7-1000E1-DOCK-GEN-FP.04', tag: '1000E1.1' },
+          { door: 'CDR1D7-1050-DOCK-GEN-FP.01', tag: '1050.3' },
+          { door: 'CDR1D7-1050-DOCK-GEN-FP.02', tag: '1050.4' },
+          { door: 'CDR1D7-1060-DOCK-GEN-CR.02', tag: '1060.4' },
+          { door: 'CDR1D7-5401-ELEC. RM-MEP-FP.02', tag: '5401.2' }
+        ],
+        '1400': [
+          { door: 'CDR1D7-1063-PRE_ACT-MEP-CR.01', tag: '1063' },
+          { door: 'CDR1D7-1064-IDF-IDF-FP.01', tag: '1064' },
+          { door: 'CDR1D7-5551-ELEC. RM-MEP-FP.02', tag: '5551.1' },
+          { door: 'CDR1D7-5554-ELEC. RM-MEP-FP.01', tag: '5554.1' },
+          { door: 'CDR1D7-1500-DHS-DHS-FP.02', tag: '1500.2' },
+          { door: 'CDR1D7-1502-CDU GAL-MEP-FP.01', tag: '1502.1' },
+          { door: 'CDR1D7-1501-PDU GAL-MEP-FP.01', tag: '1501.1' },
+          { door: 'CDR1D7-1503-CDU GAL-MEP-FP.01', tag: '1503.1' },
+          { door: 'CDR1D7-1550-DHS-DHS-CR.04', tag: '1550.4' },
+          { door: 'CDR1D7-1503-CDU GAL-MEP-FP.02', tag: '1503.2' },
+          { door: 'CDR1D7-5551-ELEC. RM-MEP-FP.01', tag: '5551.2' },
+          { door: 'CDR1D7-1550-DHS-DHS-CR.03', tag: '1550.3' },
+          { door: 'CDR1D7-1500-DHS-DHS-FP.03', tag: '1500.4' },
+          { door: 'CDR1D7-1500-DHS-DHS-FP.04', tag: '1500.3' },
+          { door: 'CDR1D7-1502-CDU GAL-MEP-FP.02', tag: '1502.2' },
+          { door: 'CDR1D7-1501-PDU GAL-MEP-FP.02', tag: '1501.2' },
+          { door: 'CDR1D7-1550-DHS-DHS-CR.01', tag: '1550.1' },
+          { door: 'CDR1D7-1550-DHS-DHS-FP.01', tag: '1550.1' },
+          { door: 'CDR1D7-1550-DHS-DHS-CR.02', tag: '1100A' },
+          { door: 'CDR1D7-1000F-STR-STR-CR.01', tag: '1000F10' },
+          { door: 'CDR1D7-1000N-LDG DOCK-GEN-CR.01', tag: '1000F.1' },
+          { door: 'CDR1D7-1000N-COR-GEN-FP.01', tag: '1000F.1' },
+          { door: 'CDR1D7-', tag: '5151.1' }
+        ],
+        '1500': [
+          { door: 'CDR1D7-1000F13-PRE_ACT-MEP-CR.01', tag: '1000F13' },
+          { door: 'CDR1D7-1000F14-IDF-MEP-FP.01', tag: '1000F14' },
+          { door: 'CDR1D7-5651-ELEC. RM-MEP-FP.02', tag: '5651.1' },
+          { door: 'CDR1D7-5654-ELEC. RM-MEP-FP.01', tag: '5654.1' },
+          { door: 'CDR1D7-1600-DHS-DHS-FP.02', tag: '1600.2' },
+          { door: 'CDR1D7-1602-CDU GAL-MEP-FP.01', tag: '1602.1' },
+          { door: 'CDR1D7-1601-PDU GAL-MEP-FP.01', tag: '1601.1' },
+          { door: 'CDR1D7-1603-CDU GAL-MEP-FP.01', tag: '1603.1' },
+          { door: 'CDR1D7-1650-DHS-DHS-CR.04', tag: '1650.4' },
+          { door: 'CDR1D7-1603-CDU GAL-MEP-FP.02', tag: '1603.2' },
+          { door: 'CDR1D7-5651-ELEC. RM-MEP-FP.01', tag: '5651.2' },
+          { door: 'CDR1D7-1600-DHS-DHS-CR.03', tag: '1600.3' },
+          { door: 'CDR1D7-1600-DHS-DHS-FP.03', tag: '1600.4' },
+          { door: 'CDR1D7-1600-DHS-DHS-FP.04', tag: '1600.4' },
+          { door: 'CDR1D7-1602-CDU GAL-MEP-FP.02', tag: '1602.2' },
+          { door: 'CDR1D7-1601-PDU GAL-MEP-FP.02', tag: '1601.2' },
+          { door: 'CDR1D7-1650-DHS-DHS-CR.01', tag: '1650.1' },
+          { door: 'CDR1D7-1600-DHS-DHS-FP.01', tag: '1600.1' },
+          { door: 'CDR1D7-1650-DHS-DHS-CR.02', tag: '1650.2' },
+          { door: 'CDR1D7-', tag: '5151.1' }
+        ],
+        '1600': [
+          { door: 'CDR1D7-0160-DOCK-GEN-FP.01', tag: '0160.5' },
+          { door: 'CDR1D7-0160-DOCK-GEN-CR.01', tag: '0160.5' },
+          { door: 'CDR1D7-0160-DOCK-GEN-CR.02', tag: '0160.4' },
+          { door: 'CDR1D7-0160-DOCK-GEN-CR.03', tag: '0160.3' },
+          { door: 'CDR1D7-0160-DOCK-GEN-FP.05', tag: '0160.2' },
+          { door: 'CDR1D7-0160-DOCK-GEN-FP.04', tag: '0160.1' },
+          { door: 'CDR1D7-0160-DOCK-GEN-CR.01', tag: '0160.1' },
+          { door: 'CDR1D7-1000A-COR_EXT-GEN-FP.01', tag: '1000A.1' },
+          { door: 'CDR1D7-1000A-COR_EXT-GEN-CR.01', tag: '1000A.1' },
+          { door: 'CDR1D7-0161-TRASH-GEN-CR.01', tag: '0161.1' },
+          { door: 'CDR1D7-0161-TRASH-GEN-CR.01', tag: '0161.3' },
+          { door: 'CDR1D7-0162-DCK STR-STR-CR.01', tag: '0162' },
+          { door: 'CDR1D7-0150-SEC STE-SCC-FP.03', tag: '0150.1' },
+          { door: 'CDR1D7-0150-SEC STE-SCC-CR.03', tag: '0150.1' },
+          { door: 'CDR1D7-1000A-COR-SCC-FP.02', tag: '0150' },
+          { door: 'CDR1D7-151-STR-SCC-CR.01', tag: '0151' },
+          { door: 'CDR1D7-0154-SDF-IDF-FP.01', tag: '0154' },
+          { door: 'CDR1D7-0152-BADGING-SCC-FP.01', tag: '0152.2' },
+          { door: 'CDR1D7-0131-SEC VEST-GEN-CR.01', tag: '0131.1' },
+          { door: 'CDR1D7-0131-SEC VEST-GEN-FP.01', tag: '0131.2' },
+          { door: 'CDR1D7-0101-SEC VEST-GEN-CR.01', tag: '0130.2' },
+          { door: 'CDR1D7-0130-SEC VEST-GEN-CR.01', tag: '0130.1' },
+          { door: 'CDR1D7-0152-BADGING-GEN-FP-EN.01', tag: '0152' },
+          { door: 'CDR1D7-0152-BADGING-GEN-IR-EN.01', tag: '0152' },
+          { door: 'CDR1D7-0100-LOBBY-GEN-CR.01', tag: '0100.2' },
+          { door: 'CDR1D7-0100-LOBBY-GEN-CR.01', tag: '0100.2' },
+          { door: 'CDR1D7-1000A4-WTR-MEP-CR.01', tag: '1000A4' },
+          { door: 'CDR1D7-0125-ROOF-MEP-CR.01', tag: '0125' },
+          { door: 'CDR1D7-1000A1-DCIM-MDF-FP.01', tag: '1000A1' },
+          { door: 'CDR1D7-1000A2-MMR1A1-MMR-FP.01', tag: '1000A2' },
+          { door: 'CDR1D7-1000A3-EF1R-MEP-FP.01', tag: '1000A3' },
+          { door: 'CDR1D7-0140-FIRE-MEP-FP.01', tag: '0140.1' },
+          { door: 'CDR1D7-0140-FIRE-MEP-CR.01', tag: '0140.1' },
+          { door: 'CDR1D7-0142-HSE ELE.-MEP-FP.01', tag: '0142.1' },
+          { door: 'CDR1D7-0143-ELI-MEP-FP.01', tag: '0143' },
+          { door: 'CDR1D7-0144-UPS-MEP-FP.01', tag: '0144' }
+        ]
+      }
+    };
+
+    const pickerDoorSelectEl = document.getElementById('pickerDoorSelect');
+    const pickerStatusTextEl = document.getElementById('pickerStatusText');
+    const clearDoorPickerBtnEl = document.getElementById('clearDoorPickerBtn');
+
+    function populateDataHallsForDc(selectedDc, keepCurrent = false) {
+      if (!dataHallSelectEl) return;
+      const prevHall = keepCurrent ? (state.dataHall || dataHallSelectEl.value) : '';
+      const hallsObj = DC_HALL_DOOR_CATALOG[selectedDc] || {};
+      const hallNames = Object.keys(hallsObj);
+
+      dataHallSelectEl.innerHTML = '';
+      state.dataHall = '';
+
+      if (!selectedDc) {
+        dataHallSelectEl.disabled = true;
+        dataHallSelectEl.innerHTML = '<option value="">Select DC first...</option>';
+        populateDoorsForSelection('', '', '');
+        populateCameraNames('', '', false);
+        return;
+      }
+
+      if (hallNames.length === 0) {
+        dataHallSelectEl.disabled = true;
+        dataHallSelectEl.innerHTML = '<option value="">No Data Halls listed yet</option>';
+        populateDoorsForSelection(selectedDc, '', state.installType);
+        populateCameraNames(selectedDc, '', false);
+        if (pickerStatusTextEl) {
+          pickerStatusTextEl.textContent = `No Data Halls configured for ${selectedDc}. You can still pick Installation Type and enter Device Name.`;
+        }
+        return;
+      }
+
+      dataHallSelectEl.disabled = false;
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = 'Select Data Hall...';
+      dataHallSelectEl.appendChild(placeholder);
+
+      hallNames.forEach((hall) => {
+        const opt = document.createElement('option');
+        opt.value = hall;
+        opt.textContent = hall;
+        dataHallSelectEl.appendChild(opt);
+      });
+
+      if (prevHall && hallNames.includes(prevHall)) {
+        dataHallSelectEl.value = prevHall;
+        state.dataHall = prevHall;
+        populateDoorsForSelection(selectedDc, prevHall, state.installType, true);
+        populateCameraNames(selectedDc, prevHall, keepCurrent);
+      } else {
+        populateDoorsForSelection(selectedDc, '', state.installType);
+        populateCameraNames(selectedDc, '', false);
+        if (pickerStatusTextEl) {
+          pickerStatusTextEl.textContent = `Select a Data Hall for ${selectedDc}, then Installation Type.`;
+        }
+      }
+    }
+
+    function populateDoorsForSelection(selectedDc, selectedHall, selectedInstallType, keepCurrent = false) {
+      if (!pickerDoorSelectEl) return;
+      const prevDoorIdx = keepCurrent ? pickerDoorSelectEl.value : '';
+      const doors = (DC_HALL_DOOR_CATALOG[selectedDc] && DC_HALL_DOOR_CATALOG[selectedDc][selectedHall]) || [];
+
+      pickerDoorSelectEl.innerHTML = '';
+      if (!selectedDc || !selectedHall || !selectedInstallType) {
+        pickerDoorSelectEl.disabled = true;
+        pickerDoorSelectEl.innerHTML = '<option value="">Pick DC, Data Hall &amp; Install Type...</option>';
+        return;
+      }
+
+      if (doors.length === 0) {
+        pickerDoorSelectEl.disabled = true;
+        pickerDoorSelectEl.innerHTML = '<option value="">No preset devices (type Device Name)</option>';
+        if (pickerStatusTextEl) {
+          pickerStatusTextEl.textContent = `No preset device list for ${selectedDc} / ${selectedHall} / ${selectedInstallType}. Enter Device Name directly.`;
+        }
+        return;
+      }
+
+      pickerDoorSelectEl.disabled = !isDoorActiveType();
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = `Select Device / Door (${doors.length})...`;
+      pickerDoorSelectEl.appendChild(placeholder);
+
+      doors.forEach((item, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `${item.door} (${item.tag})`;
+        pickerDoorSelectEl.appendChild(opt);
+      });
+
+      if (prevDoorIdx !== '' && doors[Number(prevDoorIdx)]) {
+        pickerDoorSelectEl.value = prevDoorIdx;
+      }
+
+      if (pickerStatusTextEl) {
+        pickerStatusTextEl.textContent = `Select a Door Name for ${selectedDc} - ${selectedHall} (${selectedInstallType}).`;
+      }
+    }
+
+    function applyPickedDoor() {
+      if (!isDoorActiveType()) return;
+      const dc = state.dc || (dcSelectEl ? dcSelectEl.value : '');
+      const hall = state.dataHall || (dataHallSelectEl ? dataHallSelectEl.value : '');
+      const doorIdxRaw = pickerDoorSelectEl ? pickerDoorSelectEl.value : '';
+      const doors = (DC_HALL_DOOR_CATALOG[dc] && DC_HALL_DOOR_CATALOG[dc][hall]) || [];
+      const chosen = doorIdxRaw !== '' ? doors[Number(doorIdxRaw)] : null;
+      if (!chosen) return;
+
+      state.deviceName = chosen.door;
+      if (deviceNameInputEl) {
+        deviceNameInputEl.value = chosen.door;
+      }
+      if (!state.jobRef && dc && jobRefInputEl) {
+        state.jobRef = dc;
+        jobRefInputEl.value = dc;
+      }
+
+      if (pickerStatusTextEl) {
+        pickerStatusTextEl.textContent = `Selected ${chosen.door} (Tag: ${chosen.tag}) in ${dc} - ${hall}.`;
+      }
+
+      syncValidationFeedback(state.showValidationErrors);
+      saveDraft();
+      updateReportPreview();
+    }
+
+    const DC_HALL_CAMERA_CATALOG = {
+      'DC1 TFO': {
+        'FOH': [],
+        '1100': [],
+        '1150': [],
+        '1200': [],
+        '1250': [],
+        '1300': [],
+        '1350': [],
+        '1400': [],
+        '1450': [],
+        '1500': [],
+        '1550': [],
+        '1600': [],
+        '1650': [],
+        'BOH': []
+      },
+      'DC2 TFO': {
+        'BOH': [
+          "CDR1D2-1010-DOCK-GEN-1010-FC.05",
+          "CDR1D2-1010-DOCK-GEN-1010-FC.03",
+          "CDR1D2-1010-DOCK-GEN-1010-FC.04",
+          "CDR1D2-1000G-COR-GEN-1000G-FC.08",
+          "CDR1D2-1010-DOCK-GEN-1010-MF4.06"
+        ],
+        'FOH': [
+          "CDR1D2-0105-COR-GEN-FC.22",
+          "CDR1D2-0112-OFC-GEN-MF4.25",
+          "CDR1D2-0115-NBH-GEN-FC.01",
+          "CDR1D2-0160-DOCK-GEN-MF4.13",
+          "CDR1D2-0112-COR-GEN-MF4.04",
+          "CDR1D2-0112-OFC-GEN-MF4.01",
+          "CDR1D2-0112-COR-GEN-FC.01",
+          "CDR1D2-0112A-VEST.-GEN-MF4.01",
+          "CDR1D2-0112B-VEST.-GEN-MF4.01",
+          "CDR1D2-0115-NBH-GEN-FC.02",
+          "CDR1D2-0135-IDF-IDF-FC.01",
+          "CDR1D2-0136-OFC-GEN-MF4.01",
+          "CDR1D2-0138-STR-STR-FC.02",
+          "CDR1D2-0138-STR-STR-MF4.01",
+          "CDR1D2-0147-STR-STR-MF4.01",
+          "CDR1D2-0147-STR-STR-MF4.02",
+          "CDR1D2-1000A-COR-COR-FC.11",
+          "CDR1D2-1000A-COR-COR-FC.12",
+          "CDR1D2-1000A-COR-COR-FC.13",
+          "CDR1D2-1000A-COR-COR-FC.10"
+        ],
+        '1100': [
+          "CDR1D2-DATA HALL 1100-DHS-FC.07",
+          "CDR1D2-DATA HALL 1100-DHS-FC.08",
+          "CDR1D2-DATA HALL 1100-DHS-FC.05",
+          "CDR1D2-DATA HALL 1100-DHS-FC.09",
+          "CDR1D2-DATA HALL 1100-DHS-FC.10",
+          "CDR1D2-DATA HALL 1100-DHS-FC.06",
+          "CDR1D2-DATA HALL 1100-DHS-FC.11",
+          "CDR1D2-DATA HALL 1100-DHS-FC.12"
+        ],
+        '1150': [
+          "CDR1D2-DATA HALL 1150-DHS-FC.10",
+          "CDR1D2-DATA HALL 1150-DHS-FC.07",
+          "CDR1D2-DATA HALL 1150-DHS-FC.08",
+          "CDR1D2-DATA HALL 1150-DHS-FC.09",
+          "CDR1D2-DATA HALL 1150-DHS-FC.11",
+          "CDR1D2-DATA HALL 1150-DHS-FC.12",
+          "CDR1D2-DATA HALL 1150-DHS-FC.05",
+          "CDR1D2-DATA HALL 1150-DHS-FC.06"
+        ],
+        '1200': [
+          "CDR1D2-DATA HALL 1200-DHS-FC.07",
+          "CDR1D2-DATA HALL 1200-DHS-FC.08",
+          "CDR1D2-DATA HALL 1200-DHS-FC.05",
+          "CDR1D2-DATA HALL 1200-DHS-FC.09",
+          "CDR1D2-DATA HALL 1200-DHS-FC.10",
+          "CDR1D2-DATA HALL 1200-DHS-FC.06",
+          "CDR1D2-DATA HALL 1200-DHS-FC.11",
+          "CDR1D2-DATA HALL 1200-DHS-FC.12"
+        ],
+        '1250': [
+          "CDR1D2-DATA HALL 1250-DHS-FC.10",
+          "CDR1D2-DATA HALL 1250-DHS-FC.07",
+          "CDR1D2-DATA HALL 1250-DHS-FC.08",
+          "CDR1D2-DATA HALL 1250-DHS-FC.09",
+          "CDR1D2-DATA HALL 1250-DHS-FC.11",
+          "CDR1D2-DATA HALL 1250-DHS-FC.12",
+          "CDR1D2-DATA HALL 1250-DHS-FC.05",
+          "CDR1D2-DATA HALL 1250-DHS-FC.06"
+        ],
+        '1300': [
+          "CDR1D2-DATA HALL 1300-DHS-FC.07",
+          "CDR1D2-DATA HALL 1300-DHS-FC.08",
+          "CDR1D2-DATA HALL 1300-DHS-FC.10",
+          "CDR1D2-DATA HALL 1300-DHS-FC.05",
+          "CDR1D2-DATA HALL 1300-DHS-FC.08",
+          "CDR1D2-DATA HALL 1300-DHS-FC.09",
+          "CDR1D2-DATA HALL 1300-DHS-FC.10",
+          "CDR1D2-DATA HALL 1300-DHS-FC.06",
+          "CDR1D2-DATA HALL 1300-DHS-FC.11",
+          "CDR1D2-DATA HALL 1300-DHS-FC.12"
+        ],
+        '1350': [
+          "CDR1D2-DATA HALL 1350-DHS-FC.08",
+          "CDR1D2-DATA HALL 1350-DHS-FC.03",
+          "CDR1D2-DATA HALL 1350-DHS-FC.05",
+          "CDR1D2-DATA HALL 1350-DHS-FC.10",
+          "CDR1D2-DATA HALL 1350-DHS-FC.11",
+          "CDR1D2-DATA HALL 1350-DHS-FC.12",
+          "CDR1D2-DATA HALL 1350-DHS-FC.04",
+          "CDR1D2-DATA HALL 1350-DHS-FC.06"
+        ],
+        '1400': [
+          "CDR1D2-DATA HALL 1400-DHS-FC.07",
+          "CDR1D2-DATA HALL 1400-DHS-FC.08",
+          "CDR1D2-DATA HALL 1400-DHS-FC.10",
+          "CDR1D2-DATA HALL 1400-DHS-FC.05",
+          "CDR1D2-DATA HALL 1400-DHS-FC.08",
+          "CDR1D2-DATA HALL 1400-DHS-FC.09",
+          "CDR1D2-DATA HALL 1400-DHS-FC.10",
+          "CDR1D2-DATA HALL 1400-DHS-FC.06",
+          "CDR1D2-DATA HALL 1400-DHS-FC.11",
+          "CDR1D2-DATA HALL 1400-DHS-FC.12"
+        ],
+        '1450': [
+          "CDR1D2-DATA HALL 1450-DHS-FC.08",
+          "CDR1D2-DATA HALL 1450-DHS-FC.03",
+          "CDR1D2-DATA HALL 1450-DHS-FC.05",
+          "CDR1D2-DATA HALL 1450-DHS-FC.10",
+          "CDR1D2-DATA HALL 1450-DHS-FC.11",
+          "CDR1D2-DATA HALL 1450-DHS-FC.12",
+          "CDR1D2-DATA HALL 1450-DHS-FC.04",
+          "CDR1D2-DATA HALL 1450-DHS-FC.06"
+        ],
+        '1500': [
+          "CDR1D2-DATA HALL 1500-DHS-FC.07",
+          "CDR1D2-DATA HALL 1500-DHS-FC.08",
+          "CDR1D2-DATA HALL 1500-DHS-FC.10",
+          "CDR1D2-DATA HALL 1500-DHS-FC.05",
+          "CDR1D2-DATA HALL 1500-DHS-FC.08",
+          "CDR1D2-DATA HALL 1500-DHS-FC.09",
+          "CDR1D2-DATA HALL 1500-DHS-FC.10",
+          "CDR1D2-DATA HALL 1500-DHS-FC.06",
+          "CDR1D2-DATA HALL 1500-DHS-FC.11",
+          "CDR1D2-DATA HALL 1500-DHS-FC.12"
+        ],
+        '1550': [
+          "CDR1D2-DATA HALL 1550-DHS-FC.08",
+          "CDR1D2-DATA HALL 1550-DHS-FC.03",
+          "CDR1D2-DATA HALL 1550-DHS-FC.05",
+          "CDR1D2-DATA HALL 1550-DHS-FC.10",
+          "CDR1D2-DATA HALL 1550-DHS-FC.11",
+          "CDR1D2-DATA HALL 1550-DHS-FC.12",
+          "CDR1D2-DATA HALL 1550-DHS-FC.04",
+          "CDR1D2-DATA HALL 1550-DHS-FC.06"
+        ],
+        '1600': [
+          "CDR1D2-1000F6-SPOKE-SPOKE-FC.01",
+          "CDR1D2-1000F6-SPOKE-SPOKE-MF4.01",
+          "CDR1D2-1000F6-SPOKE-SPOKE-FC.02",
+          "CDR1D2-1000F6-SPOKE-SPOKE-FC.03",
+          "CDR1D2-1000F6-SPOKE-SPOKE-FC.04",
+          "CDR1D2-1000F6-OSE-SPOKE-FC.05",
+          "CDR1D2-1000S-COR-COR-FC.31",
+          "CDR1D2-1000G-COR-GEN-FC.08"
+        ],
+        '1650': [
+          "CDR1D2-1000F15-STO-STR-FC.01",
+          "CDR1D2-1000F15-STO-STR-MF4.01",
+          "CDR1D2-1654-IDF-IDF-FC.01"
+        ]
+      },
+      'DC7 Base Build': {
+        'FOH': [
+          "CDR1D7-0131-GEN-ML4.01",
+          "CDR1D7-0150-SCC-FC.01",
+          "CDR1D7-0150-SCC-FC.02",
+          "CDR1D7-0150-SCC-FC.03",
+          "CDR1D7-0150-SCC-FC.04",
+          "CDR1D7-0154-IDF-FC.01",
+          "CDR1D7-0154-IDF-FC.02",
+          "CDR1D7-0160-GEN-FC.01",
+          "CDR1D7-0160-GEN-FC.02",
+          "CDR1D7-0160-GEN-FC.03",
+          "CDR1D7-0160-GEN-FC.05",
+          "CDR1D7-0160-GEN-ML4.04",
+          "CDR1D7-0160-GEN-ML4.06",
+          "CDR1D7-0160-GEN-ML4.07",
+          "CDR1D7-0161-GEN-FC.01",
+          "CDR1D7-0162-GEN-ML4.01",
+          "CDR1D7-1000A-GEN-FC.01",
+          "CDR1D7-1000A-GEN-FC.02",
+          "CDR1D7-1000A-GEN-FC.03",
+          "CDR1D7-0100-GEN-FC.01",
+          "CDR1D7-0101-GEN-FC.01",
+          "CDR1D7-0101-GEN-FC.02",
+          "CDR1D7-0101-GEN-FC.03"
+        ],
+        'BOH': [
+          "CDR1D7-1000-GEN-FC.50",
+          "CDR1D7-1000G-GEN-FC.01",
+          "CDR1D7-1000G-GEN-FC.02",
+          "CDR1D7-1000G-GEN-FC.03",
+          "CDR1D7-1000G-GEN-FC.04",
+          "CDR1D7-1000G-GEN-FC.05",
+          "CDR1D7-1000G7-IDF-FC.01",
+          "CDR1D7-1000G7-IDF-FC.02",
+          "CDR1D7-1000G8-MMR-FC.01",
+          "CDR1D7-1000G8-MMR-FC.02",
+          "CDR1D7-1000G9-MEP-FC.01",
+          "CDR1D7-1000G9-MEP-FC.02",
+          "CDR1D7-1000G11-GEN-ML4.01",
+          "CDR1D7-1000G12-MEP-FC.01",
+          "CDR1D7-1000G12-MEP-FC.02",
+          "CDR1D7-1000G15-MEP-FC.01",
+          "CDR1D7-1000G15-MEP-FC.02",
+          "CDR1D7-1000G15-MEP-FC.03",
+          "CDR1D7-1000G15-MEP-FC.04",
+          "CDR1D7-1000H-GEN-FC.01",
+          "CDR1D7-1000H-GEN-FC.02",
+          "CDR1D7-1010-GEN-FC.01",
+          "CDR1D7-1010-GEN-FC.02",
+          "CDR1D7-1010-GEN-FC.04",
+          "CDR1D7-1010-GEN-FC.06",
+          "CDR1D7-1010-GEN-FC.07",
+          "CDR1D7-1010-GEN-ML4.03",
+          "CDR1D7-1010-GEN-ML4.05",
+          "CDR1D7-1025-QTS-ML4.01"
+        ],
+        '1100': [
+          "CDR1D7-1000-GEN-FC.01",
+          "CDR1D7-1000-GEN-FC.06",
+          "CDR1D7-1000-GEN-FC.07",
+          "CDR1D7-1000A15-IDF-FC.01",
+          "CDR1D7-1000N-GEN-FC.07",
+          "CDR1D7-1150-DHS-FC.03",
+          "CDR1D7-1151-MEP-FC.03",
+          "CDR1D7-1151-MEP-FC.04",
+          "CDR1D7-1152-MEP-FC.03",
+          "CDR1D7-1152-MEP-FC.04",
+          "CDR1D7-1103-MEP-FC.01",
+          "CDR1D7-1103-MEP-FC.02",
+          "CDR1D7-1150-DHS-FC.02",
+          "CDR1D7-1000B-GEN-FC.02",
+          "CDR1D7-1000B15-GEN-FC.01",
+          "CDR1D7-1100-DHS-FC.04",
+          "CDR1D7-1103-MEP-FC.03",
+          "CDR1D7-1103-MEP-FC.04"
+        ],
+        '1200': [
+          "CDR1D7-1000-GEN-FC.10",
+          "CDR1D7-1000-GEN-FC.11",
+          "CDR1D7-1000-GEN-FC.15",
+          "CDR1D7-1200-DHS-FC.01",
+          "CDR1D7-1201-MEP-FC.01",
+          "CDR1D7-1201-MEP-FC.02",
+          "CDR1D7-1202-MEP-FC.01",
+          "CDR1D7-1202-MEP-FC.02",
+          "CDR1D7-1000-GEN-FC.13",
+          "CDR1D7-1000-GEN-FC.17",
+          "CDR1D7-1000-GEN-FC.18",
+          "CDR1D7-1000-GEN-FC.20",
+          "CDR1D7-1000C-GEN-FC.01",
+          "CDR1D7-1000C-GEN-FC.02",
+          "CDR1D7-1030-GEN-FC.01",
+          "CDR1D7-1030-GEN-FC.02",
+          "CDR1D7-1030-GEN-FC.06",
+          "CDR1D7-1030-GEN-ML4.01",
+          "CDR1D7-1030-GEN-ML4.05",
+          "CDR1D7-1034-IDF-FC.01",
+          "CDR1D7-1200-DHS-FC.02",
+          "CDR1D7-1201-MEP-FC.03",
+          "CDR1D7-1201-MEP-FC.04",
+          "CDR1D7-1202-MEP-FC.03",
+          "CDR1D7-1202-MEP-FC.04",
+          "CDR1D7-1200-DHS-FC.03",
+          "CDR1D7-1203-MEP-FC.01",
+          "CDR1D7-1203-MEP-FC.02",
+          "CDR1D7-1000C-GEN-FC.03",
+          "CDR1D7-1000C-GEN-FC.04",
+          "CDR1D7-1200-DHS-FC.04",
+          "CDR1D7-1203-MEP-FC.03",
+          "CDR1D7-1203-MEP-FC.04",
+          "CDR1D7-1203-GEN-ML4.01",
+          "CDR1D7-1300-DHS-FC.03"
+        ],
+        '1300': [
+          "CDR1D7-1000-GEN-FC.23",
+          "CDR1D7-1000-GEN-FC.24",
+          "CDR1D7-1000-GEN-FC.25",
+          "CDR1D7-1300-DHS-FC.01",
+          "CDR1D7-1301-MEP-FC.01",
+          "CDR1D7-1301-MEP-FC.02",
+          "CDR1D7-1302-MEP-FC.01",
+          "CDR1D7-1302-MEP-FC.02",
+          "CDR1D7-1000-GEN-FC.22",
+          "CDR1D7-1000-GEN-FC.26",
+          "CDR1D7-1000-GEN-FC.27",
+          "CDR1D7-1000-GEN-FC.29",
+          "CDR1D7-1000D-GEN-FC.01",
+          "CDR1D7-1000D-GEN-FC.02",
+          "CDR1D7-1000D1-GEN-FC.01",
+          "CDR1D7-1000D2-IDF-FC.01",
+          "CDR1D7-1300-DHS-FC.02",
+          "CDR1D7-1301-MEP-FC.03",
+          "CDR1D7-1301-MEP-FC.04",
+          "CDR1D7-1302-MEP-FC.03",
+          "CDR1D7-1302-MEP-FC.04",
+          "CDR1D7-1303-MEP-FC.01",
+          "CDR1D7-1303-MEP-FC.02",
+          "CDR1D7-1000D-GEN-FC.03",
+          "CDR1D7-1000D-GEN-FC.04",
+          "CDR1D7-1000N-GEN-FC.28",
+          "CDR1D7-1300-DHS-FC.04",
+          "CDR1D7-1303-MEP-FC.03",
+          "CDR1D7-1303-MEP-FC.04"
+        ],
+        '1400': [
+          "CDR1D7-1000-GEN-FC.32",
+          "CDR1D7-1000-GEN-FC.33",
+          "CDR1D7-1000-GEN-FC.34",
+          "CDR1D7-1400-DHS-FC.01",
+          "CDR1D7-1401-MEP-FC.01",
+          "CDR1D7-1401-MEP-FC.02",
+          "CDR1D7-1402-MEP-FC.01",
+          "CDR1D7-1402-MEP-FC.02",
+          "CDR1D7-1000-GEN-FC.31",
+          "CDR1D7-1000-GEN-FC.35",
+          "CDR1D7-1000-GEN-FC.36",
+          "CDR1D7-1000-GEN-FC.38",
+          "CDR1D7-1000-GEN-ML4.37",
+          "CDR1D7-1000E-GEN-FC.01",
+          "CDR1D7-1000E-GEN-FC.02",
+          "CDR1D7-1030-GEN-FC.02",
+          "CDR1D7-1050-GEN-FC.02",
+          "CDR1D7-1050-GEN-FC.03",
+          "CDR1D7-1050-GEN-ML4.01",
+          "CDR1D7-1050-GEN-ML4.05",
+          "CDR1D7-1054-IDF-FC.01",
+          "CDR1D7-1400-DHS-FC.02",
+          "CDR1D7-1401-MEP-FC.03",
+          "CDR1D7-1401-MEP-FC.04",
+          "CDR1D7-1402-MEP-FC.03",
+          "CDR1D7-1402-MEP-FC.04",
+          "CDR1D7-1400-DHS-FC.03",
+          "CDR1D7-1403-MEP-FC.01",
+          "CDR1D7-1403-MEP-FC.02",
+          "CDR1D7-1000E-GEN-FC.03",
+          "CDR1D7-1400-DHS-FC.04",
+          "CDR1D7-1403-MEP-FC.03",
+          "CDR1D7-1403-MEP-FC.04"
+        ],
+        '1500': [
+          "CDR1D7-1000-GEN-FC.40",
+          "CDR1D7-1000-GEN-FC.41",
+          "CDR1D7-1000-GEN-FC.42",
+          "CDR1D7-1500-GEN-FC.01",
+          "CDR1D7-1501-MEP-FC.01",
+          "CDR1D7-1501-MEP-FC.02",
+          "CDR1D7-1502-MEP-FC.01",
+          "CDR1D7-1502-MEP-FC.02",
+          "CDR1D7-1000-GEN-FC.44",
+          "CDR1D7-1000-GEN-FC.45",
+          "CDR1D7-1000B-GEN-FC.01",
+          "CDR1D7-1000F-GEN-FC.02",
+          "CDR1D7-1000N-GEN-FC.51",
+          "CDR1D7-1064-IDF-FC.01",
+          "CDR1D7-1500-GEN-FC.02",
+          "CDR1D7-1501-MEP-FC.03",
+          "CDR1D7-1501-MEP-FC.04",
+          "CDR1D7-1502-MEP-FC.03",
+          "CDR1D7-1502-MEP-FC.04",
+          "CDR1D7-1000N-GEN-FC.39",
+          "CDR1D7-1500-GEN-FC.03",
+          "CDR1D7-1503-MEP-FC.01",
+          "CDR1D7-1503-MEP-FC.02",
+          "CDR1D7-1000F15-GEN-FC.02",
+          "CDR1D7-1500-GEN-FC.04",
+          "CDR1D7-1503-MEP-FC.03",
+          "CDR1D7-1503-MEP-FC.04"
+        ],
+        '1600': [
+          "CDR1D7-1000-GEN-FC.47",
+          "CDR1D7-1000-GEN-FC.52",
+          "CDR1D7-1000-GEN-FC.53",
+          "CDR1D7-1000-GEN-FC.54",
+          "CDR1D7-1600-DHS-FC.01",
+          "CDR1D7-1601-MEP-FC.01",
+          "CDR1D7-1601-MEP-FC.02",
+          "CDR1D7-1602-MEP-FC.01",
+          "CDR1D7-1602-MEP-FC.02",
+          "CDR1D7-1000-GEN-FC.51",
+          "CDR1D7-1000-GEN-FC.55",
+          "CDR1D7-1000-GEN-FC.56",
+          "CDR1D7-1000F14-IDF-FC.01",
+          "CDR1D7-1600-DHS-FC.02",
+          "CDR1D7-1601-MEP-FC.03",
+          "CDR1D7-1601-MEP-FC.04",
+          "CDR1D7-1602-MEP-FC.03",
+          "CDR1D7-1602-MEP-FC.04",
+          "CDR1D7-1000F-GEN-FC.03",
+          "CDR1D7-1000F-GEN-FC.04",
+          "CDR1D7-1600-DHS-FC.03",
+          "CDR1D7-1603-MEP-FC.01",
+          "CDR1D7-1603-MEP-FC.02",
+          "CDR1D7-1600-DHS-FC.04",
+          "CDR1D7-1603-MEP-FC.03",
+          "CDR1D7-1603-MEP-FC.04"
+        ]
+      }
+    };
+
+    function populateCameraNames(selectedDc = state.dc, selectedHall = state.dataHall, keepCurrent = false) {
+      if (!cameraNameSelectEl) return;
+      const prevCam = keepCurrent ? (state.cameraName || cameraNameSelectEl.value) : '';
+      const dcMap = DC_HALL_CAMERA_CATALOG[selectedDc] || {};
+      const hallCams = selectedHall ? (dcMap[selectedHall] || []) : [];
+
+      cameraNameSelectEl.innerHTML = '';
+
+      if (!selectedDc || !selectedHall) {
+        cameraNameSelectEl.disabled = true;
+        cameraNameSelectEl.innerHTML = '<option value="">Select DC &amp; Data Hall first...</option>';
+        if (!keepCurrent) {
+          state.cameraName = '';
+          if (cameraNameInputEl) cameraNameInputEl.value = '';
+        }
+        return;
+      }
+
+      if (hallCams.length === 0) {
+        cameraNameSelectEl.disabled = true;
+        cameraNameSelectEl.innerHTML = '<option value="">No preset cameras for this Data Hall (type below)</option>';
+        if (!keepCurrent) {
+          state.cameraName = '';
+          if (cameraNameInputEl) cameraNameInputEl.value = '';
+        }
+        return;
+      }
+
+      cameraNameSelectEl.disabled = !isCameraMode();
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = `Select Camera Name (${hallCams.length})...`;
+      cameraNameSelectEl.appendChild(placeholder);
+
+      hallCams.forEach((name) => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        cameraNameSelectEl.appendChild(opt);
+      });
+
+      if (prevCam && hallCams.includes(prevCam)) {
+        cameraNameSelectEl.value = prevCam;
+        state.cameraName = prevCam;
+        if (cameraNameInputEl) cameraNameInputEl.value = prevCam;
+      } else if (!keepCurrent) {
+        state.cameraName = '';
+        if (cameraNameInputEl) cameraNameInputEl.value = '';
+      }
+    }
+
+    function resetCameraNames() {
+      state.cameraName = '';
+      populateCameraNames('', '', false);
+      if (cameraNameInputEl) cameraNameInputEl.value = '';
+    }
+
+    function isCameraMode() {
+      return state.installType === 'Camera';
+    }
+
+    function isDoorActiveType() {
+      return (
+        state.installType === 'Door' ||
+        state.installType === 'Access Wire Pull' ||
+        state.installType === 'ADO Wire Pull' ||
+        state.installType === 'Intercom'
+      );
+    }
+
+    function syncRequirementIndicators() {
+      const camMode = isCameraMode();
+      const doorActive = isDoorActiveType();
+      const doorRequired = state.installType === 'Door';
+
+      const doorBlockEl = document.getElementById('doorNameSubsection') ||
+        (clearDoorPickerBtnEl && clearDoorPickerBtnEl.closest('.rounded-xl.border'));
+      const cameraBlockEl = document.getElementById('cameraNamesSubsection');
+      const cameraSubBadgeEl = document.getElementById('cameraSubBadge');
+
+      if (deviceNameReqStarEl) {
+        deviceNameReqStarEl.classList.toggle('hidden', !doorRequired);
+      }
+      if (deviceNameOptTagEl) {
+        deviceNameOptTagEl.classList.toggle('hidden', doorRequired);
+        if (!doorRequired && doorActive) {
+          deviceNameOptTagEl.textContent = `(Optional for ${state.installType})`;
+        } else if (!doorRequired) {
+          deviceNameOptTagEl.textContent = '(Optional for Camera)';
+        }
+      }
+      if (deviceNameInputEl) {
+        deviceNameInputEl.required = doorRequired;
+      }
+
+      if (cameraNameReqStarEl) {
+        cameraNameReqStarEl.classList.toggle('hidden', !camMode);
+      }
+      if (cameraNameInputEl) {
+        cameraNameInputEl.required = camMode;
+      }
+
+      if (doorBlockEl) {
+        doorBlockEl.classList.toggle('opacity-45', !doorActive);
+        doorBlockEl.classList.toggle('grayscale', !doorActive);
+        doorBlockEl.classList.toggle('pointer-events-none', !doorActive);
+        doorBlockEl.classList.toggle('select-none', !doorActive);
+        doorBlockEl.setAttribute('aria-disabled', String(!doorActive));
+      }
+      if (pickerDoorSelectEl) {
+        if (!doorActive) {
+          pickerDoorSelectEl.disabled = true;
+          pickerDoorSelectEl.value = '';
+        } else {
+          const dc = state.dc || (dcSelectEl ? dcSelectEl.value : '');
+          const hall = state.dataHall || (dataHallSelectEl ? dataHallSelectEl.value : '');
+          const doors = (DC_HALL_DOOR_CATALOG[dc] && DC_HALL_DOOR_CATALOG[dc][hall]) || [];
+          pickerDoorSelectEl.disabled = !(dc && hall && state.installType && doors.length > 0);
+        }
+      }
+      if (deviceNameInputEl) {
+        deviceNameInputEl.disabled = !doorActive;
+        if (!doorActive) {
+          deviceNameInputEl.value = '';
+          state.deviceName = '';
+        }
+      }
+      if (clearDoorPickerBtnEl) {
+        clearDoorPickerBtnEl.disabled = !doorActive;
+      }
+
+      if (cameraBlockEl) {
+        cameraBlockEl.classList.toggle('opacity-45', !camMode);
+        cameraBlockEl.classList.toggle('grayscale', !camMode);
+        cameraBlockEl.classList.toggle('pointer-events-none', !camMode);
+        cameraBlockEl.classList.toggle('select-none', !camMode);
+        cameraBlockEl.setAttribute('aria-disabled', String(!camMode));
+      }
+      if (cameraNameSelectEl) {
+        if (!camMode) {
+          cameraNameSelectEl.disabled = true;
+          cameraNameSelectEl.value = '';
+        } else {
+          const dc = state.dc || (dcSelectEl ? dcSelectEl.value : '');
+          const hall = state.dataHall || (dataHallSelectEl ? dataHallSelectEl.value : '');
+          const cams = (DC_HALL_CAMERA_CATALOG[dc] && DC_HALL_CAMERA_CATALOG[dc][hall]) || [];
+          cameraNameSelectEl.disabled = !(dc && hall && cams.length > 0);
+        }
+      }
+      if (cameraNameInputEl) {
+        cameraNameInputEl.disabled = !camMode;
+        if (!camMode) {
+          cameraNameInputEl.value = '';
+          state.cameraName = '';
+        }
+      }
+
+      if (cameraRequiredBadgeEl) {
+        if (camMode) {
+          cameraRequiredBadgeEl.textContent = 'Camera Active (Required)';
+          cameraRequiredBadgeEl.className = 'text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full';
+        } else if (doorRequired) {
+          cameraRequiredBadgeEl.textContent = 'Door Active (Required)';
+          cameraRequiredBadgeEl.className = 'text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full';
+        } else if (doorActive) {
+          cameraRequiredBadgeEl.textContent = `Door Active (${state.installType})`;
+          cameraRequiredBadgeEl.className = 'text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full';
+        } else {
+          cameraRequiredBadgeEl.textContent = 'Select Door, Wire Pull, or Camera to activate';
+          cameraRequiredBadgeEl.className = 'text-[11px] font-semibold text-slate-500';
+        }
+      }
+
+      if (cameraSubBadgeEl) {
+        if (camMode) {
+          cameraSubBadgeEl.textContent = 'Required';
+          cameraSubBadgeEl.className = 'text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full';
+        } else {
+          cameraSubBadgeEl.textContent = 'Inactive';
+          cameraSubBadgeEl.className = 'text-[11px] font-semibold text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded-full';
+        }
+      }
+    }
+
+
+    function clearDoorPicker() {
+      if (!isDoorActiveType()) return;
+      if (pickerDoorSelectEl) {
+        pickerDoorSelectEl.value = '';
+        pickerDoorSelectEl.disabled = true;
+      }
+      if (pickerStatusTextEl) {
+        pickerStatusTextEl.textContent = 'Pick a DC, then a Data Hall (such as FOH under DC7 Base Build), then Installation Type, then Device Name / Door.';
+      }
+    }
+
+    // =========================================================================
+    // PM Summary Password Protection
+    // =========================================================================
+    const PM_SUMMARY_PASSWORD = 'ProMan1290!';
+    let pmUnlocked = false;
+
+    const pmLockGateEl = document.getElementById('pmLockGate');
+    const pmSummaryContentEl = document.getElementById('pmSummaryContent');
+    const pmUnlockFormEl = document.getElementById('pmUnlockForm');
+    const pmPasswordInputEl = document.getElementById('pmPasswordInput');
+    const pmPasswordErrorEl = document.getElementById('pmPasswordError');
+    const lockPmSummaryBtnEl = document.getElementById('lockPmSummaryBtn');
+
+    function syncPmLockUI(focusInput = false) {
+      if (!pmLockGateEl || !pmSummaryContentEl) return;
+      pmLockGateEl.classList.toggle('hidden', pmUnlocked);
+      pmSummaryContentEl.classList.toggle('hidden', !pmUnlocked);
+      if (lockPmSummaryBtnEl) {
+        lockPmSummaryBtnEl.classList.toggle('hidden', !pmUnlocked);
+      }
+      if (!pmUnlocked && focusInput && pmPasswordInputEl) {
+        setTimeout(() => pmPasswordInputEl.focus(), 50);
+      }
+    }
+
+    function lockPmSummary() {
+      pmUnlocked = false;
+      if (pmPasswordInputEl) pmPasswordInputEl.value = '';
+      if (pmPasswordErrorEl) pmPasswordErrorEl.classList.add('hidden');
+      syncPmLockUI(true);
+      showToast('PM Summary locked.', 'info');
+    }
+
+    function handlePmUnlockSubmit(event) {
+      if (event) event.preventDefault();
+      const entered = pmPasswordInputEl ? pmPasswordInputEl.value : '';
+      if (entered === PM_SUMMARY_PASSWORD) {
+        pmUnlocked = true;
+        if (pmPasswordErrorEl) pmPasswordErrorEl.classList.add('hidden');
+        if (pmPasswordInputEl) {
+          pmPasswordInputEl.value = '';
+          pmPasswordInputEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+        }
+        syncPmLockUI(false);
+        renderPmSummary();
+        showToast('PM Summary unlocked.', 'success');
+      } else {
+        pmUnlocked = false;
+        syncPmLockUI(false);
+        if (pmPasswordErrorEl) {
+          pmPasswordErrorEl.textContent = 'Incorrect password. Please try again.';
+          pmPasswordErrorEl.classList.remove('hidden');
+        }
+        if (pmPasswordInputEl) {
+          pmPasswordInputEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+          pmPasswordInputEl.focus();
+          pmPasswordInputEl.select();
+        }
+        showToast('Incorrect PM Summary password.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // View Switching (Field Checklist vs PM Summary)
+    // =========================================================================
+    function setActiveView(viewName) {
+      state.activeView = viewName === 'pm' ? 'pm' : 'field';
+      const isPm = state.activeView === 'pm';
+
+      fieldChecklistViewEl.classList.toggle('hidden', isPm);
+      pmSummaryViewEl.classList.toggle('hidden', !isPm);
+
+      tabFieldFormBtnEl.setAttribute('aria-selected', String(!isPm));
+      tabPmSummaryBtnEl.setAttribute('aria-selected', String(isPm));
+
+      if (isPm) {
+        tabPmSummaryBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer';
+        tabFieldFormBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+        syncPmLockUI(!pmUnlocked);
+        if (pmUnlocked) {
+          renderPmSummary();
+        }
+      } else {
+        tabFieldFormBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer';
+        tabPmSummaryBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+      }
+    }
+
+    // =========================================================================
+    // Auto Time & Live Clock
+    // =========================================================================
+    function refreshAutoTime(sourceLabel = 'Refreshed', notify = false, persist = true) {
+      const now = new Date();
+      state.autoTime = formatAutoTime(now);
+      if (autoTimeDisplayEl) autoTimeDisplayEl.value = state.autoTime;
+      if (timestampMetaTextEl) timestampMetaTextEl.textContent = `Auto Time (${sourceLabel}) updated at ${formatClockTime(now)}.`;
+
+      if (persist) {
+        saveDraft();
+      }
+      updateReportPreview();
+
+      if (notify) {
+        showToast(`Auto Time refreshed: ${state.autoTime}`, 'info');
+      }
+    }
+
+    let liveClockIntervalId = null;
+    function startLiveClock() {
+      const updateClock = () => {
+        if (liveClockBadgeEl) {
+          liveClockBadgeEl.textContent = `Clock: ${formatClockTime(new Date())}`;
+        }
+      };
+      updateClock();
+      if (liveClockIntervalId) {
+        clearInterval(liveClockIntervalId);
+      }
+      liveClockIntervalId = setInterval(updateClock, 1000);
+    }
+
+    // =========================================================================
+    // Draft & Queue Persistence (localStorage)
+    // =========================================================================
+    function clearSavedDraftStorage() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_EMAIL);
+        localStorage.removeItem(STORAGE_KEY_DRAFT);
+        localStorage.removeItem('lead_tech_checklist_draft_v1');
+      } catch (err) {
+        // Safe fallback
+      }
+    }
+
+    function saveDraft() {
+      // Fresh form on every page load: do not persist form fields across page opens
+      state.recipientEmail = resolveEmail(state.recipientEmail);
+      if (draftSaveBadgeEl) {
+        draftSaveBadgeEl.textContent = 'Fresh form per open (Queue saved)';
+      }
+    }
+
+    function loadDraft() {
+      clearSavedDraftStorage();
+      state.recipientEmail = DEFAULT_RECIPIENT_EMAIL;
+      state.dc = '';
+      state.dataHall = '';
+      state.cameraName = '';
+      state.techName = '';
+      state.installType = '';
+      state.deviceName = '';
+      state.jobRef = '';
+      state.phase = '';
+      state.hoursWorked = '';
+      state.blocker = 'None - On Track';
+      state.completed = false;
+      state.notes = '';
+      state.answers = {};
+
+      if (recipientEmailEl) recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
+      if (dcSelectEl) dcSelectEl.selectedIndex = 0;
+      populateDataHallsForDc('', false);
+      resetCameraNames();
+      resetCameraNames();
+      resetCameraNames();
+      if (techSelectEl) techSelectEl.selectedIndex = 0;
+      if (installTypeSelectEl) installTypeSelectEl.selectedIndex = 0;
+      populateDoorsForSelection('', '', '', false);
+      if (deviceNameInputEl) deviceNameInputEl.value = '';
+      if (jobRefInputEl) jobRefInputEl.selectedIndex = 0;
+      if (phaseSelectEl) phaseSelectEl.selectedIndex = 0;
+      if (hoursWorkedInputEl) hoursWorkedInputEl.value = '';
+      if (blockerSelectEl) blockerSelectEl.value = 'None - On Track';
+      if (notesInputEl) notesInputEl.value = '';
+      if (draftSaveBadgeEl) {
+        draftSaveBadgeEl.textContent = 'Fresh form per open (Queue saved)';
+      }
+    }
+
+    function loadQueue() {
+      const savedQueue = safeReadStorage(STORAGE_KEY_QUEUE, null);
+      if (Array.isArray(savedQueue)) {
+        state.queue = savedQueue;
+      } else {
+        const legacyQueue = safeReadStorage('lead_tech_checklist_queue_v1', []);
+        state.queue = Array.isArray(legacyQueue) ? legacyQueue : [];
+      }
+    }
+
+    function saveQueue() {
+      safeWriteStorage(STORAGE_KEY_QUEUE, state.queue);
+      renderQueue();
+      renderPmSummary();
+      syncReconnectBanner();
+    }
+
+    // =========================================================================
+    // Connectivity & Reconnection Banner
+    // =========================================================================
+    function syncReconnectBanner() {
+      const online = isEffectivelyOnline();
+      const pending = state.queue.length;
+
+      if (online && pending > 0 && !state.reconnectDismissed) {
+        reconnectMessageEl.textContent = `Connection restored. ${pending} queued report${pending === 1 ? '' : 's'} ready.`;
+        reconnectBannerEl.classList.remove('hidden');
+      } else {
+        reconnectBannerEl.classList.add('hidden');
+      }
+    }
+
+    function syncConnectivityUI(justReconnected = false) {
+      const online = isEffectivelyOnline();
+
+      if (online) {
+        connectivityPillEl.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border transition bg-emerald-950/80 text-emerald-300 border-emerald-700/70';
+        connectivityDotEl.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        connectivityLabelEl.textContent = 'Online';
+      } else {
+        connectivityPillEl.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border transition bg-amber-950/90 text-amber-300 border-amber-500/70';
+        connectivityDotEl.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        connectivityLabelEl.textContent = 'Offline';
+      }
+
+      if (justReconnected) {
+        state.reconnectDismissed = false;
+      }
+
+      syncReconnectBanner();
+    }
+
+    function handleConnectivityChange(onlineState) {
+      const wasOnline = isEffectivelyOnline();
+      state.isOnline = Boolean(onlineState);
+      const nowOnline = isEffectivelyOnline();
+      const justReconnected = !wasOnline && nowOnline;
+
+      syncConnectivityUI(justReconnected);
+
+      if (justReconnected) {
+        showToast('Back online. Connection restored.', 'success');
+      } else if (wasOnline && !nowOnline) {
+        showToast('Offline. Use Queue / Save Offline Report to store reports locally.', 'info');
+      }
+    }
+
+    // =========================================================================
+    // Live Completion Percentage & Independent "Completed" Toggle
+    // =========================================================================
+    function getCompletionMetrics() {
+      const items = CHECKLIST_QUESTIONS[state.installType] || [];
+      const total = items.length;
+      if (total === 0) {
+        return { yesCount: 0, answeredCount: 0, total: 0, percentage: 0 };
+      }
+
+      let yesCount = 0;
+      let answeredCount = 0;
+      items.forEach((item) => {
+        const val = state.answers[item.id];
+        if (isValidAnswerForItem(item, val)) {
+          answeredCount += 1;
+        }
+        if (val === 'Yes') {
+          yesCount += 1;
+        }
+      });
+
+      const percentage = Math.round((yesCount / total) * 100);
+      return { yesCount, answeredCount, total, percentage };
+    }
+
+    function getUnansweredQuestions() {
+      if (!state.installType) return [];
+      const items = CHECKLIST_QUESTIONS[state.installType] || [];
+      return items.filter((item) => !isValidAnswerForItem(item, state.answers[item.id]));
+    }
+
+    function renderCompletedToggle() {
+      if (state.completed) {
+        completedToggleBtnEl.setAttribute('aria-pressed', 'true');
+        completedToggleBtnEl.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer bg-emerald-600 text-white border-emerald-700 shadow-2xs';
+        completedCheckBoxEl.className = 'w-4 h-4 rounded border border-white flex items-center justify-center text-[11px] leading-none bg-emerald-700 text-white';
+      } else {
+        completedToggleBtnEl.setAttribute('aria-pressed', 'false');
+        completedToggleBtnEl.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+        completedCheckBoxEl.className = 'w-4 h-4 rounded border border-slate-400 flex items-center justify-center text-[11px] leading-none bg-white text-transparent';
+      }
+    }
+
+    function getOptionButtonStyle(option, isSelected) {
+      if (!isSelected) {
+        if (option === 'Yes') {
+          return 'bg-white text-slate-700 border-slate-300 hover:bg-emerald-50 hover:border-emerald-300';
+        }
+        if (option === 'No') {
+          return 'bg-white text-slate-700 border-slate-300 hover:bg-rose-50 hover:border-rose-300';
+        }
+        return 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50 hover:border-amber-300';
+      }
+
+      if (option === 'Yes') {
+        return 'bg-emerald-600 text-white border-emerald-700 shadow-2xs';
+      }
+      if (option === 'No') {
+        return 'bg-rose-600 text-white border-rose-700 shadow-2xs';
+      }
+      return 'bg-amber-600 text-white border-amber-700 shadow-2xs';
+    }
+
+    function formatChoiceList(options) {
+      if (options.length === 1) return options[0];
+      if (options.length === 2) return `${options[0]} or ${options[1]}`;
+      return `${options.slice(0, -1).join(', ')}, or ${options[options.length - 1]}`;
+    }
+
+    function renderQuestions() {
+      const items = CHECKLIST_QUESTIONS[state.installType] || [];
+
+      if (!state.installType || items.length === 0) {
+        activeBranchTagEl.classList.add('hidden');
+        activeBranchTagEl.textContent = '';
+        branchRequiredBadgeEl.classList.add('hidden');
+        emptyQuestionsStateEl.classList.remove('hidden');
+        questionsContainerEl.classList.add('hidden');
+        questionsContainerEl.innerHTML = '';
+        questionsValidationFeedbackEl.classList.add('hidden');
+        return;
+      }
+
+      activeBranchTagEl.textContent = state.installType;
+      activeBranchTagEl.classList.remove('hidden');
+      branchRequiredBadgeEl.classList.remove('hidden');
+      emptyQuestionsStateEl.classList.add('hidden');
+      questionsContainerEl.classList.remove('hidden');
+      questionsContainerEl.innerHTML = '';
+
+      items.forEach((item, idx) => {
+        const options = Array.isArray(item.options) && item.options.length > 0 ? item.options : ['Yes', 'No'];
+        const selected = isValidAnswerForItem(item, state.answers[item.id]) ? state.answers[item.id] : null;
+        const isUnansweredRequired = state.showValidationErrors && !selected;
+
+        const row = document.createElement('div');
+        row.setAttribute('data-question-id', item.id);
+        row.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border transition ${
+          isUnansweredRequired
+            ? 'bg-rose-50/70 border-rose-400 ring-2 ring-rose-200'
+            : selected === 'Yes'
+            ? 'bg-emerald-50/50 border-emerald-200'
+            : selected === 'No'
+            ? 'bg-rose-50/50 border-rose-200'
+            : selected === 'N/A'
+            ? 'bg-amber-50/50 border-amber-200'
+            : 'bg-slate-50/70 border-slate-200/90'
+        }`;
+
+        const left = document.createElement('div');
+        left.className = 'flex flex-wrap items-center gap-2 pr-2';
+
+        const indexBadge = document.createElement('span');
+        indexBadge.className = 'w-5 h-5 rounded-md bg-white border border-slate-300 text-[11px] font-bold text-slate-600 flex items-center justify-center shrink-0 tabular-nums';
+        indexBadge.textContent = String(idx + 1);
+
+        const questionLabel = document.createElement('span');
+        questionLabel.className = 'text-sm font-medium text-slate-800';
+        questionLabel.textContent = item.label;
+
+        const reqTag = document.createElement('span');
+        reqTag.className = 'text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 border border-rose-200';
+        reqTag.textContent = 'Required';
+
+        left.appendChild(indexBadge);
+        left.appendChild(questionLabel);
+        left.appendChild(reqTag);
+
+        if (isUnansweredRequired) {
+          const missingHint = document.createElement('span');
+          missingHint.className = 'w-full sm:w-auto text-xs font-semibold text-rose-700';
+          missingHint.textContent = `Select ${formatChoiceList(options)}.`;
+          left.appendChild(missingHint);
+        }
+
+        const btnGroup = document.createElement('div');
+        btnGroup.className = 'flex flex-wrap items-center gap-2 shrink-0 self-end sm:self-center';
+
+        options.forEach((opt) => {
+          const isSelected = selected === opt;
+          const optBtn = document.createElement('button');
+          optBtn.type = 'button';
+          optBtn.textContent = opt;
+          optBtn.setAttribute('aria-pressed', String(isSelected));
+          optBtn.setAttribute('aria-required', 'true');
+          optBtn.className = `px-3.5 py-1.5 rounded-lg text-xs font-extrabold border transition cursor-pointer ${getOptionButtonStyle(opt, isSelected)}`;
+          optBtn.addEventListener('click', () => {
+            state.answers[item.id] = state.answers[item.id] === opt ? null : opt;
+            saveDraft();
+            renderQuestions();
+            syncValidationFeedback(state.showValidationErrors);
+            updateCompletionAndPreview();
+          });
+          btnGroup.appendChild(optBtn);
+        });
+
+        row.appendChild(left);
+        row.appendChild(btnGroup);
+        questionsContainerEl.appendChild(row);
+      });
+    }
+
+    function updateCompletionAndPreview() {
+      const { yesCount, total, percentage } = getCompletionMetrics();
+      completionTextEl.textContent = `${percentage}% (${yesCount}/${total} Yes)`;
+      completionBarEl.style.width = `${percentage}%`;
+      renderCompletedToggle();
+      updateReportPreview();
+    }
+
+    // =========================================================================
+    // Validation & Formatted Report Builder
+    // =========================================================================
+    function syncValidationFeedback(showErrors = false) {
+      const emailValid = isValidEmail(state.recipientEmail);
+      syncRequirementIndicators();
+      const camMode = isCameraMode();
+      const dcMissing = !state.dc;
+      const dataHallMissing = !state.dataHall;
+      const techMissing = !state.techName;
+      const installTypeMissing = !state.installType;
+      const deviceMissing = state.installType === 'Door' && !(state.deviceName || '').trim();
+      const cameraMissing = camMode && !(state.cameraName || '').trim();
+      const unansweredQuestions = getUnansweredQuestions();
+
+      const errorClasses = ['border-rose-500', 'ring-2', 'ring-rose-200'];
+
+      if (showErrors && !emailValid) {
+        recipientEmailEl.classList.add(...errorClasses);
+        recipientEmailErrorEl.textContent = resolveEmail(state.recipientEmail)
+          ? 'Please enter a valid recipient email address (for example, name@company.com).'
+          : 'Recipient Email is required before emailing, copying, or queueing a report.';
+        recipientEmailErrorEl.classList.remove('hidden');
+      } else if (emailValid) {
+        recipientEmailEl.classList.remove(...errorClasses);
+        recipientEmailErrorEl.classList.add('hidden');
+      }
+
+      if (showErrors && dcMissing) {
+        dcSelectEl.classList.add(...errorClasses);
+        dcErrorEl.classList.remove('hidden');
+      } else if (!dcMissing) {
+        dcSelectEl.classList.remove(...errorClasses);
+        dcErrorEl.classList.add('hidden');
+      }
+
+      if (showErrors && dataHallMissing && dataHallSelectEl && dataHallErrorEl) {
+        dataHallSelectEl.classList.add(...errorClasses);
+        dataHallErrorEl.classList.remove('hidden');
+      } else if (!dataHallMissing && dataHallSelectEl && dataHallErrorEl) {
+        dataHallSelectEl.classList.remove(...errorClasses);
+        dataHallErrorEl.classList.add('hidden');
+      }
+
+      if (showErrors && techMissing) {
+        techSelectEl.classList.add(...errorClasses);
+        techErrorEl.classList.remove('hidden');
+      } else if (!techMissing) {
+        techSelectEl.classList.remove(...errorClasses);
+        techErrorEl.classList.add('hidden');
+      }
+
+      if (showErrors && installTypeMissing) {
+        installTypeSelectEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-400');
+        installTypeErrorEl.classList.remove('hidden');
+      } else if (!installTypeMissing) {
+        installTypeSelectEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-400');
+        installTypeErrorEl.classList.add('hidden');
+      }
+
+      if (showErrors && deviceMissing) {
+        deviceNameInputEl.classList.add(...errorClasses);
+        deviceNameErrorEl.classList.remove('hidden');
+      } else {
+        deviceNameInputEl.classList.remove(...errorClasses);
+        deviceNameErrorEl.classList.add('hidden');
+      }
+
+      if (cameraNameInputEl && cameraNameErrorEl) {
+        if (showErrors && cameraMissing) {
+          cameraNameInputEl.classList.add(...errorClasses);
+          cameraNameErrorEl.classList.remove('hidden');
+        } else {
+          cameraNameInputEl.classList.remove(...errorClasses);
+          cameraNameErrorEl.classList.add('hidden');
+        }
+      }
+
+      if (showErrors && (dataHallMissing || deviceMissing)) {
+        const missingDevLoc = [];
+        if (dataHallMissing) missingDevLoc.push('Data Hall');
+        if (deviceMissing) missingDevLoc.push('Device Name');
+        deviceLocationFeedbackEl.textContent = `Required field missing: please select/enter ${missingDevLoc.join(' and ')}.`;
+        deviceLocationFeedbackEl.classList.remove('hidden');
+      } else if (!dataHallMissing && !deviceMissing) {
+        deviceLocationFeedbackEl.classList.add('hidden');
+      }
+
+      if (showErrors && state.installType && unansweredQuestions.length > 0) {
+        const names = unansweredQuestions.map((q) => q.label).join(' ');
+        questionsValidationFeedbackEl.textContent = `All required ${state.installType} checklist items must be answered. Please answer: ${names}`;
+        questionsValidationFeedbackEl.classList.remove('hidden');
+      } else {
+        questionsValidationFeedbackEl.classList.add('hidden');
+      }
+    }
+
+    function validateBeforeAction() {
+      state.showValidationErrors = true;
+      renderQuestions();
+      syncValidationFeedback(true);
+
+      const missing = [];
+      let firstInvalid = null;
+
+      if (!isValidEmail(state.recipientEmail)) {
+        missing.push(resolveEmail(state.recipientEmail) ? 'Valid Recipient Email' : 'Recipient Email');
+        if (!firstInvalid) firstInvalid = recipientEmailEl;
+      }
+      if (!state.dc) {
+        missing.push('DC');
+        if (!firstInvalid) firstInvalid = dcSelectEl;
+      }
+      if (!state.dataHall) {
+        missing.push('Data Hall');
+        if (!firstInvalid) firstInvalid = dataHallSelectEl;
+      }
+      if (!state.techName) {
+        missing.push('Tech Name');
+        if (!firstInvalid) firstInvalid = techSelectEl;
+      }
+      if (!state.installType) {
+        missing.push('Installation Type');
+        if (!firstInvalid) firstInvalid = installTypeSelectEl;
+      }
+      const camMode = isCameraMode();
+      if (state.installType === 'Door' && !(state.deviceName || '').trim()) {
+        missing.push('Device Name');
+        if (!firstInvalid) firstInvalid = deviceNameInputEl;
+      }
+      if (camMode && !(state.cameraName || '').trim()) {
+        missing.push('Camera Name');
+        if (!firstInvalid) firstInvalid = cameraNameInputEl;
+      }
+
+      const unansweredQuestions = getUnansweredQuestions();
+      if (state.installType && unansweredQuestions.length > 0) {
+        missing.push(`${state.installType} checklist (${unansweredQuestions.length} unanswered)`);
+        if (!firstInvalid) {
+          const firstRow = questionsContainerEl.querySelector(`[data-question-id="${unansweredQuestions[0].id}"]`);
+          firstInvalid = firstRow || questionsContainerEl;
+        }
+      }
+
+      if (missing.length > 0) {
+        showToast(`Required fields missing: ${missing.join(', ')}.`, 'error');
+        if (firstInvalid && typeof firstInvalid.scrollIntoView === 'function') {
+          firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (typeof firstInvalid.focus === 'function') {
+            firstInvalid.focus();
+          }
+        }
+        return false;
+      }
+
+      state.showValidationErrors = false;
+      renderQuestions();
+      syncValidationFeedback(false);
+      return true;
+    }
+
+    function buildReport() {
+      const to = resolveEmail(state.recipientEmail) || '[Required]';
+      const dc = state.dc || '[Not Selected]';
+      const dataHall = state.dataHall || '[Not Selected]';
+      const techName = state.techName || '[Not Selected]';
+      const installType = state.installType || '[Not Selected]';
+      const camMode = installType === 'Camera';
+      const camNameTrimmed = (state.cameraName || '').trim();
+      const devNameTrimmed = (state.deviceName || '').trim();
+      const deviceName = camMode
+        ? (devNameTrimmed || '(Not Required for Camera)')
+        : (devNameTrimmed || '[Required]');
+      const jobRef = (state.jobRef || '').trim();
+      const phase = state.phase || '';
+      const hoursVal = parseHours(state.hoursWorked);
+      const blocker = state.blocker || 'None - On Track';
+      const completedStatus = state.completed ? 'Yes' : 'No';
+      const autoTime = state.autoTime || formatAutoTime(new Date());
+      const reportDate = state.reportDate || getTodayISO();
+      const notes = (state.notes || '').trim();
+
+      const { yesCount, total, percentage } = getCompletionMetrics();
+      const items = CHECKLIST_QUESTIONS[state.installType] || [];
+
+      const subjectParts = [
+        '[Lead Tech Daily Field Checklist]',
+        dc,
+        dataHall,
+        installType,
+        camMode ? (camNameTrimmed || 'Camera') : (devNameTrimmed || 'Device')
+      ];
+      if (jobRef) subjectParts.push(jobRef);
+      subjectParts.push(state.completed ? 'Completed' : 'Not Completed');
+      subjectParts.push(techName);
+      const subject = subjectParts.join(' - ');
+
+      const lines = [
+        'LEAD TECH DAILY FIELD CHECKLIST',
+        '========================================',
+        `Recipient Email:   ${to}`,
+        `Report Date:       ${reportDate}`,
+        `Auto Time:         ${autoTime}`,
+        `DC:                ${dc}`,
+        `Data Hall:         ${dataHall}`,
+        `Installation Type: ${installType}`,
+        `Device Name:       ${deviceName}`,
+        `Tech Name:         ${techName}`
+      ];
+
+      if ((state.cameraName || '').trim()) lines.push(`Camera Name:       ${(state.cameraName || '').trim()}`);
+      if (jobRef) lines.push(`Tracking DC:       ${jobRef}`);
+      if (phase) lines.push(`Install Phase:     ${phase}`);
+      if (hoursVal > 0) lines.push(`Hours Today:       ${hoursVal.toFixed(2)}`);
+      lines.push(`Constraints:       ${blocker}`);
+      lines.push(`Completed:         ${completedStatus}`);
+
+      if (total > 0) {
+        lines.push(`Checklist Score:   ${percentage}% (${yesCount}/${total} Yes)`);
+      }
+
+      lines.push('');
+      lines.push('CHECKLIST:');
+      lines.push('----------------------------------------');
+
+      if (items.length === 0) {
+        lines.push('(No Installation Type selected.)');
+      } else {
+        items.forEach((item) => {
+          const val = isValidAnswerForItem(item, state.answers[item.id]) ? state.answers[item.id] : 'Unanswered';
+          lines.push(`${item.label} ${val}`);
+        });
+      }
+
+      lines.push('');
+      lines.push('NOTES:');
+      lines.push('----------------------------------------');
+      lines.push(notes || '(None)');
+      lines.push('========================================');
+
+      return {
+        to,
+        subject,
+        body: lines.join('\n')
+      };
+    }
+
+    function updateReportPreview() {
+      const report = buildReport();
+      if (previewToEl) previewToEl.textContent = report.to;
+      if (previewSubjectEl) previewSubjectEl.textContent = report.subject;
+      if (previewBodyEl) previewBodyEl.textContent = report.body;
+    }
+
+    // =========================================================================
+    // Email, Copy & Offline Queue Actions
+    // =========================================================================
+    function encodeRecipientList(toAddr) {
+      return parseEmailList(toAddr).map((addr) => encodeURIComponent(addr)).join(',');
+    }
+
+    function buildWebmailUrl(provider, toAddr, subject, body) {
+      const encTo = encodeRecipientList(toAddr);
+      const encSub = encodeURIComponent(subject || '');
+      const encBody = encodeURIComponent(body || '');
+      if (provider === 'outlook') {
+        return `https://outlook.office.com/mail/deeplink/compose?to=${encTo}&subject=${encSub}&body=${encBody}`;
+      }
+      return `https://mail.google.com/mail/?view=cm&fs=1&to=${encTo}&su=${encSub}&body=${encBody}`;
+    }
+
+    function buildMobileAppUrl(provider, toAddr, subject, body) {
+      const platform = getDevicePlatform();
+      const encTo = encodeRecipientList(toAddr);
+      const encSub = encodeURIComponent(subject || '');
+      const encBody = encodeURIComponent(body || '');
+      const mailtoQuery = `${encTo}?subject=${encSub}&body=${encBody}`;
+      const mailtoUrl = `mailto:${mailtoQuery}`;
+
+      if (platform === 'android') {
+        if (provider === 'outlook') {
+          // Targets Microsoft Outlook directly on Android even when Gmail is default
+          const intentUrl = `intent:${mailtoQuery}#Intent;scheme=mailto;package=com.microsoft.office.outlook;S.browser_fallback_url=${encodeURIComponent(mailtoUrl)};end`;
+          return { primary: intentUrl, fallback: mailtoUrl };
+        }
+        if (provider === 'gmail') {
+          // Targets Gmail directly on Android even when another mail app is default
+          const intentUrl = `intent:${mailtoQuery}#Intent;scheme=mailto;package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(mailtoUrl)};end`;
+          return { primary: intentUrl, fallback: mailtoUrl };
+        }
+      }
+
+      if (provider === 'outlook') {
+        // iOS / non-Android mobile: use standard mailto: to avoid Outlook's "Redirect failed" error
+        return { primary: mailtoUrl, fallback: mailtoUrl };
+      }
+      if (provider === 'gmail') {
+        return { primary: `googlegmail:///co?to=${encTo}&subject=${encSub}&body=${encBody}`, fallback: mailtoUrl };
+      }
+      return { primary: mailtoUrl, fallback: mailtoUrl };
+    }
+
+    let lastEmailOpenTimestamp = 0;
+    function openProviderEmail(provider, toAddr, subject, body) {
+      const now = Date.now();
+      if (now - lastEmailOpenTimestamp < 1200) {
+        return;
+      }
+      lastEmailOpenTimestamp = now;
+
+      if (!isMobileDevice()) {
+        // PC / Desktop: open webmail compose in a new browser tab, falling back to mailto if pop-up blocked
+        const webUrl = buildWebmailUrl(provider, toAddr, subject, body);
+        const mailtoUrl = `mailto:${encodeRecipientList(toAddr)}?subject=${encodeURIComponent(subject || '')}&body=${encodeURIComponent(body || '')}`;
+        const win = window.open(webUrl, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          window.location.href = mailtoUrl;
+        }
+        return;
+      }
+
+      // Mobile: launch installed mobile app via custom scheme with mailto fallback
+      const { primary, fallback } = buildMobileAppUrl(provider, toAddr, subject, body);
+      const trigger = document.createElement('a');
+      trigger.href = primary;
+      trigger.style.display = 'none';
+      document.body.appendChild(trigger);
+      trigger.click();
+      document.body.removeChild(trigger);
+
+      if (primary !== fallback) {
+        setTimeout(() => {
+          if (document.hasFocus()) {
+            window.location.href = fallback;
+          }
+        }, 500);
+      }
+    }
+
+    function resetFormForNextReport() {
+      clearSavedDraftStorage();
+      const todayISO = getTodayISO();
+      state.reportDate = todayISO;
+      state.recipientEmail = DEFAULT_RECIPIENT_EMAIL;
+      state.dc = '';
+      state.dataHall = '';
+      state.techName = '';
+      state.installType = '';
+      state.deviceName = '';
+      state.jobRef = '';
+      state.phase = '';
+      state.hoursWorked = '';
+      state.blocker = 'None - On Track';
+      state.completed = false;
+      state.notes = '';
+      state.answers = {};
+      state.showValidationErrors = false;
+
+      if (reportDateEl) reportDateEl.value = todayISO;
+      if (recipientEmailEl) recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
+      if (dcSelectEl) dcSelectEl.selectedIndex = 0;
+      populateDataHallsForDc('', false);
+      if (techSelectEl) techSelectEl.selectedIndex = 0;
+      if (installTypeSelectEl) installTypeSelectEl.selectedIndex = 0;
+      populateDoorsForSelection('', '', '', false);
+      if (deviceNameInputEl) deviceNameInputEl.value = '';
+      if (jobRefInputEl) jobRefInputEl.selectedIndex = 0;
+      if (phaseSelectEl) phaseSelectEl.selectedIndex = 0;
+      if (hoursWorkedInputEl) hoursWorkedInputEl.value = '';
+      if (blockerSelectEl) blockerSelectEl.value = 'None - On Track';
+      if (notesInputEl) notesInputEl.value = '';
+
+      refreshAutoTime('Ready for Next Report', false, false);
+      syncValidationFeedback(false);
+      renderQuestions();
+      updateCompletionAndPreview();
+    }
+
+    function addReportToQueue(silent = false) {
+      refreshAutoTime('Queued', false, true);
+      const report = buildReport();
+
+      const record = {
+        id: `q_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        autoTime: state.autoTime,
+        reportDate: state.reportDate || getTodayISO(),
+        dc: state.dc,
+        techName: state.techName,
+        installType: state.installType,
+        deviceName: (state.deviceName || '').trim(),
+        location: (state.location || '').trim(),
+        jobRef: (state.jobRef || '').trim(),
+        phase: state.phase || '',
+        hoursWorked: parseHours(state.hoursWorked),
+        blocker: state.blocker || 'None - On Track',
+        completed: Boolean(state.completed),
+        to: resolveEmail(state.recipientEmail),
+        subject: report.subject,
+        body: report.body
+      };
+
+      state.queue.unshift(record);
+      saveQueue();
+
+      if (!silent) {
+        showToast(`Queued offline report for ${record.deviceName} (${record.dc}).`, 'success');
+      }
+      return record;
+    }
+
+    let isOpeningProvider = false;
+    function handleOpenProvider(provider) {
+      if (isOpeningProvider) return;
+      if (!validateBeforeAction()) return;
+      const providerLabel = provider === 'gmail' ? 'Gmail' : 'Outlook';
+      isOpeningProvider = true;
+      setTimeout(() => {
+        isOpeningProvider = false;
+      }, 1200);
+
+      if (!isEffectivelyOnline()) {
+        const record = addReportToQueue(true);
+        resetFormForNextReport();
+        showToast(`Offline. Queued ${record.deviceName} and reset form for next report.`, 'info');
+        return;
+      }
+
+      refreshAutoTime(providerLabel, false, false);
+      const report = buildReport();
+      try {
+        openProviderEmail(provider, report.to, report.subject, report.body);
+        resetFormForNextReport();
+        const targetLabel = isMobileDevice() ? `${providerLabel} app` : `${providerLabel} in browser`;
+        showToast(`Opening ${targetLabel} for ${report.to}. Form reset for next report.`, 'success');
+      } catch (err) {
+        const record = addReportToQueue(true);
+        resetFormForNextReport();
+        showToast(`Could not open ${providerLabel}; queued ${record.deviceName} and reset form.`, 'info');
+      }
+    }
+
+    function handleCopyReport() {
+      if (!validateBeforeAction()) return;
+
+      refreshAutoTime('Copied', false, true);
+      const report = buildReport();
+      const fullPayload = `To: ${report.to}
+Subject: ${report.subject}
+
+${report.body}`;
+
+      if (copyText(fullPayload)) {
+        copyBtnLabelEl.textContent = 'Copied!';
+        copyIconDefaultEl.classList.add('hidden');
+        copyIconSuccessEl.classList.remove('hidden');
+        showToast('Report copied to clipboard.', 'success');
+
+        setTimeout(() => {
+          copyBtnLabelEl.textContent = 'Copy Report';
+          copyIconDefaultEl.classList.remove('hidden');
+          copyIconSuccessEl.classList.add('hidden');
+        }, 2000);
+      } else {
+        showToast('Could not copy report to clipboard.', 'error');
+      }
+    }
+
+    function handleQueueOfflineReport() {
+      if (!validateBeforeAction()) return;
+      const record = addReportToQueue(true);
+      resetFormForNextReport();
+      showToast(`Queued report for ${record.deviceName} (${record.dc}). Form reset for next report.`, 'success');
+    }
+
+    // =========================================================================
+    // PM Summary Roll-Up
+    // =========================================================================
+    function getFilteredQueue() {
+      return state.queue.filter((entry) => {
+        if (state.pmFilters.dc !== 'ALL' && entry.dc !== state.pmFilters.dc) return false;
+        if (state.pmFilters.tech !== 'ALL' && entry.techName !== state.pmFilters.tech) return false;
+        const isBlocked = entry.blocker && entry.blocker !== 'None - On Track';
+        if (state.pmFilters.status === 'COMPLETED' && !entry.completed) return false;
+        if (state.pmFilters.status === 'INCOMPLETE' && entry.completed) return false;
+        if (state.pmFilters.status === 'BLOCKED' && !isBlocked) return false;
+        return true;
+      });
+    }
+
+    function renderPmSummary() {
+      if (!pmSummaryTableBodyEl) return;
+      const filtered = getFilteredQueue();
+
+      const totalHours = filtered.reduce((acc, item) => acc + parseHours(item.hoursWorked), 0);
+      const completedCount = filtered.filter((item) => Boolean(item.completed)).length;
+      const blockedCount = filtered.filter((item) => item.blocker && item.blocker !== 'None - On Track').length;
+
+      if (pmKpiCountEl) pmKpiCountEl.textContent = String(filtered.length);
+      if (pmKpiCompletedEl) pmKpiCompletedEl.textContent = String(completedCount);
+      if (pmKpiHoursEl) pmKpiHoursEl.textContent = totalHours.toFixed(1);
+      if (pmKpiBlockersEl) pmKpiBlockersEl.textContent = String(blockedCount);
+
+      pmSummaryTableBodyEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 6;
+        td.className = 'px-4 py-6 text-center text-slate-500';
+        td.textContent = state.queue.length === 0
+          ? 'No queued reports yet. Queue reports in the Field Checklist tab to build a multi-day PM summary.'
+          : 'No queued reports match the active PM filters.';
+        tr.appendChild(td);
+        pmSummaryTableBodyEl.appendChild(tr);
+        return;
+      }
+
+      filtered.forEach((entry) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+
+        const dcTd = document.createElement('td');
+        dcTd.className = 'px-3.5 py-2.5 font-semibold text-slate-900 whitespace-nowrap';
+        dcTd.textContent = entry.dc || '-';
+
+        const devTd = document.createElement('td');
+        devTd.className = 'px-3.5 py-2.5 text-slate-800';
+        devTd.textContent = entry.jobRef
+          ? `${entry.deviceName || '-'} (${entry.jobRef})`
+          : (entry.deviceName || '-');
+
+        const phaseTd = document.createElement('td');
+        phaseTd.className = 'px-3.5 py-2.5 text-slate-600';
+        phaseTd.textContent = entry.phase || entry.installType || '-';
+
+        const techTd = document.createElement('td');
+        techTd.className = 'px-3.5 py-2.5 font-medium text-slate-800 whitespace-nowrap';
+        techTd.textContent = entry.techName || '-';
+
+        const hrsTd = document.createElement('td');
+        hrsTd.className = 'px-3.5 py-2.5 font-mono font-semibold text-slate-900 tabular-nums whitespace-nowrap';
+        hrsTd.textContent = parseHours(entry.hoursWorked).toFixed(2);
+
+        const blockerTd = document.createElement('td');
+        blockerTd.className = 'px-3.5 py-2.5 whitespace-nowrap';
+        const isBlocked = entry.blocker && entry.blocker !== 'None - On Track';
+        const badge = document.createElement('span');
+        badge.className = isBlocked
+          ? 'px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold'
+          : entry.completed
+          ? 'px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold'
+          : 'px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold';
+        badge.textContent = isBlocked ? entry.blocker : (entry.completed ? 'Completed' : 'In Progress');
+        blockerTd.appendChild(badge);
+
+        tr.appendChild(dcTd);
+        tr.appendChild(devTd);
+        tr.appendChild(phaseTd);
+        tr.appendChild(techTd);
+        tr.appendChild(hrsTd);
+        tr.appendChild(blockerTd);
+        pmSummaryTableBodyEl.appendChild(tr);
+      });
+    }
+
+    // =========================================================================
+    // Offline Report Queue Management (Copy, Download .txt, Open Email, Delete, Clear All)
+    // =========================================================================
+    function queueCopyItem(id) {
+      const entry = state.queue.find((item) => item.id === id);
+      if (!entry) return;
+
+      const toAddr = resolveEmail(entry.to) || '[Required]';
+      const text = `To: ${toAddr}
+Subject: ${entry.subject}
+
+${entry.body}`;
+      if (copyText(text)) {
+        showToast(`Copied queued report (${entry.deviceName}).`, 'success');
+      } else {
+        showToast('Failed to copy queued report.', 'error');
+      }
+    }
+
+    function queueOpenEmailItem(id, provider = 'gmail') {
+      const entry = state.queue.find((item) => item.id === id);
+      if (!entry) return;
+
+      if (!isValidEmail(entry.to)) {
+        showToast('Queued report is missing a valid recipient email address.', 'error');
+        return;
+      }
+
+      if (!isEffectivelyOnline()) {
+        showToast('Offline. Reconnect to open email.', 'error');
+        return;
+      }
+
+      const providerLabel = provider === 'outlook' ? 'Outlook' : 'Gmail';
+      openProviderEmail(provider, entry.to, entry.subject, entry.body);
+      showToast(`Opening ${providerLabel} for ${entry.deviceName}...`, 'success');
+    }
+
+    function queueDeleteItem(id) {
+      state.queue = state.queue.filter((item) => item.id !== id);
+      saveQueue();
+      showToast('Deleted report from Offline Report Queue.', 'info');
+    }
+
+    function handleDownloadQueueTxt() {
+      if (state.queue.length === 0) return;
+
+      const content = state.queue
+        .map((entry, idx) => {
+          return [
+            '====================================================================',
+            `REPORT #${idx + 1} | Auto Time: ${entry.autoTime}`,
+            `To:      ${resolveEmail(entry.to) || '[Required]'}`,
+            `Subject: ${entry.subject}`,
+            '====================================================================',
+            entry.body,
+            ''
+          ].join('\n');
+        })
+        .join('\n');
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Lead_Tech_Offline_Queue_${getTodayISO()}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      showToast(`Downloaded ${state.queue.length} queued report(s) as .txt.`, 'success');
+    }
+
+    function handleClearAllQueue() {
+      if (state.queue.length === 0) return;
+      state.queue = [];
+      saveQueue();
+      showToast('Cleared all reports from Offline Report Queue.', 'info');
+    }
+
+    function renderQueue() {
+      const count = state.queue.length;
+      if (headerQueueCountEl) headerQueueCountEl.textContent = String(count);
+      if (queueSectionBadgeCountEl) queueSectionBadgeCountEl.textContent = String(count);
+
+      if (downloadQueueTxtBtnEl) downloadQueueTxtBtnEl.disabled = count === 0;
+      if (clearAllQueueBtnEl) clearAllQueueBtnEl.disabled = count === 0;
+
+      if (count === 0) {
+        if (offlineQueueEmptyEl) offlineQueueEmptyEl.classList.remove('hidden');
+        if (offlineQueueListEl) {
+          offlineQueueListEl.classList.add('hidden');
+          offlineQueueListEl.innerHTML = '';
+        }
+        return;
+      }
+
+      if (offlineQueueEmptyEl) offlineQueueEmptyEl.classList.add('hidden');
+      if (offlineQueueListEl) {
+        offlineQueueListEl.classList.remove('hidden');
+        offlineQueueListEl.innerHTML = '';
+      }
+
+      state.queue.forEach((entry) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+        const info = document.createElement('div');
+        info.className = 'space-y-1 min-w-0';
+
+        const badges = document.createElement('div');
+        badges.className = 'flex flex-wrap items-center gap-1.5';
+
+        const dcBadge = document.createElement('span');
+        dcBadge.className = 'px-2 py-0.5 rounded-md bg-slate-900 text-emerald-300 text-xs font-bold';
+        dcBadge.textContent = entry.dc || '-';
+
+        const typeBadge = document.createElement('span');
+        typeBadge.className = 'text-xs sm:text-sm font-bold text-slate-900';
+        typeBadge.textContent = entry.installType || '-';
+
+        const devBadge = document.createElement('span');
+        devBadge.className = 'px-2 py-0.5 rounded-md bg-white border border-slate-300 text-xs font-bold text-slate-800';
+        devBadge.textContent = `Device: ${entry.deviceName || '-'}`;
+
+        const locBadge = document.createElement('span');
+        locBadge.className = 'px-2 py-0.5 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-600';
+        locBadge.textContent = `Location: ${entry.location || '-'}`;
+
+        const doneBadge = document.createElement('span');
+        doneBadge.className = entry.completed
+          ? 'px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold'
+          : 'px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold';
+        doneBadge.textContent = entry.completed ? 'Completed: Yes' : 'Completed: No';
+
+        badges.appendChild(dcBadge);
+        badges.appendChild(typeBadge);
+        badges.appendChild(devBadge);
+        badges.appendChild(locBadge);
+        badges.appendChild(doneBadge);
+
+        if (parseHours(entry.hoursWorked) > 0) {
+          const hrsBadge = document.createElement('span');
+          hrsBadge.className = 'px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 border border-sky-200 text-xs font-bold tabular-nums';
+          hrsBadge.textContent = `${parseHours(entry.hoursWorked).toFixed(2)}h`;
+          badges.appendChild(hrsBadge);
+        }
+
+        const subline = document.createElement('p');
+        subline.className = 'text-[11px] font-mono text-slate-500';
+        subline.textContent = `To: ${resolveEmail(entry.to) || '[Required]'} • Tech: ${entry.techName || '-'} • Auto Time: ${entry.autoTime || '-'}`;
+
+        info.appendChild(badges);
+        info.appendChild(subline);
+
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-wrap items-center gap-2 shrink-0 self-end sm:self-center';
+
+        const openEmailItemBtn = document.createElement('button');
+        openEmailItemBtn.type = 'button';
+        openEmailItemBtn.textContent = 'Gmail';
+        openEmailItemBtn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer';
+        openEmailItemBtn.addEventListener('click', () => queueOpenEmailItem(entry.id, 'gmail'));
+
+        const openOutlookItemBtn = document.createElement('button');
+        openOutlookItemBtn.type = 'button';
+        openOutlookItemBtn.textContent = 'Outlook';
+        openOutlookItemBtn.className = 'px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold transition cursor-pointer';
+        openOutlookItemBtn.addEventListener('click', () => queueOpenEmailItem(entry.id, 'outlook'));
+
+        const copyItemBtn = document.createElement('button');
+        copyItemBtn.type = 'button';
+        copyItemBtn.textContent = 'Copy';
+        copyItemBtn.className = 'px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition cursor-pointer';
+        copyItemBtn.addEventListener('click', () => queueCopyItem(entry.id));
+
+        const deleteItemBtn = document.createElement('button');
+        deleteItemBtn.type = 'button';
+        deleteItemBtn.textContent = 'Delete';
+        deleteItemBtn.className = 'px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer';
+        deleteItemBtn.addEventListener('click', () => queueDeleteItem(entry.id));
+
+        actions.appendChild(openEmailItemBtn);
+        actions.appendChild(openOutlookItemBtn);
+        actions.appendChild(copyItemBtn);
+        actions.appendChild(deleteItemBtn);
+
+        card.appendChild(info);
+        card.appendChild(actions);
+        if (offlineQueueListEl) offlineQueueListEl.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // Event Listeners & Service Worker Registration
+    // =========================================================================
+    let eventsBound = false;
+    function bindEvents() {
+      if (eventsBound) return;
+      eventsBound = true;
+
+      tabFieldFormBtnEl.addEventListener('click', () => setActiveView('field'));
+      tabPmSummaryBtnEl.addEventListener('click', () => setActiveView('pm'));
+
+      if (pmUnlockFormEl) {
+        pmUnlockFormEl.addEventListener('submit', handlePmUnlockSubmit);
+      }
+      if (pmPasswordInputEl) {
+        pmPasswordInputEl.addEventListener('input', () => {
+          if (pmPasswordErrorEl) pmPasswordErrorEl.classList.add('hidden');
+          pmPasswordInputEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+        });
+      }
+      if (lockPmSummaryBtnEl) {
+        lockPmSummaryBtnEl.addEventListener('click', lockPmSummary);
+      }
+
+      pmFilterDcEl.addEventListener('change', (e) => {
+        state.pmFilters.dc = e.target.value;
+        renderPmSummary();
+      });
+
+      pmFilterTechEl.addEventListener('change', (e) => {
+        state.pmFilters.tech = e.target.value;
+        renderPmSummary();
+      });
+
+      pmFilterStatusEl.addEventListener('change', (e) => {
+        state.pmFilters.status = e.target.value;
+        renderPmSummary();
+      });
+
+      recipientEmailEl.addEventListener('input', (e) => {
+        state.recipientEmail = resolveEmail(e.target.value);
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
+
+      recipientEmailEl.addEventListener('blur', () => {
+        if (!isValidEmail(state.recipientEmail)) {
+          recipientEmailErrorEl.textContent = resolveEmail(state.recipientEmail)
+            ? 'Please enter a valid recipient email address (for example, name@company.com).'
+            : 'Recipient Email is required before emailing, copying, or queueing a report.';
+          recipientEmailErrorEl.classList.remove('hidden');
+          recipientEmailEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+        }
+      });
+
+      refreshTimestampBtnEl.addEventListener('click', () => {
+        refreshAutoTime('Manual Refresh', true, true);
+      });
+
+      reportDateEl.addEventListener('change', (e) => {
+        state.reportDate = e.target.value || getTodayISO();
+        saveDraft();
+        updateReportPreview();
+      });
+
+      if (cameraNameSelectEl) {
+        cameraNameSelectEl.addEventListener('change', (e) => {
+          state.cameraName = e.target.value;
+          if (cameraNameInputEl) cameraNameInputEl.value = e.target.value;
+          syncValidationFeedback(state.showValidationErrors);
+          updateReportPreview();
+        });
+      }
+
+      if (cameraNameInputEl) {
+        cameraNameInputEl.addEventListener('input', (e) => {
+          state.cameraName = e.target.value;
+          syncValidationFeedback(state.showValidationErrors);
+          updateReportPreview();
+        });
+      }
+
+      if (dataHallSelectEl) {
+        dataHallSelectEl.addEventListener('change', (e) => {
+          state.dataHall = e.target.value;
+          populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
+          populateCameraNames(state.dc, state.dataHall, false);
+          syncValidationFeedback(state.showValidationErrors);
+          saveDraft();
+          updateReportPreview();
+        });
+      }
+
+      if (pickerDoorSelectEl) {
+        pickerDoorSelectEl.addEventListener('change', applyPickedDoor);
+      }
+
+      if (clearDoorPickerBtnEl) {
+        clearDoorPickerBtnEl.addEventListener('click', clearDoorPicker);
+      }
+
+      dcSelectEl.addEventListener('change', (e) => {
+        state.dc = e.target.value;
+        populateDataHallsForDc(state.dc, false);
+        populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
+
+      techSelectEl.addEventListener('change', (e) => {
+        state.techName = e.target.value;
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
+
+      installTypeSelectEl.addEventListener('change', (e) => {
+        const selectedBranch = e.target.value;
+        state.installType = selectedBranch;
+        syncRequirementIndicators();
+        state.showValidationErrors = false;
+        const freshAnswers = {};
+        (CHECKLIST_QUESTIONS[selectedBranch] || []).forEach((item) => {
+          freshAnswers[item.id] = null;
+        });
+        state.answers = freshAnswers;
+        populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
+        populateCameraNames(state.dc, state.dataHall, false);
+        syncValidationFeedback(false);
+        saveDraft();
+        renderQuestions();
+        updateCompletionAndPreview();
+      });
+
+      deviceNameInputEl.addEventListener('input', (e) => {
+        state.deviceName = e.target.value;
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
+
+      deviceNameInputEl.addEventListener('blur', () => {
+        if (state.installType === 'Door' && !(state.deviceName || '').trim()) {
+          deviceNameErrorEl.classList.remove('hidden');
+          deviceNameInputEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+        }
+      });
+
+      jobRefInputEl.addEventListener('change', (e) => {
+        state.jobRef = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
+
+      phaseSelectEl.addEventListener('change', (e) => {
+        state.phase = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
+
+      hoursWorkedInputEl.addEventListener('input', (e) => {
+        state.hoursWorked = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
+
+      blockerSelectEl.addEventListener('change', (e) => {
+        state.blocker = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
+
+      completedToggleBtnEl.addEventListener('click', () => {
+        state.completed = !state.completed;
+        renderCompletedToggle();
+        saveDraft();
+        updateReportPreview();
+      });
+
+      notesInputEl.addEventListener('input', (e) => {
+        state.notes = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
+
+      openGmailBtnEl.addEventListener('click', () => handleOpenProvider('gmail'));
+      openOutlookBtnEl.addEventListener('click', () => handleOpenProvider('outlook'));
+      copyReportBtnEl.addEventListener('click', handleCopyReport);
+      queueOfflineReportBtnEl.addEventListener('click', handleQueueOfflineReport);
+
+      downloadQueueTxtBtnEl.addEventListener('click', handleDownloadQueueTxt);
+      clearAllQueueBtnEl.addEventListener('click', handleClearAllQueue);
+
+      headerQueueBadgeBtnEl.addEventListener('click', () => {
+        setActiveView('field');
+        offlineQueueSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      bannerOpenEmailBtnEl.addEventListener('click', () => {
+        reconnectBannerEl.classList.add('hidden');
+        if (state.queue.length > 0 && isEffectivelyOnline()) {
+          const first = state.queue[0];
+          if (!isValidEmail(first.to)) {
+            showToast('Queued report is missing a valid recipient email address.', 'error');
+            return;
+          }
+          openProviderEmail('gmail', first.to, first.subject, first.body);
+          const modeLabel = isMobileDevice() ? 'mobile mail app' : 'browser webmail';
+          showToast(`Opening ${modeLabel} for queued report (${first.deviceName})...`, 'success');
+        }
+      });
+
+      dismissReconnectBtnEl.addEventListener('click', () => {
+        state.reconnectDismissed = true;
+        reconnectBannerEl.classList.add('hidden');
+      });
+
+      window.addEventListener('online', () => handleConnectivityChange(true));
+      window.addEventListener('offline', () => handleConnectivityChange(false));
+    }
+
+    function registerServiceWorker() {
+      try {
+        if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
+        if (!window.location || !['http:', 'https:'].includes(window.location.protocol)) return;
+
+        navigator.serviceWorker
+          .register('./sw.js')
+          .then((reg) => {
+            if (reg && typeof reg.update === 'function') {
+              reg.update().catch(() => {});
+            }
+          })
+          .catch(() => {
+            // Ignored when sw.js is not yet deployed on host
+          });
+      } catch (err) {
+        // Safely guarded
+      }
+    }
+
+    function init() {
+      loadQueue();
+
+      const todayISO = getTodayISO();
+      state.reportDate = todayISO;
+      if (reportDateEl) reportDateEl.value = todayISO;
+
+      loadDraft();
+
+      if (!state.reportDate) {
+        state.reportDate = todayISO;
+        if (reportDateEl) reportDateEl.value = todayISO;
+      }
+
+      refreshAutoTime('Initial Load', false, false);
+
+      populateCameraNames(state.dc, state.dataHall, false);
+      syncRequirementIndicators();
+      bindEvents();
+      startLiveClock();
+      renderQuestions();
+      updateCompletionAndPreview();
+      renderQueue();
+      renderPmSummary();
+      syncConnectivityUI(false);
+      registerServiceWorker();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
