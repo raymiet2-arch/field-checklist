@@ -659,14 +659,6 @@
                 Weekend / OT
               </button>
             </div>
-            <div class="mt-2">
-              <input
-                type="text"
-                id="shiftCustomInput"
-                placeholder="Optional shift window or details (e.g. 06:00 - 16:30)"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-              />
-            </div>
           </div>
 
           <!-- Planned Work Activities for the Day -->
@@ -1075,7 +1067,6 @@
       staffOnsite: '',
       plannedHours: '',
       shiftsWorked: [],
-      shiftCustom: '',
       plannedActivities: '',
       hallStaffingPlans: [],
       answers: {},
@@ -1158,7 +1149,6 @@
     const staffOnsiteInputEl = document.getElementById('staffOnsiteInput');
     const plannedHoursInputEl = document.getElementById('plannedHoursInput');
     const shiftOptionsGroupEl = document.getElementById('shiftOptionsGroup');
-    const shiftCustomInputEl = document.getElementById('shiftCustomInput');
     const plannedActivitiesInputEl = document.getElementById('plannedActivitiesInput');
     const saveHallStaffingBtnEl = document.getElementById('saveHallStaffingBtn');
     const savedHallStaffingWrapperEl = document.getElementById('savedHallStaffingWrapper');
@@ -1579,6 +1569,22 @@
           { door: 'CDR1D2-1000F15-SEC STR-STR-FP.01', tag: '1000F15' },
           { door: 'CDR1D2-1000F15-SEC STR-STR-CR.02', tag: '1000F15' }
         ]
+      },
+      'DC6 TFO': {
+        'FOH': [],
+        '1100': [],
+        '1150': [],
+        '1200': [],
+        '1250': [],
+        '1300': [],
+        '1350': [],
+        '1400': [],
+        '1450': [],
+        '1500': [],
+        '1550': [],
+        '1600': [],
+        '1650': [],
+        'BOH': []
       },
       'DC7 Base Build': {
         'FOH': [
@@ -3305,7 +3311,6 @@
       state.plannedActivities = '';
       if (staffOnsiteInputEl) staffOnsiteInputEl.value = '';
       if (plannedHoursInputEl) plannedHoursInputEl.value = '';
-      if (shiftCustomInputEl) shiftCustomInputEl.value = '';
       if (plannedActivitiesInputEl) plannedActivitiesInputEl.value = '';
       syncShiftPillsUI();
     }
@@ -3320,31 +3325,25 @@
         state.staffOnsite = existing.staffOnsite || '';
         state.plannedHours = existing.plannedHours || '';
         state.shiftsWorked = Array.isArray(existing.shiftsWorked) ? [...existing.shiftsWorked] : [];
-        state.shiftCustom = existing.shiftCustom || '';
         state.plannedActivities = existing.plannedActivities || '';
 
         if (staffOnsiteInputEl) staffOnsiteInputEl.value = state.staffOnsite;
         if (plannedHoursInputEl) plannedHoursInputEl.value = state.plannedHours;
-        if (shiftCustomInputEl) shiftCustomInputEl.value = state.shiftCustom;
         if (plannedActivitiesInputEl) plannedActivitiesInputEl.value = state.plannedActivities;
         syncShiftPillsUI();
       }
     }
 
-    function getFormattedShiftLabel(shiftsArr, customText) {
+    function getFormattedShiftLabel(shiftsArr) {
       const list = Array.isArray(shiftsArr) ? shiftsArr.filter(Boolean) : [];
-      const custom = (customText || '').trim();
-      if (list.length > 0 && custom) return `${list.join(', ')} (${custom})`;
-      if (list.length > 0) return list.join(', ');
-      if (custom) return custom;
-      return '';
+      return list.length > 0 ? list.join(', ') : '';
     }
 
     function hasAnyStaffingData(entry) {
       if (!entry) return false;
       const staff = String(entry.staffOnsite || '').trim();
       const hrs = String(entry.plannedHours || '').trim();
-      const shiftStr = getFormattedShiftLabel(entry.shiftsWorked, entry.shiftCustom);
+      const shiftStr = getFormattedShiftLabel(entry.shiftsWorked);
       const act = String(entry.plannedActivities || '').trim();
       return Boolean(staff || hrs || shiftStr || act);
     }
@@ -3363,7 +3362,6 @@
         staffOnsite: String(state.staffOnsite || '').trim(),
         plannedHours: String(state.plannedHours || '').trim(),
         shiftsWorked: Array.isArray(state.shiftsWorked) ? [...state.shiftsWorked] : [],
-        shiftCustom: String(state.shiftCustom || '').trim(),
         plannedActivities: String(state.plannedActivities || '').trim()
       };
 
@@ -3430,7 +3428,7 @@
           titleRow.appendChild(hrsSpan);
         }
 
-        const shiftStr = getFormattedShiftLabel(plan.shiftsWorked, plan.shiftCustom);
+        const shiftStr = getFormattedShiftLabel(plan.shiftsWorked);
         if (shiftStr) {
           const shiftSpan = document.createElement('span');
           shiftSpan.className = 'px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900';
@@ -3566,7 +3564,6 @@
         staffOnsite: String(state.staffOnsite || '').trim(),
         plannedHours: String(state.plannedHours || '').trim(),
         shiftsWorked: Array.isArray(state.shiftsWorked) ? [...state.shiftsWorked] : [],
-        shiftCustom: String(state.shiftCustom || '').trim(),
         plannedActivities: String(state.plannedActivities || '').trim()
       };
 
@@ -3594,7 +3591,7 @@
           if (plan.plannedHours) {
             lines.push(`Planned Work Hours (Day):  ${plan.plannedHours}`);
           }
-          const shiftText = getFormattedShiftLabel(plan.shiftsWorked, plan.shiftCustom);
+          const shiftText = getFormattedShiftLabel(plan.shiftsWorked);
           if (shiftText) {
             lines.push(`Shift(s) Being Worked:     ${shiftText}`);
           }
@@ -4352,12 +4349,6 @@ ${entry.body}`;
         });
       }
 
-      if (shiftCustomInputEl) {
-        shiftCustomInputEl.addEventListener('input', (e) => {
-          state.shiftCustom = e.target.value;
-          updateReportPreview();
-        });
-      }
 
       if (plannedActivitiesInputEl) {
         plannedActivitiesInputEl.addEventListener('input', (e) => {
