@@ -1182,6 +1182,10 @@
     // =========================================================================
     const DC_HALL_DOOR_CATALOG = {
       'DC2 TFO': {
+        'BOH': [
+          { door: 'CDR1D2-1010-DOCK-GEN-FP.01', tag: '1010.1' },
+          { door: 'CDR1D2-1010A-FLEX-GEN-CR.01', tag: '1010A' }
+        ],
         'FOH': [
           { door: 'CDR1D2-0105-KITCH-GEN-CR.01', tag: '0105.1' },
           { door: 'CDR1D2-0105-KITCH-GEN-CR.01', tag: '0105.2' },
@@ -1263,9 +1267,40 @@
           { door: 'CDR1D2-1000D6-SPOKE-SPOKE-FP.01', tag: '' },
           { door: 'CDR1D2-1000D6-SPOKE-SPOKE-CR.02', tag: '' },
           { door: 'CDR1D2-1050-DOCK-GEN-FP.01', tag: '' }
+        ],
+        '1450': [
+          { door: 'CDR1D2-1000D14-IDF-IDF-CR.02', tag: '1000D14' },
+          { door: 'CDR1D2-1000D15-STR-STR-FP.01', tag: '1000D15' },
+          { door: 'CDR1D2-1000D15-STR-STR-CR.02', tag: '1000D15' }
+        ],
+        '1500': [
+          { door: 'CDR1D2-1000F1-ENS STR-STR-FP.01', tag: '1000F1' },
+          { door: 'CDR1D2-1000F1-ENS STR-STR-CR.02', tag: '1000F1' },
+          { door: 'CDR1D2-1000F1-ENS STR-STR-FP.01', tag: '1000F1.1' },
+          { door: 'CDR1D2-1000F1-ENS STR-STR-CR.02', tag: '1000F1.1' },
+          { door: 'CDR1D2-1080-IDF-IDF-CR.02', tag: '1080' }
+        ],
+        '1550': [
+          { door: 'CDR1D2-1000F10-OSE-OSE-FP.01', tag: '1000F10' },
+          { door: 'CDR1D2-1000F10-OSE-OSE-CR.02', tag: '1000F10' },
+          { door: 'CDR1D2-1000S-DOCK-GEN-FP.01', tag: '1060.1' },
+          { door: 'CDR1D2-1064-IDF-IDF-CR.02', tag: '1064' }
+        ],
+        '1600': [
+          { door: 'CDR1D2-1000F5-IDF-IDF-CR.02', tag: '1000F5' },
+          { door: 'CDR1D2-1000F6-SPOKE-SPOKE-FP.01', tag: '1000F6' },
+          { door: 'CDR1D2-1000F6-SPOKE-SPOKE-CR.02', tag: '1000F6' },
+          { door: 'CDR1D2-1000F6-SPOKE-SPOKE-FP.01', tag: '1000F6.1' },
+          { door: 'CDR1D2-1000F6-SPOKE-SPOKE-CR.02', tag: '1000F6.1' }
+        ],
+        '1650': [
+          { door: 'CDR1D2-0172-IDF-IDF-FP.01', tag: '0172' },
+          { door: 'CDR1D2-0172-IDF-IDF-CR.02', tag: '0172' },
+          { door: 'CDR1D2-1000F14-IDF-IDF-CR.02', tag: '1000F14' },
+          { door: 'CDR1D2-1000F15-SEC STR-STR-FP.01', tag: '1000F15' },
+          { door: 'CDR1D2-1000F15-SEC STR-STR-CR.02', tag: '1000F15' }
         ]
       },
-
       'DC7 Base Build': {
         'FOH': [
           { door: 'CDR1D7-1000A14-PRE_ACT-MEP-CR.01', tag: '1000A14' },
@@ -1619,34 +1654,7 @@
 
     const DC_HALL_CAMERA_CATALOG = {
       'DC2 TFO': {
-        'FOH': [
-          "CDR1D2-0105-COR-GEN-FC.22",
-          "CDR1D2-0112-OFC-GEN-MF4.25",
-          "CDR1D2-0115-NBH-GEN-FC.01",
-          "CDR1D2-0160-DOCK-GEN-MF4.13",
-          "CDR1D2-0112-COR-GEN-MF4.04",
-          "CDR1D2-0112-OFC-GEN-MF4.01",
-          "CDR1D2-0112-COR-GEN-FC.01",
-          "CDR1D2-0112A-VEST.-GEN-MF4.01",
-          "CDR1D2-0112B-VEST.-GEN-MF4.01",
-          "CDR1D2-0115-NBH-GEN-FC.02",
-          "CDR1D2-0135-IDF-IDF-FC.01",
-          "CDR1D2-0136-OFC-GEN-MF4.01",
-          "CDR1D2-0138-STR-STR-FC.02",
-          "CDR1D2-0138-STR-STR-MF4.01",
-          "CDR1D2-0147-STR-STR-MF4.01",
-          "CDR1D2-0147-STR-STR-MF4.02",
-          "CDR1D2-1000A-COR-COR-FC.11",
-          "CDR1D2-1000A-COR-COR-FC.12",
-          "CDR1D2-1000A-COR-COR-FC.13",
-          "CDR1D2-1000A-COR-COR-FC.10"
-        ],
         '1100': [
-          "CDR1D2-0159-IDF-IDF-FC.01",
-          "CDR1D2-1000A8-OSE-OSE-FC.01",
-          "CDR1D2-1000A8-OSE-OSE-FC.02",
-          "CDR1D2-1000B1-OSE-OSE-FC.01",
-          "CDR1D2-1000G-COR-COR-FC.25",
           "CDR1D2-DATA HALL 1100-DHS-FC.07",
           "CDR1D2-DATA HALL 1100-DHS-FC.08",
           "CDR1D2-DATA HALL 1100-DHS-FC.05",
@@ -1657,8 +1665,6 @@
           "CDR1D2-DATA HALL 1100-DHS-FC.12"
         ],
         '1150': [
-          "CDR1D2-1000A16-OSE-OSE-FC.01",
-          "CDR1D2-1000B10-OSE-OSE-FC.01",
           "CDR1D2-DATA HALL 1150-DHS-FC.10",
           "CDR1D2-DATA HALL 1150-DHS-FC.07",
           "CDR1D2-DATA HALL 1150-DHS-FC.08",
@@ -1669,9 +1675,6 @@
           "CDR1D2-DATA HALL 1150-DHS-FC.06"
         ],
         '1200': [
-          "CDR1D2-1000C1-ERAD-ERAD-MF4.01",
-          "CDR1D2-1000C1-ERAD-ERAD-MF4.02",
-          "CDR1D2-1000G-COR-COR-FC.27",
           "CDR1D2-DATA HALL 1200-DHS-FC.07",
           "CDR1D2-DATA HALL 1200-DHS-FC.08",
           "CDR1D2-DATA HALL 1200-DHS-FC.05",
@@ -1682,11 +1685,6 @@
           "CDR1D2-DATA HALL 1200-DHS-FC.12"
         ],
         '1250': [
-          "CDR1D2-1000B15-STO-STR-FC.01",
-          "CDR1D2-1000B15-STO-STR-MF4.02",
-          "CDR1D2-1000S-COR-COR-FC.28",
-          "CDR1D2-1000S-COR-COR-FC.30",
-          "CDR1D2-1255-STO-MEP-MF4.01",
           "CDR1D2-DATA HALL 1250-DHS-FC.10",
           "CDR1D2-DATA HALL 1250-DHS-FC.07",
           "CDR1D2-DATA HALL 1250-DHS-FC.08",
@@ -1697,49 +1695,70 @@
           "CDR1D2-DATA HALL 1250-DHS-FC.06"
         ],
         '1300': [
-          "CDR1D2-1000B6-SPOKE-SPOKE-FC.01",
-          "CDR1D2-1000B6-SPOKE-SPOKE-MF4.01",
-          "CDR1D2-1000B6-SPOKE-SPOKE-FC.02",
-          "CDR1D2-1000B6-SPOKE-SPOKE-FC.03",
-          "CDR1D2-1000B6-SPOKE-SPOKE-FC.04",
-          "CDR1D2-1000B6-OSE-SPOKE-FC.05",
-          "CDR1D2-1000G-COR-COR-FC.26",
-          "CDR1D2-1000D1-STR-STR-MF4.01",
-          "CDR1D2-1000D1-STR-STR-MF4.02",
-          "CDR1D2-1000G-COR-GEN-FC.28",
           "CDR1D2-DATA HALL 1300-DHS-FC.07",
           "CDR1D2-DATA HALL 1300-DHS-FC.08",
           "CDR1D2-DATA HALL 1300-DHS-FC.10",
           "CDR1D2-DATA HALL 1300-DHS-FC.05",
+          "CDR1D2-DATA HALL 1300-DHS-FC.08",
           "CDR1D2-DATA HALL 1300-DHS-FC.09",
+          "CDR1D2-DATA HALL 1300-DHS-FC.10",
           "CDR1D2-DATA HALL 1300-DHS-FC.06",
           "CDR1D2-DATA HALL 1300-DHS-FC.11",
           "CDR1D2-DATA HALL 1300-DHS-FC.12"
         ],
         '1350': [
-          "CDR1D2-1000D-COR-COR-FC.05",
-          "CDR1D2-1000D10-OSE-OSE-FC.01",
-          "CDR1D2-1000D10-STR-STR-MF4.01",
-          "CDR1D2-1000D10-STR-STR-MF4.02",
-          "CDR1D2-1000S-COR-COR-FC.29"
+          "CDR1D2-DATA HALL 1350-DHS-FC.08",
+          "CDR1D2-DATA HALL 1350-DHS-FC.03",
+          "CDR1D2-DATA HALL 1350-DHS-FC.05",
+          "CDR1D2-DATA HALL 1350-DHS-FC.10",
+          "CDR1D2-DATA HALL 1350-DHS-FC.11",
+          "CDR1D2-DATA HALL 1350-DHS-FC.12",
+          "CDR1D2-DATA HALL 1350-DHS-FC.04",
+          "CDR1D2-DATA HALL 1350-DHS-FC.06"
         ],
         '1400': [
-          "CDR1D2-1000D6-SPOKE-SPOKE-FC.01",
-          "CDR1D2-1000D6-SPOKE-SPOKE-MF4.01",
-          "CDR1D2-1000D6-SPOKE-SPOKE-FC.02",
-          "CDR1D2-1000D6-SPOKE-SPOKE-FC.03",
-          "CDR1D2-1000D6-SPOKE-SPOKE-FC.04",
-          "CDR1D2-1000D6-OSE-SPOKE-FC.05",
-          "CDR1D2-1000G-COR-GEN-FC.37",
-          "CDR1D2-1000E-COR-COR-FC.05",
-          "CDR1D2-1000G-COR-COR-FC.29",
-          "CDR1D2-1050-DOCK-GEN-MF4.01",
-          "CDR1D2-1050-DOCK-GEN-MF4.02",
-          "CDR1D2-1405-DOCK-MEP-MF4.01"
+          "CDR1D2-DATA HALL 1400-DHS-FC.07",
+          "CDR1D2-DATA HALL 1400-DHS-FC.08",
+          "CDR1D2-DATA HALL 1400-DHS-FC.10",
+          "CDR1D2-DATA HALL 1400-DHS-FC.05",
+          "CDR1D2-DATA HALL 1400-DHS-FC.08",
+          "CDR1D2-DATA HALL 1400-DHS-FC.09",
+          "CDR1D2-DATA HALL 1400-DHS-FC.10",
+          "CDR1D2-DATA HALL 1400-DHS-FC.06",
+          "CDR1D2-DATA HALL 1400-DHS-FC.11",
+          "CDR1D2-DATA HALL 1400-DHS-FC.12"
         ],
         '1450': [
-          "CDR1D2-1000D15-STR-STR-FC.01",
-          "CDR1D2-1000D15-STR-STR-MF4.01"
+          "CDR1D2-DATA HALL 1450-DHS-FC.08",
+          "CDR1D2-DATA HALL 1450-DHS-FC.03",
+          "CDR1D2-DATA HALL 1450-DHS-FC.05",
+          "CDR1D2-DATA HALL 1450-DHS-FC.10",
+          "CDR1D2-DATA HALL 1450-DHS-FC.11",
+          "CDR1D2-DATA HALL 1450-DHS-FC.12",
+          "CDR1D2-DATA HALL 1450-DHS-FC.04",
+          "CDR1D2-DATA HALL 1450-DHS-FC.06"
+        ],
+        '1500': [
+          "CDR1D2-DATA HALL 1500-DHS-FC.07",
+          "CDR1D2-DATA HALL 1500-DHS-FC.08",
+          "CDR1D2-DATA HALL 1500-DHS-FC.10",
+          "CDR1D2-DATA HALL 1500-DHS-FC.05",
+          "CDR1D2-DATA HALL 1500-DHS-FC.08",
+          "CDR1D2-DATA HALL 1500-DHS-FC.09",
+          "CDR1D2-DATA HALL 1500-DHS-FC.10",
+          "CDR1D2-DATA HALL 1500-DHS-FC.06",
+          "CDR1D2-DATA HALL 1500-DHS-FC.11",
+          "CDR1D2-DATA HALL 1500-DHS-FC.12"
+        ],
+        '1550': [
+          "CDR1D2-DATA HALL 1550-DHS-FC.08",
+          "CDR1D2-DATA HALL 1550-DHS-FC.03",
+          "CDR1D2-DATA HALL 1550-DHS-FC.05",
+          "CDR1D2-DATA HALL 1550-DHS-FC.10",
+          "CDR1D2-DATA HALL 1550-DHS-FC.11",
+          "CDR1D2-DATA HALL 1550-DHS-FC.12",
+          "CDR1D2-DATA HALL 1550-DHS-FC.04",
+          "CDR1D2-DATA HALL 1550-DHS-FC.06"
         ]
       },
       'DC7 Base Build': {
