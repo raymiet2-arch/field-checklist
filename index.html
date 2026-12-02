@@ -1182,20 +1182,114 @@
     // =========================================================================
     const DC_HALL_DOOR_CATALOG = {
       'DC1 TFO': {
-        'FOH': [],
-        '1100': [],
-        '1150': [],
-        '1200': [],
-        '1250': [],
-        '1300': [],
-        '1350': [],
-        '1400': [],
-        '1450': [],
-        '1500': [],
+        'FOH': [
+          { door: 'CDR1D1-KITCH 0105.1-GEN-CR.01', tag: '0105.1' },
+          { door: 'CDR1D1-KITCH 0105.2-GEN-CR.01', tag: '0105.2' },
+          { door: 'CDR1D1-KITCH STR 0107-STR-CR.01', tag: '0107' },
+          { door: 'CDR1D1-LACTN RM 0108-GEN-CR.01', tag: '0108' },
+          { door: 'CDR1D1-SEC VEST 0112A-GEN-CR.01', tag: '0112A' },
+          { door: 'CDR1D1-SEC VEST 0112A.1-GEN-FP.01', tag: '0112A.1' },
+          { door: 'CDR1D1-SEC VEST 0112B-GEN-CR.01', tag: '0112B' },
+          { door: 'CDR1D1-SEC VEST 0112B.1-GEN-CR.01', tag: '0112B.1' },
+          { door: 'CDR1D1-NBH 0115.1-GEN-CR.01', tag: '0115.1' },
+          { door: 'CDR1D1-NBH 0115.3-GEN-CR.01', tag: '0115.3' },
+          { door: 'CDR1D1-ADMIN IDF 0135-IDF-FP.01', tag: '0135' },
+          { door: 'CDR1D1-ADMIN IDF 0135-IDF-CR.02', tag: '0135' },
+          { door: 'CDR1D1-MAINT. 0136-GEN-CR.01', tag: '0136' },
+          { door: 'CDR1D1-MAINT. 0136-GEN-CR.02', tag: '0136' },
+          { door: 'CDR1D1-TRAIN RM 0115.2-GEN-CR.01', tag: '0115.2' },
+          { door: 'CDR1D1-TRAIN RM 0138-GEN-CR.01', tag: '0138' },
+          { door: 'CDR1D1-TRAIN STR 0138A-STR-CR.01', tag: '0138A' },
+          { door: 'CDR1D1-TEN STR 0139-STR-CR.01', tag: '0139' },
+          { door: 'CDR1D1-FAC STR 0135.2-STR-FP.01', tag: '0135.2' },
+          { door: 'CDR1D1-FAC STR 0135.2-STR-CR.02', tag: '0135.2' },
+          { door: 'CDR1D1-FAC STR 0147-STR-FP.01', tag: '0147' },
+          { door: 'CDR1D1-FAC STR 0147-STR-CR.02', tag: '0147' },
+          { door: 'CDR1D1-SEC SUITE 0150.1-SCC-FP.01', tag: '0150.1' },
+          { door: 'CDR1D1-LDG DOCK 0150.1-SCC-CR.02', tag: '0150.1' },
+          { door: 'CDR1D1-DOCK 0160A-GEN-FP.02', tag: '0160A' },
+          { door: 'CDR1D1-DOCK 1030.1-GEN-FP.01', tag: '1030.1' },
+          { door: 'CDR1D1-TRASH 0161C-GEN-CR.01', tag: '0161C' }
+        ],
+        '1100': [
+          { door: 'CDR1D1-OSE 1000A8-OSE-FP.01', tag: '1000A8' },
+          { door: 'CDR1D1-OSE 1000A8-OSE-CR.02', tag: '1000A8' },
+          { door: 'CDR1D1-OSE 1030.5-OSE-FP.01', tag: '1030.5' },
+          { door: 'CDR1D1-OSE 1000B1-OSE-FP.01', tag: '1000B1' },
+          { door: 'CDR1D1-OSE 1000B1-OSE-CR.02', tag: '1000B1' },
+          { door: 'CDR1D1-IDF 1104-IDF-FP.01', tag: '1104' },
+          { door: 'CDR1D1-IDF 1104-IDF-CR.02', tag: '1104' }
+        ],
+        '1150': [
+          { door: 'CDR1D1-OSE 1000A16-OSE-FP.01', tag: '1000A16' },
+          { door: 'CDR1D1-OSE 1000A16-OSE-CR.02', tag: '1000A16' },
+          { door: 'CDR1D1-OSE 1000B10-OSE-FP.01', tag: '1000B10' },
+          { door: 'CDR1D1-OSE 1000B10-OSE-CR.02', tag: '1000B10' }
+        ],
+        '1200': [
+          { door: 'CDR1D1-SPOKE 1000B6-SPOKE-FP.01', tag: '1000B6' },
+          { door: 'CDR1D1-SPOKE 1000B6-SPOKE-CR.02', tag: '1000B6' },
+          { door: 'CDR1D1-SPOKE 1000B6.1-SPOKE-FP.01', tag: '1000B6.1' },
+          { door: 'CDR1D1-SPOKE 1000B6.1-SPOKE-CR.02', tag: '1000B6.1' },
+          { door: 'CDR1D1-ERAD 1000C1-ERAD-FP.01', tag: '1000C1' },
+          { door: 'CDR1D1-ERAD 1000C1-ERAD-CR.02', tag: '1000C1' }
+        ],
+        '1250': [
+          { door: 'CDR1D1-SEC STR 1000B15-STR-FP.01', tag: '1000B15' },
+          { door: 'CDR1D1-SEC STR 1000B15-STR-CR.02', tag: '1000B15' },
+          { door: 'CDR1D1-DOCK 5101.84-GEN-FP.01', tag: '5101.84' },
+          { door: 'CDR1D1-DOCK 5101.92-GEN-FP.01', tag: '5101.92' },
+          { door: 'CDR1D1-DOCK 5101.92-GEN-FP.02', tag: '5101.92' },
+          { door: 'CDR1D1-MHE HUB 1255-MEP-FP.01', tag: '1255' }
+        ],
+        '1300': [
+          { door: 'CDR1D1-ENS STR 1000D1-STR-FP.01', tag: '1000D1' },
+          { door: 'CDR1D1-ENS STR 1000D1-STR-CR.02', tag: '1000D1' },
+          { door: 'CDR1D1-DOCK 1030.1-GEN-FP.02', tag: '1030.1' }
+        ],
+        '1350': [
+          { door: 'CDR1D1-NET STR 1000D10-STR-FP.01', tag: '1000D10' },
+          { door: 'CDR1D1-NET STR 1000D10-STR-CR.02', tag: '1000D10' },
+          { door: 'CDR1D1-NET STR 5101.77-STR-FP.01', tag: '5101.77' },
+          { door: 'CDR1D1-NET STR 5101.77-STR-CR.02', tag: '5101.77' }
+        ],
+        '1400': [
+          { door: 'CDR1D1-SPOKE 1000D6-SPOKE-FP.01', tag: '1000D6' },
+          { door: 'CDR1D1-SPOKE 1000D6-SPOKE-CR.02', tag: '1000D6' },
+          { door: 'CDR1D1-SPOKE 1000D6.1-SPOKE-FP.01', tag: '1000D6.1' },
+          { door: 'CDR1D1-SPOKE 1000D6.1-SPOKE-CR.02', tag: '1000D6.1' },
+          { door: 'CDR1D1-DOCK 1050.94-GEN-FP.01', tag: '1050.94' },
+          { door: 'CDR1D1-DOCK 1050.94-GEN-FP.02', tag: '1050.94' },
+          { door: 'CDR1D1-DOCK 5101.100-GEN-FP.01', tag: '5101.100' },
+          { door: 'CDR1D1-MHE HUB 1405-MEP-FP.01', tag: '1405' }
+        ],
+        '1450': [
+          { door: 'CDR1D1-SEC STR 1000D15-STR-FP.01', tag: '1000D15' },
+          { door: 'CDR1D1-SEC STR 1000D15-STR-CR.02', tag: '1000D15' },
+          { door: 'CDR1D1-OSE 1000E10-OSE-FP.01', tag: '1000E10' },
+          { door: 'CDR1D1-OSE 1000E10-OSE-CR.02', tag: '1000E10' }
+        ],
+        '1500': [
+          { door: 'CDR1D1-STR 1000F1-STR-CR.01', tag: '1000F1' },
+          { door: 'CDR1D1-5501-ELEC RM', tag: '' },
+          { door: 'MEP-5501.3-ALM.01', tag: '' }
+        ],
         '1550': [],
-        '1600': [],
-        '1650': [],
-        'BOH': []
+        '1600': [
+          { door: 'CDR1D1-SPOKE 1000F6-SPOKE-FP.01', tag: '1000F6' },
+          { door: 'CDR1D1-SPOKE 1000F6-SPOKE-CR.02', tag: '1000F6' },
+          { door: 'CDR1D1-SPOKE 1000F6.1-SPOKE-FP.01', tag: '1000F6.1' },
+          { door: 'CDR1D1-SPOKE 1000F6.1-SPOKE-CR.02', tag: '1000F6.1' }
+        ],
+        '1650': [
+          { door: 'CDR1D1-SEC STR 1000F15-STR-FP.01', tag: '1000F15' },
+          { door: 'CDR1D1-SEC STR 1000F15-STR-CR.02', tag: '1000F15' },
+          { door: 'CDR1D1-IDF 1654-IDF-FP.01', tag: '1654' },
+          { door: 'CDR1D1-IDF 1654-IDF-CR.02', tag: '1654' }
+        ],
+        'BOH': [
+          { door: 'CDR1D1-DOCK 1010.1-GEN-FP.02', tag: '1010.1' }
+        ]
       },
       'DC2 TFO': {
         'BOH': [
