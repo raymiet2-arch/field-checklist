@@ -504,7 +504,7 @@
       </section>
 
       <!-- SECTION 4: Report Preview & Actions -->
-      <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+      <section id="fieldReportPreviewSection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
         <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">4</span>
@@ -513,7 +513,7 @@
           <span class="text-[11px] font-semibold text-slate-500">Live summary</span>
         </div>
 
-        <div class="p-5 space-y-4">
+        <div id="reportPreviewActionsBody" class="p-5 space-y-4">
           <div class="rounded-xl bg-slate-900 text-slate-100 p-4 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto border border-slate-800 shadow-inner">
             <div class="pb-2.5 mb-2.5 border-b border-slate-800 space-y-1">
               <div class="flex gap-2">
@@ -772,6 +772,45 @@
             </div>
 
             <div class="p-5 space-y-4">
+              <div id="staffingIndependentLocationBlock" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="staffingDcSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    DC
+                  </label>
+                  <select
+                    id="staffingDcSelect"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                  >
+                    <option value="" disabled selected>Select DC...</option>
+                    <option value="DC1 Temp Camera">DC1 Temp Camera</option>
+                    <option value="DC1 TFO">DC1 TFO</option>
+                    <option value="DC2 Temp Camera">DC2 Temp Camera</option>
+                    <option value="DC2 TFO">DC2 TFO</option>
+                    <option value="DC4 Temp Camera">DC4 Temp Camera</option>
+                    <option value="DC4 TFO">DC4 TFO</option>
+                    <option value="DC5 Temp Camera">DC5 Temp Camera</option>
+                    <option value="DC5 TFO">DC5 TFO</option>
+                    <option value="DC6 Temp Camera">DC6 Temp Camera</option>
+                    <option value="DC6 TFO">DC6 TFO</option>
+                    <option value="DC7 Base Build">DC7 Base Build</option>
+                    <option value="DC7 TFO">DC7 TFO</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="staffingDataHallSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    Data Hall
+                  </label>
+                  <select
+                    id="staffingDataHallSelect"
+                    disabled
+                    class="w-full rounded-xl border border-slate-300 bg-white disabled:bg-slate-100 disabled:text-slate-400 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                  >
+                    <option value="">Select DC first...</option>
+                  </select>
+                </div>
+              </div>
+
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label for="staffOnsiteInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
@@ -979,6 +1018,86 @@
               </div>
             </div>
           </section>
+
+          <!-- Independent Report Preview & Actions for Daily Staffing & Shift Report -->
+          <section id="staffingReportPreviewSection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">4</span>
+                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">Report Preview &amp; Actions</h2>
+              </div>
+              <span class="text-[11px] font-semibold text-slate-500">Live summary</span>
+            </div>
+
+            <div id="staffingReportPreviewBody" class="p-5 space-y-4">
+              <div class="rounded-xl bg-slate-900 text-slate-100 p-4 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto border border-slate-800 shadow-inner">
+                <div class="pb-2.5 mb-2.5 border-b border-slate-800 space-y-1">
+                  <div class="flex gap-2">
+                    <span class="text-slate-400 select-none shrink-0">To:</span>
+                    <span id="staffingPreviewTo" class="text-emerald-400 font-semibold break-all">[Required]</span>
+                  </div>
+                  <div class="flex gap-2">
+                    <span class="text-slate-400 select-none shrink-0">Subject:</span>
+                    <span id="staffingPreviewSubject" class="text-amber-300 font-semibold break-words">[Daily Staffing &amp; Shift Report] ...</span>
+                  </div>
+                </div>
+                <pre id="staffingPreviewBodyText" class="whitespace-pre-wrap break-words text-slate-200 font-mono text-xs sm:text-[13px]"></pre>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+                <!-- Open in Gmail -->
+                <button
+                  type="button"
+                  id="staffingOpenGmailBtn"
+                  class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm px-4 py-3.5 shadow-sm transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <span>Open Gmail</span>
+                </button>
+
+                <!-- Open in Outlook -->
+                <button
+                  type="button"
+                  id="staffingOpenOutlookBtn"
+                  class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-sky-700 hover:bg-sky-800 active:scale-[0.99] text-white font-bold text-sm px-4 py-3.5 shadow-sm transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <span>Open Outlook</span>
+                </button>
+
+                <!-- Copy Report -->
+                <button
+                  type="button"
+                  id="staffingCopyReportBtn"
+                  class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-sm px-4 py-3.5 shadow-sm transition cursor-pointer"
+                >
+                  <svg id="staffingCopyIconDefault" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <svg id="staffingCopyIconSuccess" class="w-4 h-4 shrink-0 hidden text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span id="staffingCopyBtnLabel">Copy Report</span>
+                </button>
+
+                <!-- Queue / Save Offline Report -->
+                <button
+                  type="button"
+                  id="staffingQueueOfflineReportBtn"
+                  class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-slate-950 font-bold text-sm px-4 py-3.5 shadow-sm transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                  </svg>
+                  <span>Queue / Save Offline Report</span>
+                </button>
+              </div>
+            </div>
+          </section>
         </div>
       </section>
     </div>
@@ -1088,6 +1207,8 @@
       reportDate: '',
       dc: '',
       dataHall: '',
+      staffingDc: '',
+      staffingDataHall: '',
       cameraName: '',
       techName: '',
       installType: '',
@@ -1157,6 +1278,8 @@
     const installTypeErrorEl = document.getElementById('installTypeError');
 
     const dataHallSelectEl = document.getElementById('dataHallSelect');
+    const staffingDcSelectEl = document.getElementById('staffingDcSelect');
+    const staffingDataHallSelectEl = document.getElementById('staffingDataHallSelect');
     const dataHallErrorEl = document.getElementById('dataHallError');
     const deviceNameInputEl = document.getElementById('deviceNameInput');
     const cameraNameSelectEl = document.getElementById('cameraNameSelect');
@@ -1206,6 +1329,17 @@
     const copyIconSuccessEl = document.getElementById('copyIconSuccess');
     const copyBtnLabelEl = document.getElementById('copyBtnLabel');
     const queueOfflineReportBtnEl = document.getElementById('queueOfflineReportBtn');
+
+    const staffingPreviewToEl = document.getElementById('staffingPreviewTo');
+    const staffingPreviewSubjectEl = document.getElementById('staffingPreviewSubject');
+    const staffingPreviewBodyTextEl = document.getElementById('staffingPreviewBodyText');
+    const staffingOpenGmailBtnEl = document.getElementById('staffingOpenGmailBtn');
+    const staffingOpenOutlookBtnEl = document.getElementById('staffingOpenOutlookBtn');
+    const staffingCopyReportBtnEl = document.getElementById('staffingCopyReportBtn');
+    const staffingCopyIconDefaultEl = document.getElementById('staffingCopyIconDefault');
+    const staffingCopyIconSuccessEl = document.getElementById('staffingCopyIconSuccess');
+    const staffingCopyBtnLabelEl = document.getElementById('staffingCopyBtnLabel');
+    const staffingQueueOfflineReportBtnEl = document.getElementById('staffingQueueOfflineReportBtn');
 
     const pmFilterDcEl = document.getElementById('pmFilterDc');
     const pmFilterTechEl = document.getElementById('pmFilterTech');
@@ -1903,6 +2037,46 @@
         if (pickerStatusTextEl) {
           pickerStatusTextEl.textContent = `Select a Data Hall for ${selectedDc}, then Installation Type.`;
         }
+      }
+    }
+
+    function populateStaffingDataHallsForDc(selectedDc, keepCurrent = false) {
+      if (!staffingDataHallSelectEl) return;
+      const prevHall = keepCurrent ? (state.staffingDataHall || staffingDataHallSelectEl.value) : '';
+      const hallsObj = DC_HALL_DOOR_CATALOG[selectedDc] || {};
+      const hallNames = Object.keys(hallsObj);
+
+      staffingDataHallSelectEl.innerHTML = '';
+      state.staffingDataHall = '';
+
+      if (!selectedDc) {
+        staffingDataHallSelectEl.disabled = true;
+        staffingDataHallSelectEl.innerHTML = '<option value="">Select DC first...</option>';
+        return;
+      }
+
+      if (hallNames.length === 0) {
+        staffingDataHallSelectEl.disabled = true;
+        staffingDataHallSelectEl.innerHTML = '<option value="">No Data Halls listed yet</option>';
+        return;
+      }
+
+      staffingDataHallSelectEl.disabled = false;
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = 'Select Data Hall...';
+      staffingDataHallSelectEl.appendChild(placeholder);
+
+      hallNames.forEach((hall) => {
+        const opt = document.createElement('option');
+        opt.value = hall;
+        opt.textContent = hall;
+        staffingDataHallSelectEl.appendChild(opt);
+      });
+
+      if (prevHall && hallNames.includes(prevHall)) {
+        staffingDataHallSelectEl.value = prevHall;
+        state.staffingDataHall = prevHall;
       }
     }
 
@@ -2918,6 +3092,8 @@
       state.recipientEmail = DEFAULT_RECIPIENT_EMAIL;
       state.dc = '';
       state.dataHall = '';
+      state.staffingDc = '';
+      state.staffingDataHall = '';
       state.cameraName = '';
       state.techName = '';
       state.installType = '';
@@ -2932,7 +3108,9 @@
 
       if (recipientEmailEl) recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
       if (dcSelectEl) dcSelectEl.selectedIndex = 0;
+      if (staffingDcSelectEl) staffingDcSelectEl.selectedIndex = 0;
       populateDataHallsForDc('', false);
+      populateStaffingDataHallsForDc('', false);
       resetCameraNames();
       resetCameraNames();
       resetCameraNames();
@@ -3402,13 +3580,23 @@
       });
     }
 
+    function getActiveStaffingDc() {
+      return state.staffingDc || (staffingDcSelectEl ? staffingDcSelectEl.value : '') || '';
+    }
+
+    function getActiveStaffingDataHall() {
+      return state.staffingDataHall || (staffingDataHallSelectEl ? staffingDataHallSelectEl.value : '') || '';
+    }
+
     function syncStaffingTargetBadge() {
       if (!staffingActiveTargetBadgeEl) return;
-      if (state.dc && state.dataHall) {
-        staffingActiveTargetBadgeEl.textContent = `${state.dc} • Hall ${state.dataHall}`;
+      const activeDc = getActiveStaffingDc();
+      const activeHall = getActiveStaffingDataHall();
+      if (activeDc && activeHall) {
+        staffingActiveTargetBadgeEl.textContent = `${activeDc} • Hall ${activeHall}`;
         staffingActiveTargetBadgeEl.className = 'text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full';
-      } else if (state.dc) {
-        staffingActiveTargetBadgeEl.textContent = `${state.dc} • Select Data Hall`;
+      } else if (activeDc) {
+        staffingActiveTargetBadgeEl.textContent = `${activeDc} • Select Data Hall`;
         staffingActiveTargetBadgeEl.className = 'text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full';
       } else {
         staffingActiveTargetBadgeEl.textContent = 'Select DC & Data Hall above';
@@ -3430,9 +3618,11 @@
 
     function loadSavedStaffingForCurrentSelection() {
       syncStaffingTargetBadge();
-      if (!state.dc || !state.dataHall) return;
+      const activeDc = getActiveStaffingDc();
+      const activeHall = getActiveStaffingDataHall();
+      if (!activeDc || !activeHall) return;
       const existing = state.hallStaffingPlans.find(
-        (p) => p.dc === state.dc && p.dataHall === state.dataHall
+        (p) => p.dc === activeDc && p.dataHall === activeHall
       );
       if (existing) {
         state.staffOnsite = existing.staffOnsite || '';
@@ -3462,16 +3652,18 @@
     }
 
     function handleSaveHallStaffingEntry() {
-      if (!state.dc || !state.dataHall) {
-        showToast('Select a DC and Data Hall in Section 2 before saving a staffing plan.', 'error');
-        if (!state.dc && dcSelectEl) dcSelectEl.focus();
-        else if (!state.dataHall && dataHallSelectEl) dataHallSelectEl.focus();
+      const activeDc = getActiveStaffingDc();
+      const activeHall = getActiveStaffingDataHall();
+      if (!activeDc || !activeHall) {
+        showToast('Select a DC and Data Hall before saving a staffing plan.', 'error');
+        if (!activeDc && staffingDcSelectEl) staffingDcSelectEl.focus();
+        else if (!activeHall && staffingDataHallSelectEl) staffingDataHallSelectEl.focus();
         return;
       }
 
       const currentEntry = {
-        dc: state.dc,
-        dataHall: state.dataHall,
+        dc: activeDc,
+        dataHall: activeHall,
         staffOnsite: String(state.staffOnsite || '').trim(),
         plannedHours: String(state.plannedHours || '').trim(),
         shiftsWorked: Array.isArray(state.shiftsWorked) ? [...state.shiftsWorked] : [],
@@ -3566,16 +3758,14 @@
         loadBtn.textContent = 'Load';
         loadBtn.className = 'px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition cursor-pointer';
         loadBtn.addEventListener('click', () => {
-          state.dc = plan.dc;
-          if (dcSelectEl) dcSelectEl.value = plan.dc;
-          populateDataHallsForDc(plan.dc, false);
-          state.dataHall = plan.dataHall;
-          if (dataHallSelectEl) dataHallSelectEl.value = plan.dataHall;
-          populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
-          populateCameraNames(state.dc, state.dataHall, false);
+          state.staffingDc = plan.dc;
+          if (staffingDcSelectEl) staffingDcSelectEl.value = plan.dc;
+          populateStaffingDataHallsForDc(plan.dc, false);
+          state.staffingDataHall = plan.dataHall;
+          if (staffingDataHallSelectEl) staffingDataHallSelectEl.value = plan.dataHall;
           loadSavedStaffingForCurrentSelection();
           updateReportPreview();
-          showToast(`Loaded ${plan.dc} - ${plan.dataHall} into form.`, 'info');
+          showToast(`Loaded ${plan.dc} - ${plan.dataHall} into staffing plan.`, 'info');
         });
 
         const delBtn = document.createElement('button');
@@ -3671,9 +3861,11 @@
         });
       }
 
+      const activeStaffDc = getActiveStaffingDc() || '[Not Selected]';
+      const activeStaffHall = getActiveStaffingDataHall() || '[Not Selected]';
       const activeStaffing = {
-        dc: state.dc || '[Not Selected]',
-        dataHall: state.dataHall || '[Not Selected]',
+        dc: activeStaffDc,
+        dataHall: activeStaffHall,
         staffOnsite: String(state.staffOnsite || '').trim(),
         plannedHours: String(state.plannedHours || '').trim(),
         shiftsWorked: Array.isArray(state.shiftsWorked) ? [...state.shiftsWorked] : [],
@@ -3681,7 +3873,7 @@
       };
 
       const additionalPlans = (state.hallStaffingPlans || []).filter(
-        (p) => !(p.dc === state.dc && p.dataHall === state.dataHall)
+        (p) => !(p.dc === activeStaffDc && p.dataHall === activeStaffHall)
       );
 
       if (hasAnyStaffingData(activeStaffing) || additionalPlans.length > 0) {
@@ -3727,402 +3919,427 @@
       };
     }
 
+    function buildStaffingShiftReport() {
+      const to = resolveEmail(state.recipientEmail) || '[Required]';
+      const reportDate = state.reportDate || getTodayISO();
+      const autoTime = state.autoTime || formatAutoTime(new Date());
+      const activeDc = getActiveStaffingDc() || '[Not Selected]';
+      const activeHall = getActiveStaffingDataHall() || '[Not Selected]';
+      const staffOnsite = String(state.staffOnsite || '').trim();
+      const plannedHours = String(state.plannedHours || '').trim();
+      const shiftText = getFormattedShiftLabel(state.shiftsWorked);
+      const plannedActivities = String(state.plannedActivities || '').trim();
+      const jobRef = (state.jobRef || '').trim();
+      const phase = state.phase || '';
+      const hoursVal = parseHours(state.hoursWorked);
+      const blocker = state.blocker || 'None - On Track';
+
+      const activeStaffing = {
+        dc: activeDc,
+        dataHall: activeHall,
+        staffOnsite,
+        plannedHours,
+        shiftsWorked: Array.isArray(state.shiftsWorked) ? [...state.shiftsWorked] : [],
+        plannedActivities
+      };
+
+      const additionalPlans = (state.hallStaffingPlans || []).filter(
+        (p) => !(p.dc === activeDc && p.dataHall === activeHall)
+      );
+
+      const allPlansToPrint = [];
+      if (hasAnyStaffingData(activeStaffing) || (getActiveStaffingDc() && getActiveStaffingDataHall())) {
+        allPlansToPrint.push(activeStaffing);
+      }
+      additionalPlans.forEach((p) => allPlansToPrint.push(p));
+
+      const subjectParts = [
+        '[Daily Staffing & Shift Report]',
+        activeDc,
+        activeHall,
+        reportDate
+      ];
+      if (shiftText) subjectParts.push(shiftText);
+      const subject = subjectParts.join(' - ');
+
+      const lines = [
+        'DAILY STAFFING & SHIFT REPORT',
+        '========================================',
+        `Recipient Email:   ${to}`,
+        `Report Date:       ${reportDate}`,
+        `Auto Time:         ${autoTime}`,
+        `DC:                ${activeDc}`,
+        `Data Hall:         ${activeHall}`,
+        '',
+        'DAILY STAFFING & SHIFT PLAN (DC & DATA HALL):',
+        '----------------------------------------'
+      ];
+
+      if (allPlansToPrint.length === 0) {
+        lines.push(`DC / Data Hall:            ${activeDc} - ${activeHall}`);
+        if (staffOnsite) lines.push(`Number of Staff Onsite:    ${staffOnsite}`);
+        if (plannedHours) lines.push(`Planned Work Hours (Day):  ${plannedHours}`);
+        if (shiftText) lines.push(`Shift(s) Being Worked:     ${shiftText}`);
+        if (plannedActivities) lines.push(`Planned Work Activities:   ${plannedActivities}`);
+        if (!staffOnsite && !plannedHours && !shiftText && !plannedActivities) {
+          lines.push('(No staffing or shift details entered yet.)');
+        }
+      } else {
+        allPlansToPrint.forEach((plan, i) => {
+          if (i > 0) lines.push('');
+          lines.push(`DC / Data Hall:            ${plan.dc} - ${plan.dataHall}`);
+          if (plan.staffOnsite) lines.push(`Number of Staff Onsite:    ${plan.staffOnsite}`);
+          if (plan.plannedHours) lines.push(`Planned Work Hours (Day):  ${plan.plannedHours}`);
+          const pShift = getFormattedShiftLabel(plan.shiftsWorked);
+          if (pShift) lines.push(`Shift(s) Being Worked:     ${pShift}`);
+          if (plan.plannedActivities) lines.push(`Planned Work Activities:   ${plan.plannedActivities}`);
+        });
+      }
+
+      if (jobRef || phase || hoursVal > 0 || (blocker && blocker !== 'None - On Track')) {
+        lines.push('');
+        lines.push('MULTI-DAY INSTALL TRACKING:');
+        lines.push('----------------------------------------');
+        if (jobRef) lines.push(`Tracking DC:       ${jobRef}`);
+        if (phase) lines.push(`Install Phase:     ${phase}`);
+        if (hoursVal > 0) lines.push(`Hours Today:       ${hoursVal.toFixed(2)}`);
+        lines.push(`Constraints:       ${blocker}`);
+      }
+
+      lines.push('========================================');
+
+      return {
+        to,
+        subject,
+        body: lines.join('\n')
+      };
+    }
+
+    function updateStaffingReportPreview() {
+      if (!staffingPreviewToEl || !staffingPreviewSubjectEl || !staffingPreviewBodyTextEl) return;
+      const report = buildStaffingShiftReport();
+      staffingPreviewToEl.textContent = report.to;
+      staffingPreviewSubjectEl.textContent = report.subject;
+      staffingPreviewBodyTextEl.textContent = report.body;
+    }
+
     function updateReportPreview() {
       const report = buildReport();
-      if (previewToEl) previewToEl.textContent = report.to;
-      if (previewSubjectEl) previewSubjectEl.textContent = report.subject;
-      if (previewBodyEl) previewBodyEl.textContent = report.body;
+      previewToEl.textContent = report.to;
+      previewSubjectEl.textContent = report.subject;
+      previewBodyEl.textContent = report.body;
+      updateStaffingReportPreview();
     }
 
     // =========================================================================
-    // Email, Copy & Offline Queue Actions
+    // Email Client Launchers (Gmail & Outlook) & Copy Handler
     // =========================================================================
-    function encodeRecipientList(toAddr) {
-      return parseEmailList(toAddr).map((addr) => encodeURIComponent(addr)).join(',');
-    }
+    function buildGmailComposeUrl(to, subject, body) {
+      const encodedTo = encodeURIComponent(to);
+      const encodedSubject = encodeURIComponent(subject);
+      const encodedBody = encodeURIComponent(body);
+      const platform = getDevicePlatform();
 
-    function buildWebmailUrl(provider, toAddr, subject, body) {
-      const encTo = encodeRecipientList(toAddr);
-      const encSub = encodeURIComponent(subject || '');
-      const encBody = encodeURIComponent(body || '');
-      if (provider === 'outlook') {
-        return `https://outlook.office.com/mail/deeplink/compose?to=${encTo}&subject=${encSub}&body=${encBody}`;
+      if (platform === 'android') {
+        const intentUrl = `intent://compose?to=${encodedTo}&subject=${encodedSubject}&body=${encodedBody}#Intent;scheme=googlegmail;package=com.google.android.gm;end`;
+        return {
+          url: intentUrl,
+          fallbackUrl: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodedTo}&su=${encodedSubject}&body=${encodedBody}`,
+          mode: 'android_intent'
+        };
       }
-      return `https://mail.google.com/mail/?view=cm&fs=1&to=${encTo}&su=${encSub}&body=${encBody}`;
-    }
 
-    function buildMobileAppUrl(provider, toAddr, subject, body) {
-      const encTo = encodeRecipientList(toAddr);
-      const encSub = encodeURIComponent(subject || '');
-      const encBody = encodeURIComponent(body || '');
-      const mailtoUrl = `mailto:${encTo}?subject=${encSub}&body=${encBody}`;
-      return { primary: mailtoUrl, fallback: mailtoUrl };
-    }
-
-    let lastEmailOpenTimestamp = 0;
-    function openProviderEmail(provider, toAddr, subject, body) {
-      const now = Date.now();
-      if (now - lastEmailOpenTimestamp < 1200) {
-        return;
+      if (platform === 'ios') {
+        const gmailAppUrl = `googlegmail:///co?to=${encodedTo}&subject=${encodedSubject}&body=${encodedBody}`;
+        return {
+          url: gmailAppUrl,
+          fallbackUrl: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodedTo}&su=${encodedSubject}&body=${encodedBody}`,
+          mode: 'ios_app'
+        };
       }
-      lastEmailOpenTimestamp = now;
 
-      if (!isMobileDevice()) {
-        // PC / Desktop: open webmail compose in a new browser tab, falling back to mailto if pop-up blocked
-        const webUrl = buildWebmailUrl(provider, toAddr, subject, body);
-        const mailtoUrl = `mailto:${encodeRecipientList(toAddr)}?subject=${encodeURIComponent(subject || '')}&body=${encodeURIComponent(body || '')}`;
-        const win = window.open(webUrl, '_blank', 'noopener,noreferrer');
-        if (!win) {
-          window.location.href = mailtoUrl;
+      const webUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodedTo}&su=${encodedSubject}&body=${encodedBody}`;
+      return {
+        url: webUrl,
+        fallbackUrl: webUrl,
+        mode: 'web'
+      };
+    }
+
+    function buildOutlookComposeUrl(to, subject, body) {
+      const encodedTo = encodeURIComponent(to);
+      const encodedSubject = encodeURIComponent(subject);
+      const encodedBody = encodeURIComponent(body);
+      const platform = getDevicePlatform();
+
+      if (platform === 'android') {
+        const intentUrl = `intent://compose?to=${encodedTo}&subject=${encodedSubject}&body=${encodedBody}#Intent;scheme=ms-outlook;package=com.microsoft.office.outlook;end`;
+        return {
+          url: intentUrl,
+          fallbackUrl: `https://outlook.office.com/mail/deeplink/compose?to=${encodedTo}&subject=${encodedSubject}&body=${encodedBody}`,
+          mode: 'android_intent'
+        };
+      }
+
+      if (platform === 'ios') {
+        const outlookAppUrl = `ms-outlook://compose?to=${encodedTo}&subject=${encodedSubject}&body=${encodedBody}`;
+        return {
+          url: outlookAppUrl,
+          fallbackUrl: `https://outlook.office.com/mail/deeplink/compose?to=${encodedTo}&subject=${encodedSubject}&body=${encodedBody}`,
+          mode: 'ios_app'
+        };
+      }
+
+      const webUrl = `https://outlook.office.com/mail/deeplink/compose?to=${encodedTo}&subject=${encodedSubject}&body=${encodedBody}`;
+      return {
+        url: webUrl,
+        fallbackUrl: webUrl,
+        mode: 'web'
+      };
+    }
+
+    function launchMobileAppWithFallback(appUrl, fallbackUrl, appLabel) {
+      let pageHidden = false;
+      const onVisibilityChange = () => {
+        if (document.hidden) {
+          pageHidden = true;
         }
+      };
+      document.addEventListener('visibilitychange', onVisibilityChange, { once: true });
+
+      try {
+        window.location.href = appUrl;
+      } catch (err) {
+        // Fallback below
+      }
+
+      setTimeout(() => {
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        if (!pageHidden && fallbackUrl) {
+          window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+          showToast(`Opened ${appLabel} web compose (app fallback).`, 'info');
+        }
+      }, 900);
+    }
+
+    function openGmailCompose(reportOverride = null) {
+      if (!reportOverride && !validateBeforeAction()) return;
+
+      const { to, subject, body } = reportOverride || buildReport();
+      const target = buildGmailComposeUrl(to, subject, body);
+
+      if (target.mode === 'android_intent' || target.mode === 'ios_app') {
+        launchMobileAppWithFallback(target.url, target.fallbackUrl, 'Gmail');
         return;
       }
 
-      // Mobile: hand off to the device's configured default email app via mailto:
-      const { primary } = buildMobileAppUrl(provider, toAddr, subject, body);
-      window.location.href = primary;
-    }
-
-    function resetFormForNextReport() {
-      clearSavedDraftStorage();
-      const todayISO = getTodayISO();
-      state.reportDate = todayISO;
-      state.recipientEmail = DEFAULT_RECIPIENT_EMAIL;
-      state.dc = '';
-      state.dataHall = '';
-      state.techName = '';
-      state.installType = '';
-      state.deviceName = '';
-      state.jobRef = '';
-      state.phase = '';
-      state.hoursWorked = '';
-      state.blocker = 'None - On Track';
-      state.completed = false;
-      state.notes = '';
-      state.answers = {};
-      state.showValidationErrors = false;
-
-      if (reportDateEl) reportDateEl.value = todayISO;
-      if (recipientEmailEl) recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
-      if (dcSelectEl) dcSelectEl.selectedIndex = 0;
-      populateDataHallsForDc('', false);
-      if (techSelectEl) techSelectEl.selectedIndex = 0;
-      if (techManualInputEl) {
-        techManualInputEl.value = '';
-        techManualInputEl.classList.add('hidden');
+      const opened = window.open(target.url, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = target.url;
       }
-      if (installTypeSelectEl) installTypeSelectEl.selectedIndex = 0;
-      populateDoorsForSelection('', '', '', false);
-      if (deviceNameInputEl) deviceNameInputEl.value = '';
-      if (jobRefInputEl) jobRefInputEl.selectedIndex = 0;
-      if (phaseSelectEl) phaseSelectEl.selectedIndex = 0;
-      if (hoursWorkedInputEl) hoursWorkedInputEl.value = '';
-      if (blockerSelectEl) blockerSelectEl.value = 'None - On Track';
-      if (notesInputEl) notesInputEl.value = '';
-      clearCurrentStaffingInputs();
-      syncStaffingTargetBadge();
-
-      refreshAutoTime('Ready for Next Report', false, false);
-      syncValidationFeedback(false);
-      renderQuestions();
-      updateCompletionAndPreview();
+      showToast('Opened Gmail compose window.', 'success');
     }
 
-    function addReportToQueue(silent = false) {
-      refreshAutoTime('Queued', false, true);
-      const report = buildReport();
+    function openOutlookCompose(reportOverride = null) {
+      if (!reportOverride && !validateBeforeAction()) return;
 
-      const record = {
+      const { to, subject, body } = reportOverride || buildReport();
+      const target = buildOutlookComposeUrl(to, subject, body);
+
+      if (target.mode === 'android_intent' || target.mode === 'ios_app') {
+        launchMobileAppWithFallback(target.url, target.fallbackUrl, 'Outlook');
+        return;
+      }
+
+      const opened = window.open(target.url, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = target.url;
+      }
+      showToast('Opened Outlook compose window.', 'success');
+    }
+
+    let copyResetTimeoutId = null;
+    function showCopiedState(iconDefaultEl, iconSuccessEl, labelEl) {
+      if (iconDefaultEl) iconDefaultEl.classList.add('hidden');
+      if (iconSuccessEl) iconSuccessEl.classList.remove('hidden');
+      if (labelEl) labelEl.textContent = 'Copied!';
+
+      if (copyResetTimeoutId) {
+        clearTimeout(copyResetTimeoutId);
+      }
+      copyResetTimeoutId = setTimeout(() => {
+        if (iconDefaultEl) iconDefaultEl.classList.remove('hidden');
+        if (iconSuccessEl) iconSuccessEl.classList.add('hidden');
+        if (labelEl) labelEl.textContent = 'Copy Report';
+      }, 2000);
+    }
+
+    function handleCopyReport(reportOverride = null, uiRefs = null) {
+      if (!reportOverride && !validateBeforeAction()) return;
+
+      const { to, subject, body } = reportOverride || buildReport();
+      const fullText = `To: ${to}\nSubject: ${subject}\n\n${body}`;
+      const refs = uiRefs || {
+        iconDefault: copyIconDefaultEl,
+        iconSuccess: copyIconSuccessEl,
+        label: copyBtnLabelEl
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(fullText).then(
+          () => {
+            showCopiedState(refs.iconDefault, refs.iconSuccess, refs.label);
+            showToast('Report copied to clipboard.', 'success');
+          },
+          () => {
+            const fallbackOk = copyText(fullText);
+            if (fallbackOk) {
+              showCopiedState(refs.iconDefault, refs.iconSuccess, refs.label);
+              showToast('Report copied to clipboard.', 'success');
+            } else {
+              showToast('Could not copy report. Please copy from preview.', 'error');
+            }
+          }
+        );
+        return;
+      }
+
+      const ok = copyText(fullText);
+      if (ok) {
+        showCopiedState(refs.iconDefault, refs.iconSuccess, refs.label);
+        showToast('Report copied to clipboard.', 'success');
+      } else {
+        showToast('Could not copy report. Please copy from preview.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // Offline Report Queue Management
+    // =========================================================================
+    function createQueueItemFromCurrentState(reportOverride = null) {
+      const report = reportOverride || buildReport();
+      const { yesCount, total, percentage } = getCompletionMetrics();
+      const isStaffingReport = Boolean(reportOverride);
+      const effectiveDc = isStaffingReport
+        ? (getActiveStaffingDc() || state.dc || '[Not Selected]')
+        : (state.dc || '[Not Selected]');
+      const effectiveHall = isStaffingReport
+        ? (getActiveStaffingDataHall() || state.dataHall || '[Not Selected]')
+        : (state.dataHall || '[Not Selected]');
+      const effectiveDevice = isStaffingReport
+        ? `${effectiveDc} - ${effectiveHall}`
+        : (state.deviceName || '').trim();
+
+      return {
         id: `q_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        autoTime: state.autoTime,
-        reportDate: state.reportDate || getTodayISO(),
-        dc: state.dc,
-        techName: state.techName,
-        installType: state.installType,
-        deviceName: (state.deviceName || '').trim(),
-        location: (state.location || '').trim(),
+        savedAt: new Date().toISOString(),
+        to: report.to,
+        subject: report.subject,
+        body: report.body,
+        dc: effectiveDc,
+        dataHall: effectiveHall,
+        cameraName: isStaffingReport ? '' : (state.cameraName || '').trim(),
+        techName: isStaffingReport ? 'Daily Staffing' : (state.techName || '[Not Selected]'),
+        installType: isStaffingReport ? 'Daily Staffing & Shift Report' : (state.installType || '[Not Selected]'),
+        deviceName: effectiveDevice,
         jobRef: (state.jobRef || '').trim(),
         phase: state.phase || '',
         hoursWorked: parseHours(state.hoursWorked),
         blocker: state.blocker || 'None - On Track',
-        completed: Boolean(state.completed),
-        to: resolveEmail(state.recipientEmail),
-        subject: report.subject,
-        body: report.body
+        completed: isStaffingReport ? true : Boolean(state.completed),
+        completionPercentage: isStaffingReport ? 100 : percentage,
+        yesCount: isStaffingReport ? 0 : yesCount,
+        totalQuestions: isStaffingReport ? 0 : total,
+        staffOnsite: String(state.staffOnsite || '').trim(),
+        plannedHours: String(state.plannedHours || '').trim(),
+        shiftsWorked: Array.isArray(state.shiftsWorked) ? [...state.shiftsWorked] : [],
+        plannedActivities: String(state.plannedActivities || '').trim()
       };
+    }
 
-      state.queue.unshift(record);
+    function handleQueueOfflineReport(reportOverride = null) {
+      if (!reportOverride && !validateBeforeAction()) return;
+
+      const item = createQueueItemFromCurrentState(reportOverride);
+      state.queue.unshift(item);
+      state.reconnectDismissed = false;
       saveQueue();
-
-      if (!silent) {
-        showToast(`Queued offline report for ${record.deviceName} (${record.dc}).`, 'success');
-      }
-      return record;
+      showToast('Saved report to Offline Report Queue.', 'success');
     }
 
-    let isOpeningProvider = false;
-    function handleOpenProvider(provider) {
-      if (isOpeningProvider) return;
-      if (!validateBeforeAction()) return;
-      const providerLabel = provider === 'gmail' ? 'Gmail' : 'Outlook';
-      isOpeningProvider = true;
-      setTimeout(() => {
-        isOpeningProvider = false;
-      }, 1200);
-
-      if (!isEffectivelyOnline()) {
-        const record = addReportToQueue(true);
-        resetFormForNextReport();
-        showToast(`Offline. Queued ${record.deviceName} and reset form for next report.`, 'info');
-        return;
-      }
-
-      refreshAutoTime(providerLabel, false, false);
-      const report = buildReport();
-      try {
-        openProviderEmail(provider, report.to, report.subject, report.body);
-        resetFormForNextReport();
-        const targetLabel = isMobileDevice() ? 'default email app' : `${providerLabel} in browser`;
-        showToast(`Opening ${targetLabel} for ${report.to}. Form reset for next report.`, 'success');
-      } catch (err) {
-        const record = addReportToQueue(true);
-        resetFormForNextReport();
-        showToast(`Could not open ${providerLabel}; queued ${record.deviceName} and reset form.`, 'info');
-      }
-    }
-
-    function handleCopyReport() {
-      if (!validateBeforeAction()) return;
-
-      refreshAutoTime('Copied', false, true);
-      const report = buildReport();
-      const fullPayload = `To: ${report.to}
-Subject: ${report.subject}
-
-${report.body}`;
-
-      if (copyText(fullPayload)) {
-        copyBtnLabelEl.textContent = 'Copied!';
-        copyIconDefaultEl.classList.add('hidden');
-        copyIconSuccessEl.classList.remove('hidden');
-        showToast('Report copied to clipboard.', 'success');
-
-        setTimeout(() => {
-          copyBtnLabelEl.textContent = 'Copy Report';
-          copyIconDefaultEl.classList.remove('hidden');
-          copyIconSuccessEl.classList.add('hidden');
-        }, 2000);
-      } else {
-        showToast('Could not copy report to clipboard.', 'error');
-      }
-    }
-
-    function handleQueueOfflineReport() {
-      if (!validateBeforeAction()) return;
-      const record = addReportToQueue(true);
-      resetFormForNextReport();
-      showToast(`Queued report for ${record.deviceName} (${record.dc}). Form reset for next report.`, 'success');
-    }
-
-    // =========================================================================
-    // PM Summary Roll-Up
-    // =========================================================================
-    function getFilteredQueue() {
-      return state.queue.filter((entry) => {
-        if (state.pmFilters.dc !== 'ALL' && entry.dc !== state.pmFilters.dc) return false;
-        if (state.pmFilters.tech !== 'ALL' && entry.techName !== state.pmFilters.tech) return false;
-        const isBlocked = entry.blocker && entry.blocker !== 'None - On Track';
-        if (state.pmFilters.status === 'COMPLETED' && !entry.completed) return false;
-        if (state.pmFilters.status === 'INCOMPLETE' && entry.completed) return false;
-        if (state.pmFilters.status === 'BLOCKED' && !isBlocked) return false;
-        return true;
-      });
-    }
-
-    function renderPmSummary() {
-      if (!pmSummaryTableBodyEl) return;
-      const filtered = getFilteredQueue();
-
-      const totalHours = filtered.reduce((acc, item) => acc + parseHours(item.hoursWorked), 0);
-      const completedCount = filtered.filter((item) => Boolean(item.completed)).length;
-      const blockedCount = filtered.filter((item) => item.blocker && item.blocker !== 'None - On Track').length;
-
-      if (pmKpiCountEl) pmKpiCountEl.textContent = String(filtered.length);
-      if (pmKpiCompletedEl) pmKpiCompletedEl.textContent = String(completedCount);
-      if (pmKpiHoursEl) pmKpiHoursEl.textContent = totalHours.toFixed(1);
-      if (pmKpiBlockersEl) pmKpiBlockersEl.textContent = String(blockedCount);
-
-      pmSummaryTableBodyEl.innerHTML = '';
-
-      if (filtered.length === 0) {
-        const tr = document.createElement('tr');
-        const td = document.createElement('td');
-        td.colSpan = 6;
-        td.className = 'px-4 py-6 text-center text-slate-500';
-        td.textContent = state.queue.length === 0
-          ? 'No queued reports yet. Queue reports in the Field Checklist tab to build a multi-day PM summary.'
-          : 'No queued reports match the active PM filters.';
-        tr.appendChild(td);
-        pmSummaryTableBodyEl.appendChild(tr);
-        return;
-      }
-
-      filtered.forEach((entry) => {
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50';
-
-        const dcTd = document.createElement('td');
-        dcTd.className = 'px-3.5 py-2.5 font-semibold text-slate-900 whitespace-nowrap';
-        dcTd.textContent = entry.dc || '-';
-
-        const devTd = document.createElement('td');
-        devTd.className = 'px-3.5 py-2.5 text-slate-800';
-        devTd.textContent = entry.jobRef
-          ? `${entry.deviceName || '-'} (${entry.jobRef})`
-          : (entry.deviceName || '-');
-
-        const phaseTd = document.createElement('td');
-        phaseTd.className = 'px-3.5 py-2.5 text-slate-600';
-        phaseTd.textContent = entry.phase || entry.installType || '-';
-
-        const techTd = document.createElement('td');
-        techTd.className = 'px-3.5 py-2.5 font-medium text-slate-800 whitespace-nowrap';
-        techTd.textContent = entry.techName || '-';
-
-        const hrsTd = document.createElement('td');
-        hrsTd.className = 'px-3.5 py-2.5 font-mono font-semibold text-slate-900 tabular-nums whitespace-nowrap';
-        hrsTd.textContent = parseHours(entry.hoursWorked).toFixed(2);
-
-        const blockerTd = document.createElement('td');
-        blockerTd.className = 'px-3.5 py-2.5 whitespace-nowrap';
-        const isBlocked = entry.blocker && entry.blocker !== 'None - On Track';
-        const badge = document.createElement('span');
-        badge.className = isBlocked
-          ? 'px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold'
-          : entry.completed
-          ? 'px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold'
-          : 'px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold';
-        badge.textContent = isBlocked ? entry.blocker : (entry.completed ? 'Completed' : 'In Progress');
-        blockerTd.appendChild(badge);
-
-        tr.appendChild(dcTd);
-        tr.appendChild(devTd);
-        tr.appendChild(phaseTd);
-        tr.appendChild(techTd);
-        tr.appendChild(hrsTd);
-        tr.appendChild(blockerTd);
-        pmSummaryTableBodyEl.appendChild(tr);
-      });
-    }
-
-    // =========================================================================
-    // Offline Report Queue Management (Copy, Download .txt, Open Email, Delete, Clear All)
-    // =========================================================================
-    function queueCopyItem(id) {
-      const entry = state.queue.find((item) => item.id === id);
-      if (!entry) return;
-
-      const toAddr = resolveEmail(entry.to) || '[Required]';
-      const text = `To: ${toAddr}
-Subject: ${entry.subject}
-
-${entry.body}`;
-      if (copyText(text)) {
-        showToast(`Copied queued report (${entry.deviceName}).`, 'success');
-      } else {
-        showToast('Failed to copy queued report.', 'error');
-      }
-    }
-
-    function queueOpenEmailItem(id, provider = 'gmail') {
-      const entry = state.queue.find((item) => item.id === id);
-      if (!entry) return;
-
-      if (!isValidEmail(entry.to)) {
-        showToast('Queued report is missing a valid recipient email address.', 'error');
-        return;
-      }
-
-      if (!isEffectivelyOnline()) {
-        showToast('Offline. Reconnect to open email.', 'error');
-        return;
-      }
-
-      const providerLabel = provider === 'outlook' ? 'Outlook' : 'Gmail';
-      openProviderEmail(provider, entry.to, entry.subject, entry.body);
-      const modeLabel = isMobileDevice() ? 'default email app' : providerLabel;
-      showToast(`Opening ${modeLabel} for ${entry.deviceName}...`, 'success');
-    }
-
-    function queueDeleteItem(id) {
+    function removeQueueItem(id) {
       state.queue = state.queue.filter((item) => item.id !== id);
       saveQueue();
-      showToast('Deleted report from Offline Report Queue.', 'info');
+      showToast('Removed report from queue.', 'info');
     }
 
-    function handleDownloadQueueTxt() {
-      if (state.queue.length === 0) return;
+    function openQueuedItemEmail(id, client = 'gmail') {
+      const item = state.queue.find((q) => q.id === id);
+      if (!item) return;
 
-      const content = state.queue
-        .map((entry, idx) => {
-          return [
-            '====================================================================',
-            `REPORT #${idx + 1} | Auto Time: ${entry.autoTime}`,
-            `To:      ${resolveEmail(entry.to) || '[Required]'}`,
-            `Subject: ${entry.subject}`,
-            '====================================================================',
-            entry.body,
-            ''
-          ].join('\n');
-        })
-        .join('\n');
-
-      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `Lead_Tech_Offline_Queue_${getTodayISO()}.txt`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-      showToast(`Downloaded ${state.queue.length} queued report(s) as .txt.`, 'success');
+      if (client === 'outlook') {
+        openOutlookCompose({ to: item.to, subject: item.subject, body: item.body });
+      } else {
+        openGmailCompose({ to: item.to, subject: item.subject, body: item.body });
+      }
     }
 
-    function handleClearAllQueue() {
+    function clearAllQueueItems() {
       if (state.queue.length === 0) return;
       state.queue = [];
       saveQueue();
-      showToast('Cleared all reports from Offline Report Queue.', 'info');
+      showToast('Cleared all queued reports.', 'info');
+    }
+
+    function downloadQueueAsTxt() {
+      if (state.queue.length === 0) return;
+
+      const sections = state.queue.map((item, idx) => {
+        return [
+          `QUEUE ITEM #${idx + 1}`,
+          `Saved At: ${item.savedAt}`,
+          `To: ${item.to}`,
+          `Subject: ${item.subject}`,
+          '',
+          item.body
+        ].join('\n');
+      });
+
+      const content = sections.join('\n\n==================================================\n\n');
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `lead-tech-queued-reports-${getTodayISO()}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded queued reports (.txt).', 'success');
     }
 
     function renderQueue() {
       const count = state.queue.length;
-      if (headerQueueCountEl) headerQueueCountEl.textContent = String(count);
-      if (queueSectionBadgeCountEl) queueSectionBadgeCountEl.textContent = String(count);
+      headerQueueCountEl.textContent = String(count);
+      queueSectionBadgeCountEl.textContent = String(count);
 
-      if (downloadQueueTxtBtnEl) downloadQueueTxtBtnEl.disabled = count === 0;
-      if (clearAllQueueBtnEl) clearAllQueueBtnEl.disabled = count === 0;
+      downloadQueueTxtBtnEl.disabled = count === 0;
+      clearAllQueueBtnEl.disabled = count === 0;
 
       if (count === 0) {
-        if (offlineQueueEmptyEl) offlineQueueEmptyEl.classList.remove('hidden');
-        if (offlineQueueListEl) {
-          offlineQueueListEl.classList.add('hidden');
-          offlineQueueListEl.innerHTML = '';
-        }
+        offlineQueueEmptyEl.classList.remove('hidden');
+        offlineQueueListEl.classList.add('hidden');
+        offlineQueueListEl.innerHTML = '';
         return;
       }
 
-      if (offlineQueueEmptyEl) offlineQueueEmptyEl.classList.add('hidden');
-      if (offlineQueueListEl) {
-        offlineQueueListEl.classList.remove('hidden');
-        offlineQueueListEl.innerHTML = '';
-      }
+      offlineQueueEmptyEl.classList.add('hidden');
+      offlineQueueListEl.classList.remove('hidden');
+      offlineQueueListEl.innerHTML = '';
 
-      state.queue.forEach((entry) => {
+      state.queue.forEach((item) => {
         const card = document.createElement('div');
-        card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3.5';
+        card.className = 'rounded-xl border border-slate-200 bg-slate-50/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
 
         const meta = document.createElement('div');
         meta.className = 'space-y-1 min-w-0';
@@ -4130,69 +4347,51 @@ ${entry.body}`;
         const topRow = document.createElement('div');
         topRow.className = 'flex flex-wrap items-center gap-2';
 
-        const deviceTitle = document.createElement('span');
-        deviceTitle.className = 'text-sm font-bold text-slate-900';
-        deviceTitle.textContent = entry.deviceName || '(Unnamed Device)';
-
-        const dcBadge = document.createElement('span');
-        dcBadge.className = 'px-2 py-0.5 rounded-md bg-slate-900 text-emerald-300 text-xs font-bold';
-        dcBadge.textContent = entry.dc || 'DC';
-
-        const branchBadge = document.createElement('span');
-        branchBadge.className = 'px-2 py-0.5 rounded-md bg-white text-slate-700 border border-slate-200 text-xs font-semibold';
-        branchBadge.textContent = entry.installType || 'Checklist';
-
         const statusBadge = document.createElement('span');
-        statusBadge.className = entry.completed
-          ? 'px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold'
-          : 'px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold';
-        statusBadge.textContent = entry.completed ? 'Completed' : 'Not Completed';
+        if (item.completed) {
+          statusBadge.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+          statusBadge.textContent = 'Completed';
+        } else {
+          statusBadge.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-200';
+          statusBadge.textContent = 'Not Completed';
+        }
 
-        topRow.appendChild(deviceTitle);
-        topRow.appendChild(dcBadge);
-        topRow.appendChild(branchBadge);
+        const title = document.createElement('span');
+        title.className = 'text-sm font-bold text-slate-900 truncate';
+        title.textContent = `${item.dc || 'DC'} • ${item.dataHall ? `${item.dataHall} • ` : ''}${item.installType || 'Type'} • ${item.deviceName || item.cameraName || 'Device'}`;
+
         topRow.appendChild(statusBadge);
+        topRow.appendChild(title);
 
-        const subRow = document.createElement('div');
-        subRow.className = 'text-xs text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1';
-        const displayTo = resolveEmail(entry.to) || '[Required]';
-        subRow.innerHTML = `
-          <span>Tech: <strong class="text-slate-800">${entry.techName || '-'}</strong></span>
-          <span>To: <strong class="text-slate-800">${displayTo}</strong></span>
-          <span class="font-mono text-[11px] text-slate-500">${entry.autoTime || ''}</span>
-        `;
+        const details = document.createElement('div');
+        details.className = 'text-xs text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums';
+        const savedLabel = item.savedAt ? new Date(item.savedAt).toLocaleString() : '';
+        details.textContent = `Tech: ${item.techName || '-'} • Score: ${item.completionPercentage ?? 0}% • Saved: ${savedLabel}`;
 
         meta.appendChild(topRow);
-        meta.appendChild(subRow);
+        meta.appendChild(details);
 
         const actions = document.createElement('div');
-        actions.className = 'flex flex-wrap items-center gap-2 shrink-0';
-
-        const copyBtn = document.createElement('button');
-        copyBtn.type = 'button';
-        copyBtn.textContent = 'Copy';
-        copyBtn.className = 'px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer';
-        copyBtn.addEventListener('click', () => queueCopyItem(entry.id));
+        actions.className = 'flex flex-wrap items-center gap-2 shrink-0 self-end sm:self-center';
 
         const gmailBtn = document.createElement('button');
         gmailBtn.type = 'button';
-        gmailBtn.textContent = 'Open Gmail';
-        gmailBtn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer';
-        gmailBtn.addEventListener('click', () => queueOpenEmailItem(entry.id, 'gmail'));
+        gmailBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer';
+        gmailBtn.textContent = 'Gmail';
+        gmailBtn.addEventListener('click', () => openQueuedItemEmail(item.id, 'gmail'));
 
         const outlookBtn = document.createElement('button');
         outlookBtn.type = 'button';
-        outlookBtn.textContent = 'Open Outlook';
-        outlookBtn.className = 'px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold transition cursor-pointer';
-        outlookBtn.addEventListener('click', () => queueOpenEmailItem(entry.id, 'outlook'));
+        outlookBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-700 hover:bg-sky-800 text-white transition cursor-pointer';
+        outlookBtn.textContent = 'Outlook';
+        outlookBtn.addEventListener('click', () => openQueuedItemEmail(item.id, 'outlook'));
 
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
+        delBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-rose-50 text-rose-700 border border-slate-300 hover:border-rose-200 transition cursor-pointer';
         delBtn.textContent = 'Delete';
-        delBtn.className = 'px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer';
-        delBtn.addEventListener('click', () => queueDeleteItem(entry.id));
+        delBtn.addEventListener('click', () => removeQueueItem(item.id));
 
-        actions.appendChild(copyBtn);
         actions.appendChild(gmailBtn);
         actions.appendChild(outlookBtn);
         actions.appendChild(delBtn);
@@ -4204,101 +4403,220 @@ ${entry.body}`;
     }
 
     // =========================================================================
+    // PM Summary Roll-Up (Multi-Day / Queued Reports)
+    // =========================================================================
+    function getFilteredQueueForPm() {
+      return state.queue.filter((item) => {
+        if (state.pmFilters.dc !== 'ALL' && (item.dc || '') !== state.pmFilters.dc) {
+          return false;
+        }
+        if (state.pmFilters.tech !== 'ALL' && (item.techName || '') !== state.pmFilters.tech) {
+          return false;
+        }
+        if (state.pmFilters.status === 'COMPLETED' && !item.completed) {
+          return false;
+        }
+        if (state.pmFilters.status === 'INCOMPLETE' && item.completed) {
+          return false;
+        }
+        if (state.pmFilters.status === 'BLOCKED') {
+          const b = item.blocker || 'None - On Track';
+          if (b === 'None - On Track') return false;
+        }
+        return true;
+      });
+    }
+
+    function renderPmSummary() {
+      if (!pmUnlocked) {
+        syncPmLockUI(false);
+        return;
+      }
+
+      const rows = getFilteredQueueForPm();
+      const totalReports = rows.length;
+      const completedCount = rows.filter((r) => Boolean(r.completed)).length;
+      const totalHours = rows.reduce((sum, r) => sum + parseHours(r.hoursWorked), 0);
+      const blockerCount = rows.filter((r) => {
+        const b = r.blocker || 'None - On Track';
+        return b !== 'None - On Track';
+      }).length;
+
+      pmKpiCountEl.textContent = String(totalReports);
+      pmKpiCompletedEl.textContent = String(completedCount);
+      pmKpiHoursEl.textContent = totalHours.toFixed(1);
+      pmKpiBlockersEl.textContent = String(blockerCount);
+
+      pmSummaryTableBodyEl.innerHTML = '';
+
+      if (rows.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 6;
+        td.className = 'px-4 py-6 text-center text-slate-500';
+        td.textContent = state.queue.length === 0
+          ? 'No queued reports yet. Queue reports in the Field Checklist tab to see multi-day roll-ups.'
+          : 'No queued reports match the selected PM filters.';
+        tr.appendChild(td);
+        pmSummaryTableBodyEl.appendChild(tr);
+        return;
+      }
+
+      rows.forEach((item) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+
+        const tdDc = document.createElement('td');
+        tdDc.className = 'px-3.5 py-2.5 font-semibold text-slate-900 whitespace-nowrap';
+        tdDc.textContent = item.dc || '-';
+
+        const tdTarget = document.createElement('td');
+        tdTarget.className = 'px-3.5 py-2.5 text-slate-800';
+        const targetLabel = item.deviceName || item.cameraName || '-';
+        tdTarget.textContent = item.jobRef ? `${targetLabel} (${item.jobRef})` : targetLabel;
+
+        const tdPhase = document.createElement('td');
+        tdPhase.className = 'px-3.5 py-2.5 text-slate-700 whitespace-nowrap';
+        tdPhase.textContent = item.phase || item.installType || '-';
+
+        const tdTech = document.createElement('td');
+        tdTech.className = 'px-3.5 py-2.5 text-slate-700 whitespace-nowrap';
+        tdTech.textContent = item.techName || '-';
+
+        const tdHours = document.createElement('td');
+        tdHours.className = 'px-3.5 py-2.5 font-semibold text-slate-900 tabular-nums whitespace-nowrap';
+        tdHours.textContent = parseHours(item.hoursWorked).toFixed(2);
+
+        const tdStatus = document.createElement('td');
+        tdStatus.className = 'px-3.5 py-2.5 text-xs';
+        const blockerText = item.blocker || 'None - On Track';
+        const statusPrefix = item.completed ? 'Completed' : 'Not Completed';
+        tdStatus.textContent = `${statusPrefix} • ${blockerText}`;
+
+        tr.appendChild(tdDc);
+        tr.appendChild(tdTarget);
+        tr.appendChild(tdPhase);
+        tr.appendChild(tdTech);
+        tr.appendChild(tdHours);
+        tr.appendChild(tdStatus);
+
+        pmSummaryTableBodyEl.appendChild(tr);
+      });
+    }
+
+    // =========================================================================
     // Event Listeners
     // =========================================================================
     function bindEvents() {
-      if (tabFieldFormBtnEl) {
-        tabFieldFormBtnEl.addEventListener('click', () => setActiveView('field'));
-      }
-      if (tabPmSummaryBtnEl) {
-        tabPmSummaryBtnEl.addEventListener('click', () => setActiveView('pm'));
-      }
+      tabFieldFormBtnEl.addEventListener('click', () => setActiveView('field'));
+      tabPmSummaryBtnEl.addEventListener('click', () => setActiveView('pm'));
       if (tabStaffingShiftBtnEl) {
         tabStaffingShiftBtnEl.addEventListener('click', () => setActiveView('staffing'));
       }
       if (pmUnlockFormEl) {
         pmUnlockFormEl.addEventListener('submit', handlePmUnlockSubmit);
       }
-      if (pmPasswordInputEl) {
-        pmPasswordInputEl.addEventListener('input', () => {
-          if (pmPasswordErrorEl) pmPasswordErrorEl.classList.add('hidden');
-          pmPasswordInputEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
-        });
-      }
       if (lockPmSummaryBtnEl) {
         lockPmSummaryBtnEl.addEventListener('click', lockPmSummary);
       }
 
-      if (headerQueueBadgeBtnEl) {
-        headerQueueBadgeBtnEl.addEventListener('click', () => {
+      headerQueueBadgeBtnEl.addEventListener('click', () => {
+        if (state.activeView !== 'field') {
           setActiveView('field');
-          if (offlineQueueSectionEl && typeof offlineQueueSectionEl.scrollIntoView === 'function') {
-            offlineQueueSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      }
+        }
+        offlineQueueSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
 
-      if (bannerOpenEmailBtnEl) {
-        bannerOpenEmailBtnEl.addEventListener('click', () => {
-          if (state.queue.length === 0) return;
-          const latest = state.queue[0];
-          openProviderEmail('gmail', latest.to, latest.subject, latest.body);
-          showToast(`Opening email for ${latest.deviceName}...`, 'success');
-        });
-      }
-      if (dismissReconnectBtnEl) {
-        dismissReconnectBtnEl.addEventListener('click', () => {
-          state.reconnectDismissed = true;
-          syncReconnectBanner();
-        });
-      }
+      bannerOpenEmailBtnEl.addEventListener('click', () => {
+        if (state.queue.length > 0) {
+          openQueuedItemEmail(state.queue[0].id, 'gmail');
+        } else {
+          openGmailCompose();
+        }
+      });
 
-      if (refreshTimestampBtnEl) {
-        refreshTimestampBtnEl.addEventListener('click', () => {
-          refreshAutoTime('Manual Refresh', true, true);
-        });
-      }
-      if (reportDateEl) {
-        reportDateEl.addEventListener('change', (e) => {
-          state.reportDate = e.target.value || getTodayISO();
-          saveDraft();
-          updateReportPreview();
-        });
-      }
+      dismissReconnectBtnEl.addEventListener('click', () => {
+        state.reconnectDismissed = true;
+        syncReconnectBanner();
+      });
 
-      if (dcSelectEl) {
-        dcSelectEl.addEventListener('change', (e) => {
-          state.dc = e.target.value;
-          populateDataHallsForDc(state.dc, false);
-          loadSavedStaffingForCurrentSelection();
-          syncValidationFeedback(state.showValidationErrors);
-          saveDraft();
-          updateReportPreview();
-        });
-      }
+      recipientEmailEl.addEventListener('input', (e) => {
+        state.recipientEmail = DEFAULT_RECIPIENT_EMAIL;
+        recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
+
+      recipientEmailEl.addEventListener('blur', () => {
+        state.recipientEmail = DEFAULT_RECIPIENT_EMAIL;
+        recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
+
+      refreshTimestampBtnEl.addEventListener('click', () => {
+        refreshAutoTime('Manual Refresh', true, true);
+      });
+
+      reportDateEl.addEventListener('change', (e) => {
+        state.reportDate = e.target.value || getTodayISO();
+        reportDateEl.value = state.reportDate;
+        saveDraft();
+        updateReportPreview();
+      });
+
+      dcSelectEl.addEventListener('change', (e) => {
+        state.dc = e.target.value;
+        state.deviceName = '';
+        if (deviceNameInputEl) deviceNameInputEl.value = '';
+        populateDataHallsForDc(state.dc, false);
+        populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
 
       if (dataHallSelectEl) {
         dataHallSelectEl.addEventListener('change', (e) => {
           state.dataHall = e.target.value;
+          state.deviceName = '';
+          if (deviceNameInputEl) deviceNameInputEl.value = '';
           populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
           populateCameraNames(state.dc, state.dataHall, false);
-          loadSavedStaffingForCurrentSelection();
           syncValidationFeedback(state.showValidationErrors);
           saveDraft();
+          updateReportPreview();
+        });
+      }
+
+      if (staffingDcSelectEl) {
+        staffingDcSelectEl.addEventListener('change', (e) => {
+          state.staffingDc = e.target.value;
+          populateStaffingDataHallsForDc(state.staffingDc, false);
+          clearCurrentStaffingInputs();
+          syncStaffingTargetBadge();
+          updateReportPreview();
+        });
+      }
+
+      if (staffingDataHallSelectEl) {
+        staffingDataHallSelectEl.addEventListener('change', (e) => {
+          state.staffingDataHall = e.target.value;
+          clearCurrentStaffingInputs();
+          loadSavedStaffingForCurrentSelection();
+          syncStaffingTargetBadge();
           updateReportPreview();
         });
       }
 
       if (pickerDoorSelectEl) {
-        pickerDoorSelectEl.addEventListener('change', () => {
-          applyPickedDoor();
-        });
+        pickerDoorSelectEl.addEventListener('change', applyPickedDoor);
       }
 
       if (clearDoorPickerBtnEl) {
-        clearDoorPickerBtnEl.addEventListener('click', () => {
-          clearDoorPicker();
-        });
+        clearDoorPickerBtnEl.addEventListener('click', clearDoorPicker);
       }
 
       if (cameraNameSelectEl) {
@@ -4306,14 +4624,15 @@ ${entry.body}`;
           if (!isCameraMode()) return;
           const val = e.target.value;
           if (val === MANUAL_ENTRY_OPTION_VALUE) {
-            state.cameraName = '';
-            if (cameraNameInputEl) {
-              cameraNameInputEl.value = '';
-              cameraNameInputEl.focus();
-            }
-          } else {
-            state.cameraName = val;
-            if (cameraNameInputEl) cameraNameInputEl.value = val;
+            if (cameraNameInputEl) cameraNameInputEl.focus();
+            syncValidationFeedback(state.showValidationErrors);
+            saveDraft();
+            updateReportPreview();
+            return;
+          }
+          state.cameraName = val;
+          if (cameraNameInputEl) {
+            cameraNameInputEl.value = val;
           }
           syncValidationFeedback(state.showValidationErrors);
           saveDraft();
@@ -4325,10 +4644,11 @@ ${entry.body}`;
         cameraNameInputEl.addEventListener('input', (e) => {
           if (!isCameraMode()) return;
           state.cameraName = e.target.value;
-          const dcMap = DC_HALL_CAMERA_CATALOG[state.dc] || {};
-          const hallCams = state.dataHall ? (dcMap[state.dataHall] || []) : [];
-          if (cameraNameSelectEl && !hallCams.includes(state.cameraName)) {
-            cameraNameSelectEl.value = state.cameraName ? MANUAL_ENTRY_OPTION_VALUE : '';
+          if (cameraNameSelectEl && cameraNameSelectEl.value !== MANUAL_ENTRY_OPTION_VALUE) {
+            const opts = Array.from(cameraNameSelectEl.options).map((o) => o.value);
+            if (!opts.includes(state.cameraName)) {
+              cameraNameSelectEl.value = '';
+            }
           }
           syncValidationFeedback(state.showValidationErrors);
           saveDraft();
@@ -4337,30 +4657,25 @@ ${entry.body}`;
       }
 
       function syncTechNameFromControls() {
-        if (!techSelectEl) return;
-        if (techSelectEl.value === MANUAL_ENTRY_OPTION_VALUE) {
+        const selected = techSelectEl ? techSelectEl.value : '';
+        if (selected === MANUAL_ENTRY_OPTION_VALUE) {
           if (techManualInputEl) techManualInputEl.classList.remove('hidden');
-          state.techName = techManualInputEl ? techManualInputEl.value.trim() : '';
+          state.techName = techManualInputEl ? techManualInputEl.value : '';
         } else {
-          if (techManualInputEl) {
-            techManualInputEl.classList.add('hidden');
-            techManualInputEl.value = '';
-          }
-          state.techName = techSelectEl.value;
+          if (techManualInputEl) techManualInputEl.classList.add('hidden');
+          state.techName = selected || '';
         }
       }
 
-      if (techSelectEl) {
-        techSelectEl.addEventListener('change', () => {
-          syncTechNameFromControls();
-          if (techSelectEl.value === MANUAL_ENTRY_OPTION_VALUE && techManualInputEl) {
-            techManualInputEl.focus();
-          }
-          syncValidationFeedback(state.showValidationErrors);
-          saveDraft();
-          updateReportPreview();
-        });
-      }
+      techSelectEl.addEventListener('change', () => {
+        syncTechNameFromControls();
+        if (techSelectEl.value === MANUAL_ENTRY_OPTION_VALUE && techManualInputEl) {
+          techManualInputEl.focus();
+        }
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
 
       if (techManualInputEl) {
         techManualInputEl.addEventListener('input', () => {
@@ -4371,69 +4686,63 @@ ${entry.body}`;
         });
       }
 
-      if (installTypeSelectEl) {
-        installTypeSelectEl.addEventListener('change', (e) => {
-          state.installType = e.target.value;
-          state.answers = {};
-          syncAutoCompletedState();
-          populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
-          syncRequirementIndicators();
-          renderQuestions();
-          syncValidationFeedback(state.showValidationErrors);
-          saveDraft();
-          updateCompletionAndPreview();
-        });
-      }
+      installTypeSelectEl.addEventListener('change', (e) => {
+        state.installType = e.target.value;
+        syncRequirementIndicators();
+        populateDoorsForSelection(state.dc, state.dataHall, state.installType, true);
+        if (!isCameraMode()) {
+          resetCameraNames();
+        } else {
+          populateCameraNames(state.dc, state.dataHall, true);
+        }
+        syncAutoCompletedState();
+        saveDraft();
+        renderQuestions();
+        syncValidationFeedback(state.showValidationErrors);
+        updateCompletionAndPreview();
+      });
 
-      if (deviceNameInputEl) {
-        deviceNameInputEl.addEventListener('input', (e) => {
-          if (!isDoorActiveType()) return;
-          state.deviceName = e.target.value;
-          syncValidationFeedback(state.showValidationErrors);
-          saveDraft();
-          updateReportPreview();
-        });
-      }
+      deviceNameInputEl.addEventListener('input', (e) => {
+        if (!isDoorActiveType()) {
+          e.target.value = '';
+          state.deviceName = '';
+          return;
+        }
+        state.deviceName = e.target.value;
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
 
-      if (jobRefInputEl) {
-        jobRefInputEl.addEventListener('change', (e) => {
-          state.jobRef = e.target.value;
-          saveDraft();
-          updateReportPreview();
-        });
-      }
+      jobRefInputEl.addEventListener('change', (e) => {
+        state.jobRef = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
 
-      if (phaseSelectEl) {
-        phaseSelectEl.addEventListener('change', (e) => {
-          state.phase = e.target.value;
-          saveDraft();
-          updateReportPreview();
-        });
-      }
+      phaseSelectEl.addEventListener('change', (e) => {
+        state.phase = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
 
-      if (hoursWorkedInputEl) {
-        hoursWorkedInputEl.addEventListener('input', (e) => {
-          state.hoursWorked = e.target.value;
-          saveDraft();
-          updateReportPreview();
-        });
-      }
+      hoursWorkedInputEl.addEventListener('input', (e) => {
+        state.hoursWorked = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
 
-      if (blockerSelectEl) {
-        blockerSelectEl.addEventListener('change', (e) => {
-          state.blocker = e.target.value;
-          saveDraft();
-          updateReportPreview();
-        });
-      }
+      blockerSelectEl.addEventListener('change', (e) => {
+        state.blocker = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
 
-      if (notesInputEl) {
-        notesInputEl.addEventListener('input', (e) => {
-          state.notes = e.target.value;
-          saveDraft();
-          updateReportPreview();
-        });
-      }
+      notesInputEl.addEventListener('input', (e) => {
+        state.notes = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
 
       if (staffOnsiteInputEl) {
         staffOnsiteInputEl.addEventListener('input', (e) => {
@@ -4455,7 +4764,9 @@ ${entry.body}`;
           if (!btn) return;
           const shiftName = btn.getAttribute('data-shift');
           if (!shiftName) return;
-          if (!Array.isArray(state.shiftsWorked)) state.shiftsWorked = [];
+          if (!Array.isArray(state.shiftsWorked)) {
+            state.shiftsWorked = [];
+          }
           const idx = state.shiftsWorked.indexOf(shiftName);
           if (idx >= 0) {
             state.shiftsWorked.splice(idx, 1);
@@ -4483,48 +4794,53 @@ ${entry.body}`;
           state.hallStaffingPlans = [];
           saveHallStaffingPlansStorage();
           updateReportPreview();
-          showToast('Cleared all saved DC & Data Hall staffing plans.', 'info');
+          showToast('Cleared saved DC & Data Hall staffing plans.', 'info');
         });
       }
 
-      if (openGmailBtnEl) {
-        openGmailBtnEl.addEventListener('click', () => handleOpenProvider('gmail'));
+      openGmailBtnEl.addEventListener('click', () => openGmailCompose());
+      openOutlookBtnEl.addEventListener('click', () => openOutlookCompose());
+      copyReportBtnEl.addEventListener('click', () => handleCopyReport());
+      queueOfflineReportBtnEl.addEventListener('click', () => handleQueueOfflineReport());
+
+      if (staffingOpenGmailBtnEl) {
+        staffingOpenGmailBtnEl.addEventListener('click', () => openGmailCompose(buildStaffingShiftReport()));
       }
-      if (openOutlookBtnEl) {
-        openOutlookBtnEl.addEventListener('click', () => handleOpenProvider('outlook'));
+      if (staffingOpenOutlookBtnEl) {
+        staffingOpenOutlookBtnEl.addEventListener('click', () => openOutlookCompose(buildStaffingShiftReport()));
       }
-      if (copyReportBtnEl) {
-        copyReportBtnEl.addEventListener('click', handleCopyReport);
+      if (staffingCopyReportBtnEl) {
+        staffingCopyReportBtnEl.addEventListener('click', () =>
+          handleCopyReport(buildStaffingShiftReport(), {
+            iconDefault: staffingCopyIconDefaultEl,
+            iconSuccess: staffingCopyIconSuccessEl,
+            label: staffingCopyBtnLabelEl
+          })
+        );
       }
-      if (queueOfflineReportBtnEl) {
-        queueOfflineReportBtnEl.addEventListener('click', handleQueueOfflineReport);
+      if (staffingQueueOfflineReportBtnEl) {
+        staffingQueueOfflineReportBtnEl.addEventListener('click', () =>
+          handleQueueOfflineReport(buildStaffingShiftReport())
+        );
       }
 
-      if (pmFilterDcEl) {
-        pmFilterDcEl.addEventListener('change', (e) => {
-          state.pmFilters.dc = e.target.value;
-          renderPmSummary();
-        });
-      }
-      if (pmFilterTechEl) {
-        pmFilterTechEl.addEventListener('change', (e) => {
-          state.pmFilters.tech = e.target.value;
-          renderPmSummary();
-        });
-      }
-      if (pmFilterStatusEl) {
-        pmFilterStatusEl.addEventListener('change', (e) => {
-          state.pmFilters.status = e.target.value;
-          renderPmSummary();
-        });
-      }
+      downloadQueueTxtBtnEl.addEventListener('click', downloadQueueAsTxt);
+      clearAllQueueBtnEl.addEventListener('click', clearAllQueueItems);
 
-      if (downloadQueueTxtBtnEl) {
-        downloadQueueTxtBtnEl.addEventListener('click', handleDownloadQueueTxt);
-      }
-      if (clearAllQueueBtnEl) {
-        clearAllQueueBtnEl.addEventListener('click', handleClearAllQueue);
-      }
+      pmFilterDcEl.addEventListener('change', (e) => {
+        state.pmFilters.dc = e.target.value;
+        renderPmSummary();
+      });
+
+      pmFilterTechEl.addEventListener('change', (e) => {
+        state.pmFilters.tech = e.target.value;
+        renderPmSummary();
+      });
+
+      pmFilterStatusEl.addEventListener('change', (e) => {
+        state.pmFilters.status = e.target.value;
+        renderPmSummary();
+      });
 
       window.addEventListener('online', () => handleConnectivityChange(true));
       window.addEventListener('offline', () => handleConnectivityChange(false));
@@ -4534,24 +4850,26 @@ ${entry.body}`;
     // Initialization
     // =========================================================================
     function init() {
-      const todayISO = getTodayISO();
-      state.reportDate = todayISO;
-      if (reportDateEl) reportDateEl.value = todayISO;
+      state.reportDate = getTodayISO();
+      reportDateEl.value = state.reportDate;
 
-      loadHallStaffingPlans();
       loadDraft();
       loadQueue();
-      refreshAutoTime('Initial Load', false, false);
+      loadHallStaffingPlans();
+      syncShiftPillsUI();
+      renderSavedHallStaffingList();
+      refreshAutoTime('Page Load', false, false);
       startLiveClock();
-      syncRequirementIndicators();
+
       renderQuestions();
+      syncRequirementIndicators();
+      syncValidationFeedback(false);
+      updateCompletionAndPreview();
       renderQueue();
       renderPmSummary();
-      syncPmLockUI(false);
       syncConnectivityUI(false);
-      updateCompletionAndPreview();
-      bindEvents();
       setActiveView('staffing');
+      bindEvents();
     }
 
     init();
