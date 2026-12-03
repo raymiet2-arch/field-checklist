@@ -1000,6 +1000,7 @@
     const STORAGE_KEY_DRAFT = 'lead_tech_checklist_draft_v2';
     const STORAGE_KEY_QUEUE = 'lead_tech_checklist_queue_v2';
     const STORAGE_KEY_HALL_STAFFING = 'lead_tech_hall_staffing_v1';
+    const MANUAL_ENTRY_OPTION_VALUE = '__MANUAL_ENTRY__';
 
     // =========================================================================
     // Checklist Questions
@@ -1879,34 +1880,36 @@
         return;
       }
 
-      if (doors.length === 0) {
-        pickerDoorSelectEl.disabled = true;
-        pickerDoorSelectEl.innerHTML = '<option value="">No preset devices (type Device Name)</option>';
-        if (pickerStatusTextEl) {
-          pickerStatusTextEl.textContent = `No preset device list for ${selectedDc} / ${selectedHall} / ${selectedInstallType}. Enter Device Name directly.`;
-        }
-        return;
-      }
-
       pickerDoorSelectEl.disabled = !isDoorActiveType();
       const placeholder = document.createElement('option');
       placeholder.value = '';
-      placeholder.textContent = `Select Device / Door (${doors.length})...`;
+      placeholder.textContent = doors.length > 0
+        ? `Select Device / Door (${doors.length})...`
+        : 'Select Door or Manual Entry...';
       pickerDoorSelectEl.appendChild(placeholder);
 
       doors.forEach((item, idx) => {
         const opt = document.createElement('option');
         opt.value = String(idx);
-        opt.textContent = `${item.door} (${item.tag})`;
+        opt.textContent = item.tag ? `${item.door} (${item.tag})` : item.door;
         pickerDoorSelectEl.appendChild(opt);
       });
 
-      if (prevDoorIdx !== '' && doors[Number(prevDoorIdx)]) {
+      const manualOpt = document.createElement('option');
+      manualOpt.value = MANUAL_ENTRY_OPTION_VALUE;
+      manualOpt.textContent = 'Manual Entry (Type Door Name)';
+      pickerDoorSelectEl.appendChild(manualOpt);
+
+      if (prevDoorIdx === MANUAL_ENTRY_OPTION_VALUE) {
+        pickerDoorSelectEl.value = MANUAL_ENTRY_OPTION_VALUE;
+      } else if (prevDoorIdx !== '' && doors[Number(prevDoorIdx)]) {
         pickerDoorSelectEl.value = prevDoorIdx;
       }
 
       if (pickerStatusTextEl) {
-        pickerStatusTextEl.textContent = `Select a Door Name for ${selectedDc} - ${selectedHall} (${selectedInstallType}).`;
+        pickerStatusTextEl.textContent = doors.length > 0
+          ? `Select a Door Name for ${selectedDc} - ${selectedHall} (${selectedInstallType}), or choose Manual Entry.`
+          : `No preset door list for ${selectedDc} / ${selectedHall}. Choose Manual Entry or type Door Name directly.`;
       }
     }
 
@@ -1915,6 +1918,20 @@
       const dc = state.dc || (dcSelectEl ? dcSelectEl.value : '');
       const hall = state.dataHall || (dataHallSelectEl ? dataHallSelectEl.value : '');
       const doorIdxRaw = pickerDoorSelectEl ? pickerDoorSelectEl.value : '';
+
+      if (doorIdxRaw === MANUAL_ENTRY_OPTION_VALUE) {
+        if (deviceNameInputEl) {
+          deviceNameInputEl.focus();
+        }
+        if (pickerStatusTextEl) {
+          pickerStatusTextEl.textContent = `Manual Entry selected for ${dc || 'DC'} - ${hall || 'Data Hall'}. Type the Door Name in the field on the right.`;
+        }
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+        return;
+      }
+
       const doors = (DC_HALL_DOOR_CATALOG[dc] && DC_HALL_DOOR_CATALOG[dc][hall]) || [];
       const chosen = doorIdxRaw !== '' ? doors[Number(doorIdxRaw)] : null;
       if (!chosen) return;
@@ -1929,7 +1946,7 @@
       }
 
       if (pickerStatusTextEl) {
-        pickerStatusTextEl.textContent = `Selected ${chosen.door} (Tag: ${chosen.tag}) in ${dc} - ${hall}.`;
+        pickerStatusTextEl.textContent = `Selected ${chosen.door}${chosen.tag ? ` (Tag: ${chosen.tag})` : ''} in ${dc} - ${hall}.`;
       }
 
       syncValidationFeedback(state.showValidationErrors);
@@ -2500,20 +2517,12 @@
         return;
       }
 
-      if (hallCams.length === 0) {
-        cameraNameSelectEl.disabled = true;
-        cameraNameSelectEl.innerHTML = '<option value="">No preset cameras for this Data Hall (type below)</option>';
-        if (!keepCurrent) {
-          state.cameraName = '';
-          if (cameraNameInputEl) cameraNameInputEl.value = '';
-        }
-        return;
-      }
-
       cameraNameSelectEl.disabled = !isCameraMode();
       const placeholder = document.createElement('option');
       placeholder.value = '';
-      placeholder.textContent = `Select Camera Name (${hallCams.length})...`;
+      placeholder.textContent = hallCams.length > 0
+        ? `Select Camera Name (${hallCams.length})...`
+        : 'Select Camera or Manual Entry...';
       cameraNameSelectEl.appendChild(placeholder);
 
       hallCams.forEach((name) => {
@@ -2523,7 +2532,14 @@
         cameraNameSelectEl.appendChild(opt);
       });
 
-      if (prevCam && hallCams.includes(prevCam)) {
+      const manualOpt = document.createElement('option');
+      manualOpt.value = MANUAL_ENTRY_OPTION_VALUE;
+      manualOpt.textContent = 'Manual Entry (Type Camera Name)';
+      cameraNameSelectEl.appendChild(manualOpt);
+
+      if (prevCam === MANUAL_ENTRY_OPTION_VALUE) {
+        cameraNameSelectEl.value = MANUAL_ENTRY_OPTION_VALUE;
+      } else if (prevCam && hallCams.includes(prevCam)) {
         cameraNameSelectEl.value = prevCam;
         state.cameraName = prevCam;
         if (cameraNameInputEl) cameraNameInputEl.value = prevCam;
@@ -2598,8 +2614,7 @@
         } else {
           const dc = state.dc || (dcSelectEl ? dcSelectEl.value : '');
           const hall = state.dataHall || (dataHallSelectEl ? dataHallSelectEl.value : '');
-          const doors = (DC_HALL_DOOR_CATALOG[dc] && DC_HALL_DOOR_CATALOG[dc][hall]) || [];
-          pickerDoorSelectEl.disabled = !(dc && hall && state.installType && doors.length > 0);
+          pickerDoorSelectEl.disabled = !(dc && hall && state.installType);
         }
       }
       if (deviceNameInputEl) {
@@ -2627,8 +2642,7 @@
         } else {
           const dc = state.dc || (dcSelectEl ? dcSelectEl.value : '');
           const hall = state.dataHall || (dataHallSelectEl ? dataHallSelectEl.value : '');
-          const cams = (DC_HALL_CAMERA_CATALOG[dc] && DC_HALL_CAMERA_CATALOG[dc][hall]) || [];
-          cameraNameSelectEl.disabled = !(dc && hall && cams.length > 0);
+          cameraNameSelectEl.disabled = !(dc && hall);
         }
       }
       if (cameraNameInputEl) {
@@ -2671,7 +2685,6 @@
       if (!isDoorActiveType()) return;
       if (pickerDoorSelectEl) {
         pickerDoorSelectEl.value = '';
-        pickerDoorSelectEl.disabled = true;
       }
       if (pickerStatusTextEl) {
         pickerStatusTextEl.textContent = 'Pick a DC, then a Data Hall (such as FOH under DC7 Base Build), then Installation Type, then Device Name / Door.';
@@ -4097,159 +4110,157 @@ ${entry.body}`;
     // Event Listeners & Initialization
     // =========================================================================
     function bindEvents() {
-      if (tabFieldFormBtnEl) tabFieldFormBtnEl.addEventListener('click', () => setActiveView('field'));
-      if (tabPmSummaryBtnEl) tabPmSummaryBtnEl.addEventListener('click', () => setActiveView('pm'));
-      if (pmUnlockFormEl) pmUnlockFormEl.addEventListener('submit', handlePmUnlockSubmit);
-      if (lockPmSummaryBtnEl) lockPmSummaryBtnEl.addEventListener('click', lockPmSummary);
-
-      if (headerQueueBadgeBtnEl) {
-        headerQueueBadgeBtnEl.addEventListener('click', () => {
-          setActiveView('field');
-          if (offlineQueueSectionEl) {
-            offlineQueueSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+      tabFieldFormBtnEl.addEventListener('click', () => setActiveView('field'));
+      tabPmSummaryBtnEl.addEventListener('click', () => setActiveView('pm'));
+      if (pmUnlockFormEl) {
+        pmUnlockFormEl.addEventListener('submit', handlePmUnlockSubmit);
+      }
+      if (lockPmSummaryBtnEl) {
+        lockPmSummaryBtnEl.addEventListener('click', lockPmSummary);
+      }
+      if (pmPasswordInputEl) {
+        pmPasswordInputEl.addEventListener('input', () => {
+          pmPasswordInputEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+          if (pmPasswordErrorEl) pmPasswordErrorEl.classList.add('hidden');
         });
       }
 
-      if (bannerOpenEmailBtnEl) {
-        bannerOpenEmailBtnEl.addEventListener('click', () => {
-          if (state.queue.length === 0) return;
-          const latest = state.queue[0];
-          const toAddr = resolveEmail(latest.to);
-          if (!isValidEmail(toAddr)) {
-            showToast('Queued report is missing a valid recipient email address.', 'error');
-            return;
-          }
-          if (!isEffectivelyOnline()) {
-            showToast('Offline. Reconnect to open email.', 'error');
-            return;
-          }
-          openProviderEmail('gmail', toAddr, latest.subject, latest.body);
-          showToast('Opening email client for latest queued report...', 'success');
-        });
-      }
+      headerQueueBadgeBtnEl.addEventListener('click', () => {
+        offlineQueueSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
 
-      if (dismissReconnectBtnEl) {
-        dismissReconnectBtnEl.addEventListener('click', () => {
-          state.reconnectDismissed = true;
-          reconnectBannerEl.classList.add('hidden');
-        });
-      }
+      bannerOpenEmailBtnEl.addEventListener('click', () => {
+        if (state.queue.length === 0) return;
+        const latest = state.queue[0];
+        if (!isValidEmail(latest.to)) {
+          showToast('Latest queued report is missing a valid recipient email.', 'error');
+          return;
+        }
+        openProviderEmail('gmail', latest.to, latest.subject, latest.body);
+        showToast(`Opening email for ${latest.deviceName}...`, 'success');
+      });
+
+      dismissReconnectBtnEl.addEventListener('click', () => {
+        state.reconnectDismissed = true;
+        syncReconnectBanner();
+      });
 
       if (recipientEmailEl) {
-        recipientEmailEl.addEventListener('input', (e) => {
-          state.recipientEmail = DEFAULT_RECIPIENT_EMAIL;
-          recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
-          saveDraft();
-          syncValidationFeedback(state.showValidationErrors);
-          updateReportPreview();
-        });
+        recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
       }
 
-      if (refreshTimestampBtnEl) {
-        refreshTimestampBtnEl.addEventListener('click', () => {
-          refreshAutoTime('Manual Refresh', true, true);
-        });
-      }
+      refreshTimestampBtnEl.addEventListener('click', () => {
+        refreshAutoTime('Manual Refresh', true, true);
+      });
 
-      if (reportDateEl) {
-        reportDateEl.addEventListener('change', (e) => {
-          state.reportDate = e.target.value || getTodayISO();
-          reportDateEl.value = state.reportDate;
-          saveDraft();
-          updateReportPreview();
-        });
-      }
+      reportDateEl.addEventListener('change', (e) => {
+        state.reportDate = e.target.value || getTodayISO();
+        saveDraft();
+        updateReportPreview();
+      });
 
-      if (dcSelectEl) {
-        dcSelectEl.addEventListener('change', (e) => {
-          state.dc = e.target.value;
-          populateDataHallsForDc(state.dc, false);
-          loadSavedStaffingForCurrentSelection();
-          if (jobRefInputEl && !state.jobRef) {
-            state.jobRef = state.dc;
-            jobRefInputEl.value = state.dc;
-          }
-          saveDraft();
-          syncValidationFeedback(state.showValidationErrors);
-          updateReportPreview();
-        });
-      }
+      dcSelectEl.addEventListener('change', (e) => {
+        state.dc = e.target.value;
+        populateDataHallsForDc(state.dc, false);
+        clearCurrentStaffingInputs();
+        loadSavedStaffingForCurrentSelection();
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
 
       if (dataHallSelectEl) {
         dataHallSelectEl.addEventListener('change', (e) => {
           state.dataHall = e.target.value;
           populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
           populateCameraNames(state.dc, state.dataHall, false);
+          clearCurrentStaffingInputs();
           loadSavedStaffingForCurrentSelection();
-          saveDraft();
           syncValidationFeedback(state.showValidationErrors);
+          saveDraft();
           updateReportPreview();
         });
       }
 
       if (pickerDoorSelectEl) {
-        pickerDoorSelectEl.addEventListener('change', () => {
-          applyPickedDoor();
-        });
+        pickerDoorSelectEl.addEventListener('change', applyPickedDoor);
       }
 
       if (clearDoorPickerBtnEl) {
-        clearDoorPickerBtnEl.addEventListener('click', () => {
-          clearDoorPicker();
-        });
+        clearDoorPickerBtnEl.addEventListener('click', clearDoorPicker);
       }
+
+      techSelectEl.addEventListener('change', (e) => {
+        state.techName = e.target.value;
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
+
+      installTypeSelectEl.addEventListener('change', (e) => {
+        state.installType = e.target.value;
+        state.answers = {};
+        if (state.installType === 'Camera') {
+          state.deviceName = '';
+          if (deviceNameInputEl) deviceNameInputEl.value = '';
+          if (pickerDoorSelectEl) pickerDoorSelectEl.value = '';
+        } else if (state.installType === 'Door') {
+          resetCameraNames();
+        } else {
+          resetCameraNames();
+        }
+        populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
+        syncRequirementIndicators();
+        renderQuestions();
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateCompletionAndPreview();
+      });
+
+      deviceNameInputEl.addEventListener('input', (e) => {
+        state.deviceName = e.target.value;
+        if (pickerDoorSelectEl && pickerDoorSelectEl.value !== '' && pickerDoorSelectEl.value !== MANUAL_ENTRY_OPTION_VALUE) {
+          const doors = (DC_HALL_DOOR_CATALOG[state.dc] && DC_HALL_DOOR_CATALOG[state.dc][state.dataHall]) || [];
+          const picked = doors[Number(pickerDoorSelectEl.value)];
+          if (!picked || picked.door !== state.deviceName) {
+            pickerDoorSelectEl.value = '';
+          }
+        }
+        syncValidationFeedback(state.showValidationErrors);
+        saveDraft();
+        updateReportPreview();
+      });
 
       if (cameraNameSelectEl) {
         cameraNameSelectEl.addEventListener('change', (e) => {
-          if (!isCameraMode()) return;
-          const val = e.target.value || '';
+          const val = e.target.value;
+          if (val === MANUAL_ENTRY_OPTION_VALUE) {
+            if (cameraNameInputEl) {
+              cameraNameInputEl.focus();
+            }
+            syncValidationFeedback(state.showValidationErrors);
+            saveDraft();
+            updateReportPreview();
+            return;
+          }
           state.cameraName = val;
-          if (cameraNameInputEl) cameraNameInputEl.value = val;
-          saveDraft();
+          if (cameraNameInputEl) {
+            cameraNameInputEl.value = val;
+          }
           syncValidationFeedback(state.showValidationErrors);
+          saveDraft();
           updateReportPreview();
         });
       }
 
       if (cameraNameInputEl) {
         cameraNameInputEl.addEventListener('input', (e) => {
-          if (!isCameraMode()) return;
           state.cameraName = e.target.value;
-          saveDraft();
+          if (cameraNameSelectEl && cameraNameSelectEl.value !== MANUAL_ENTRY_OPTION_VALUE && cameraNameSelectEl.value !== state.cameraName) {
+            cameraNameSelectEl.value = '';
+          }
           syncValidationFeedback(state.showValidationErrors);
-          updateReportPreview();
-        });
-      }
-
-      if (techSelectEl) {
-        techSelectEl.addEventListener('change', (e) => {
-          state.techName = e.target.value;
           saveDraft();
-          syncValidationFeedback(state.showValidationErrors);
-          updateReportPreview();
-        });
-      }
-
-      if (installTypeSelectEl) {
-        installTypeSelectEl.addEventListener('change', (e) => {
-          state.installType = e.target.value;
-          state.answers = {};
-          populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
-          syncRequirementIndicators();
-          populateCameraNames(state.dc, state.dataHall, true);
-          saveDraft();
-          syncValidationFeedback(state.showValidationErrors);
-          renderQuestions();
-          updateCompletionAndPreview();
-        });
-      }
-
-      if (deviceNameInputEl) {
-        deviceNameInputEl.addEventListener('input', (e) => {
-          state.deviceName = e.target.value;
-          saveDraft();
-          syncValidationFeedback(state.showValidationErrors);
           updateReportPreview();
         });
       }
@@ -4286,21 +4297,17 @@ ${entry.body}`;
         });
       }
 
-      if (completedToggleBtnEl) {
-        completedToggleBtnEl.addEventListener('click', () => {
-          state.completed = !state.completed;
-          saveDraft();
-          updateCompletionAndPreview();
-        });
-      }
+      completedToggleBtnEl.addEventListener('click', () => {
+        state.completed = !state.completed;
+        saveDraft();
+        updateCompletionAndPreview();
+      });
 
-      if (notesInputEl) {
-        notesInputEl.addEventListener('input', (e) => {
-          state.notes = e.target.value;
-          saveDraft();
-          updateReportPreview();
-        });
-      }
+      notesInputEl.addEventListener('input', (e) => {
+        state.notes = e.target.value;
+        saveDraft();
+        updateReportPreview();
+      });
 
       if (staffOnsiteInputEl) {
         staffOnsiteInputEl.addEventListener('input', (e) => {
@@ -4317,20 +4324,20 @@ ${entry.body}`;
       }
 
       if (shiftOptionsGroupEl) {
-        shiftOptionsGroupEl.addEventListener('click', (e) => {
-          const btn = e.target.closest('.shift-pill-btn');
-          if (!btn) return;
-          const shiftName = btn.getAttribute('data-shift');
-          if (!shiftName) return;
-          if (!Array.isArray(state.shiftsWorked)) state.shiftsWorked = [];
-          const idx = state.shiftsWorked.indexOf(shiftName);
-          if (idx >= 0) {
-            state.shiftsWorked.splice(idx, 1);
-          } else {
-            state.shiftsWorked.push(shiftName);
-          }
-          syncShiftPillsUI();
-          updateReportPreview();
+        shiftOptionsGroupEl.querySelectorAll('.shift-pill-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const shiftName = btn.getAttribute('data-shift') || '';
+            if (!shiftName) return;
+            if (!Array.isArray(state.shiftsWorked)) state.shiftsWorked = [];
+            const idx = state.shiftsWorked.indexOf(shiftName);
+            if (idx >= 0) {
+              state.shiftsWorked.splice(idx, 1);
+            } else {
+              state.shiftsWorked.push(shiftName);
+            }
+            syncShiftPillsUI();
+            updateReportPreview();
+          });
         });
       }
 
@@ -4354,10 +4361,10 @@ ${entry.body}`;
         });
       }
 
-      if (openGmailBtnEl) openGmailBtnEl.addEventListener('click', () => handleOpenProvider('gmail'));
-      if (openOutlookBtnEl) openOutlookBtnEl.addEventListener('click', () => handleOpenProvider('outlook'));
-      if (copyReportBtnEl) copyReportBtnEl.addEventListener('click', handleCopyReport);
-      if (queueOfflineReportBtnEl) queueOfflineReportBtnEl.addEventListener('click', handleQueueOfflineReport);
+      openGmailBtnEl.addEventListener('click', () => handleOpenProvider('gmail'));
+      openOutlookBtnEl.addEventListener('click', () => handleOpenProvider('outlook'));
+      copyReportBtnEl.addEventListener('click', handleCopyReport);
+      queueOfflineReportBtnEl.addEventListener('click', handleQueueOfflineReport);
 
       if (pmFilterDcEl) {
         pmFilterDcEl.addEventListener('change', (e) => {
@@ -4378,8 +4385,8 @@ ${entry.body}`;
         });
       }
 
-      if (downloadQueueTxtBtnEl) downloadQueueTxtBtnEl.addEventListener('click', handleDownloadQueueTxt);
-      if (clearAllQueueBtnEl) clearAllQueueBtnEl.addEventListener('click', handleClearAllQueue);
+      downloadQueueTxtBtnEl.addEventListener('click', handleDownloadQueueTxt);
+      clearAllQueueBtnEl.addEventListener('click', handleClearAllQueue);
 
       window.addEventListener('online', () => handleConnectivityChange(true));
       window.addEventListener('offline', () => handleConnectivityChange(false));
@@ -4387,27 +4394,31 @@ ${entry.body}`;
 
     function init() {
       loadDraft();
-      loadHallStaffingPlans();
       loadQueue();
+      loadHallStaffingPlans();
 
       if (!state.reportDate) {
         state.reportDate = getTodayISO();
       }
-      if (reportDateEl) {
-        reportDateEl.value = state.reportDate;
+      reportDateEl.value = state.reportDate;
+
+      if (!state.autoTime) {
+        refreshAutoTime('Initial Load', false, false);
+      } else {
+        autoTimeDisplayEl.value = state.autoTime;
       }
 
-      refreshAutoTime('On Load', false, false);
       startLiveClock();
+      bindEvents();
       syncRequirementIndicators();
-      syncShiftPillsUI();
-      renderSavedHallStaffingList();
       renderQuestions();
-      updateCompletionAndPreview();
       renderQueue();
+      renderSavedHallStaffingList();
+      syncPmLockUI(false);
       renderPmSummary();
       syncConnectivityUI(false);
-      bindEvents();
+      updateCompletionAndPreview();
+      saveDraft();
     }
 
     init();
