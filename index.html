@@ -168,7 +168,7 @@
           </div>
 
           <!-- Auto Time & Manual Refresh -->
-          <div class="bg-sky-50/60 border border-sky-200/80 rounded-xl p-3.5">
+          <div id="fieldAutoTimeBlock" class="bg-sky-50/60 border border-sky-200/80 rounded-xl p-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div class="flex items-center gap-2">
                 <span class="text-xs font-bold uppercase tracking-wider text-sky-900">Auto Time</span>
@@ -754,233 +754,231 @@
             <span class="w-6 h-6 rounded-lg bg-slate-900 text-emerald-400 text-xs font-bold flex items-center justify-center">DS</span>
             <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">Daily Staffing &amp; Shift Report</h2>
           </div>
-          <span class="text-[11px] font-semibold text-slate-500">Multi-Day Install Tracking &amp; Daily Staffing &amp; Shift Plan</span>
+          <span class="text-[11px] font-semibold text-slate-500">Daily Staffing &amp; Shift Plan &amp; Multi-Day Install Tracking</span>
         </div>
-        <div class="p-5 space-y-6">
-      <!-- SECTION 3B: Optional Multi-Day Install Tracking (After Checklist Questions) -->
-      <section id="multiDaySection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-800 text-[11px] font-extrabold uppercase">Optional</span>
-            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">
-              Multi-Day Install Tracking
-            </h2>
-          </div>
-          <span class="text-[11px] font-semibold text-slate-500">Separate optional section for PM &amp; multi-day roll-ups</span>
-        </div>
-
-        <div class="p-5">
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <div>
-              <label for="jobRefInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                Tracking DC
-              </label>
-              <select
-                id="jobRefInput"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-              >
-                <option value="">Select DC...</option>
-                <option value="DC1 Temp Camera">DC1 Temp Camera</option>
-                <option value="DC1 TFO">DC1 TFO</option>
-                <option value="DC2 Temp Camera">DC2 Temp Camera</option>
-                <option value="DC2 TFO">DC2 TFO</option>
-                <option value="DC4 Temp Camera">DC4 Temp Camera</option>
-                <option value="DC4 TFO">DC4 TFO</option>
-                <option value="DC5 Temp Camera">DC5 Temp Camera</option>
-                <option value="DC5 TFO">DC5 TFO</option>
-                <option value="DC6 Temp Camera">DC6 Temp Camera</option>
-                <option value="DC6 TFO">DC6 TFO</option>
-                <option value="DC7 Base Build">DC7 Base Build</option>
-                <option value="DC7 TFO">DC7 TFO</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="phaseSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                Install Phase
-              </label>
-              <select
-                id="phaseSelect"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-              >
-                <option value="">Select Phase...</option>
-                <option value="Wire Pull">Wire Pull</option>
-                <option value="Equipment Install">Equipment Install</option>
-                <option value="Panel Terminations">Panel Terminations</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="hoursWorkedInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                Hours Today
-              </label>
-              <input
-                type="number"
-                id="hoursWorkedInput"
-                min="0"
-                max="24"
-                step="0.25"
-                placeholder="0.0"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-              />
-            </div>
-
-            <div>
-              <label for="blockerSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                Constraints
-              </label>
-              <select
-                id="blockerSelect"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-              >
-                <option value="None - On Track">None - On Track</option>
-                <option value="Waiting on GC / Drywall / Paint">Waiting on GC / Drywall / Paint</option>
-                <option value="Waiting on Parts / Materials">Waiting on Parts / Materials</option>
-                <option value="Access / Escort / Lift Needed">Access / Escort / Lift Needed</option>
-                <option value="Network / IP / Head-End Pending">Network / IP / Head-End Pending</option>
-              </select>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-      <!-- SECTION 3C: Daily Staffing & Shift Plan (Per DC & Data Hall) -->
-      <section id="hallStaffingSection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md bg-slate-900 text-emerald-400 text-[11px] font-extrabold uppercase">Staffing</span>
-            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">
-              Daily Staffing &amp; Shift Plan (DC &amp; Data Hall)
-            </h2>
-          </div>
-          <span id="staffingActiveTargetBadge" class="text-[11px] font-bold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full">
-            Select DC &amp; Data Hall above
-          </span>
-        </div>
-
-        <div class="p-5 space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="staffOnsiteInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                Number of Staff Onsite
-              </label>
-              <input
-                type="number"
-                id="staffOnsiteInput"
-                min="0"
-                step="1"
-                placeholder="e.g. 4"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-              />
-            </div>
-
-            <div>
-              <label for="plannedHoursInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                Planned Work Hours for the Day
-              </label>
-              <input
-                type="number"
-                id="plannedHoursInput"
-                min="0"
-                max="24"
-                step="0.25"
-                placeholder="e.g. 10.0"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-              />
-            </div>
-          </div>
-
-          <!-- Shift(s) Being Worked -->
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                Shift(s) Being Worked
-              </label>
-              <span class="text-[11px] text-slate-500">Select one or more shifts</span>
-            </div>
-            <div id="shiftOptionsGroup" class="flex flex-wrap gap-2">
-              <button
-                type="button"
-                data-shift="Day Shift"
-                aria-pressed="false"
-                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
-              >
-                Day Shift
-              </button>
-              <button
-                type="button"
-                data-shift="Swing / 2nd Shift"
-                aria-pressed="false"
-                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
-              >
-                Swing / 2nd Shift
-              </button>
-              <button
-                type="button"
-                data-shift="Night / 3rd Shift"
-                aria-pressed="false"
-                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
-              >
-                Night / 3rd Shift
-              </button>
-              <button
-                type="button"
-                data-shift="Weekend / OT"
-                aria-pressed="false"
-                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
-              >
-                Weekend / OT
-              </button>
-            </div>
-          </div>
-
-          <!-- Planned Work Activities for the Day -->
-          <div>
-            <label for="plannedActivitiesInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-              Planned Work Activities for the Day
-            </label>
-            <textarea
-              id="plannedActivitiesInput"
-              rows="3"
-              placeholder="List planned activities for this DC &amp; Data Hall (e.g. pull access &amp; ADO cables in 1100, mount CRs/BRs, terminate panels)..."
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-            ></textarea>
-          </div>
-
-          <!-- Save / Log Entry for Current DC & Data Hall -->
-          <div class="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
-            <p class="text-[11px] text-slate-500">
-              Automatically included in your report. Save entries below to track multiple DCs &amp; Data Halls for the day.
-            </p>
-            <button
-              type="button"
-              id="saveHallStaffingBtn"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs font-bold shadow-2xs transition cursor-pointer"
-            >
-              <span>Save DC &amp; Data Hall Plan</span>
-            </button>
-          </div>
-
-          <!-- Saved Per-DC / Data Hall Entries List -->
-          <div id="savedHallStaffingWrapper" class="hidden pt-2 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                Saved DC &amp; Data Hall Plans (<span id="savedHallStaffingCount">0</span>)
+        <div id="staffingShiftBodyContainer" class="p-5 space-y-6">
+          <!-- SECTION 3C: Daily Staffing & Shift Plan (Per DC & Data Hall) -->
+          <section id="hallStaffingSection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 text-emerald-400 text-[11px] font-extrabold uppercase">Staffing</span>
+                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">
+                  Daily Staffing &amp; Shift Plan (DC &amp; Data Hall)
+                </h2>
+              </div>
+              <span id="staffingActiveTargetBadge" class="text-[11px] font-bold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full">
+                Select DC &amp; Data Hall above
               </span>
-              <button
-                type="button"
-                id="clearHallStaffingBtn"
-                class="text-[11px] font-bold text-rose-600 hover:text-rose-800 underline cursor-pointer"
-              >
-                Clear Saved Plans
-              </button>
             </div>
-            <div id="savedHallStaffingList" class="space-y-2"></div>
-          </div>
-        </div>
-      </section>
 
+            <div class="p-5 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="staffOnsiteInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    Number of Staff Onsite
+                  </label>
+                  <input
+                    type="number"
+                    id="staffOnsiteInput"
+                    min="0"
+                    step="1"
+                    placeholder="e.g. 4"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                  />
+                </div>
+
+                <div>
+                  <label for="plannedHoursInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    Planned Work Hours for the Day
+                  </label>
+                  <input
+                    type="number"
+                    id="plannedHoursInput"
+                    min="0"
+                    max="24"
+                    step="0.25"
+                    placeholder="e.g. 10.0"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                  />
+                </div>
+              </div>
+
+              <!-- Shift(s) Being Worked -->
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    Shift(s) Being Worked
+                  </label>
+                  <span class="text-[11px] text-slate-500">Select one or more shifts</span>
+                </div>
+                <div id="shiftOptionsGroup" class="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    data-shift="Day Shift"
+                    aria-pressed="false"
+                    class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+                  >
+                    Day Shift
+                  </button>
+                  <button
+                    type="button"
+                    data-shift="Swing / 2nd Shift"
+                    aria-pressed="false"
+                    class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+                  >
+                    Swing / 2nd Shift
+                  </button>
+                  <button
+                    type="button"
+                    data-shift="Night / 3rd Shift"
+                    aria-pressed="false"
+                    class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+                  >
+                    Night / 3rd Shift
+                  </button>
+                  <button
+                    type="button"
+                    data-shift="Weekend / OT"
+                    aria-pressed="false"
+                    class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+                  >
+                    Weekend / OT
+                  </button>
+                </div>
+              </div>
+
+              <!-- Planned Work Activities for the Day -->
+              <div>
+                <label for="plannedActivitiesInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  Planned Work Activities for the Day
+                </label>
+                <textarea
+                  id="plannedActivitiesInput"
+                  rows="3"
+                  placeholder="List planned activities for this DC &amp; Data Hall (e.g. pull access &amp; ADO cables in 1100, mount CRs/BRs, terminate panels)..."
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                ></textarea>
+              </div>
+
+              <!-- Save / Log Entry for Current DC & Data Hall -->
+              <div class="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
+                <p class="text-[11px] text-slate-500">
+                  Automatically included in your report. Save entries below to track multiple DCs &amp; Data Halls for the day.
+                </p>
+                <button
+                  type="button"
+                  id="saveHallStaffingBtn"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs font-bold shadow-2xs transition cursor-pointer"
+                >
+                  <span>Save DC &amp; Data Hall Plan</span>
+                </button>
+              </div>
+
+              <!-- Saved Per-DC / Data Hall Entries List -->
+              <div id="savedHallStaffingWrapper" class="hidden pt-2 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    Saved DC &amp; Data Hall Plans (<span id="savedHallStaffingCount">0</span>)
+                  </span>
+                  <button
+                    type="button"
+                    id="clearHallStaffingBtn"
+                    class="text-[11px] font-bold text-rose-600 hover:text-rose-800 underline cursor-pointer"
+                  >
+                    Clear Saved Plans
+                  </button>
+                </div>
+                <div id="savedHallStaffingList" class="space-y-2"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 3B: Optional Multi-Day Install Tracking -->
+          <section id="multiDaySection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-800 text-[11px] font-extrabold uppercase">Optional</span>
+                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">
+                  Multi-Day Install Tracking
+                </h2>
+              </div>
+              <span class="text-[11px] font-semibold text-slate-500">Separate optional section for PM &amp; multi-day roll-ups</span>
+            </div>
+
+            <div class="p-5">
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div>
+                  <label for="jobRefInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    Tracking DC
+                  </label>
+                  <select
+                    id="jobRefInput"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                  >
+                    <option value="">Select DC...</option>
+                    <option value="DC1 Temp Camera">DC1 Temp Camera</option>
+                    <option value="DC1 TFO">DC1 TFO</option>
+                    <option value="DC2 Temp Camera">DC2 Temp Camera</option>
+                    <option value="DC2 TFO">DC2 TFO</option>
+                    <option value="DC4 Temp Camera">DC4 Temp Camera</option>
+                    <option value="DC4 TFO">DC4 TFO</option>
+                    <option value="DC5 Temp Camera">DC5 Temp Camera</option>
+                    <option value="DC5 TFO">DC5 TFO</option>
+                    <option value="DC6 Temp Camera">DC6 Temp Camera</option>
+                    <option value="DC6 TFO">DC6 TFO</option>
+                    <option value="DC7 Base Build">DC7 Base Build</option>
+                    <option value="DC7 TFO">DC7 TFO</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="phaseSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    Install Phase
+                  </label>
+                  <select
+                    id="phaseSelect"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                  >
+                    <option value="">Select Phase...</option>
+                    <option value="Wire Pull">Wire Pull</option>
+                    <option value="Equipment Install">Equipment Install</option>
+                    <option value="Panel Terminations">Panel Terminations</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="hoursWorkedInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    Hours Today
+                  </label>
+                  <input
+                    type="number"
+                    id="hoursWorkedInput"
+                    min="0"
+                    max="24"
+                    step="0.25"
+                    placeholder="0.0"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                  />
+                </div>
+
+                <div>
+                  <label for="blockerSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    Constraints
+                  </label>
+                  <select
+                    id="blockerSelect"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                  >
+                    <option value="None - On Track">None - On Track</option>
+                    <option value="Waiting on GC / Drywall / Paint">Waiting on GC / Drywall / Paint</option>
+                    <option value="Waiting on Parts / Materials">Waiting on Parts / Materials</option>
+                    <option value="Access / Escort / Lift Needed">Access / Escort / Lift Needed</option>
+                    <option value="Network / IP / Head-End Pending">Network / IP / Head-End Pending</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
       </section>
     </div>
@@ -1132,6 +1130,8 @@
     const fieldChecklistViewEl = document.getElementById('fieldChecklistView');
     const pmSummaryViewEl = document.getElementById('pmSummaryView');
     const staffingShiftViewEl = document.getElementById('staffingShiftView');
+    const staffingShiftBodyContainerEl = document.getElementById('staffingShiftBodyContainer');
+    const fieldAutoTimeBlockEl = document.getElementById('fieldAutoTimeBlock');
 
     const connectivityPillEl = document.getElementById('connectivityPill');
     const connectivityDotEl = document.getElementById('connectivityDot');
@@ -2794,6 +2794,25 @@
     // =========================================================================
     // View Switching (Field Checklist vs PM Summary vs Daily Staffing & Shift Report)
     // =========================================================================
+    function syncAutoTimePlacement() {
+      if (!fieldAutoTimeBlockEl) return;
+      const firstSectionInField = fieldChecklistViewEl ? fieldChecklistViewEl.querySelector('section .p-5') : null;
+      if (state.activeView === 'staffing' && staffingShiftBodyContainerEl) {
+        if (fieldAutoTimeBlockEl.parentElement !== staffingShiftBodyContainerEl || staffingShiftBodyContainerEl.firstElementChild !== fieldAutoTimeBlockEl) {
+          staffingShiftBodyContainerEl.insertBefore(fieldAutoTimeBlockEl, staffingShiftBodyContainerEl.firstElementChild);
+        }
+      } else if (firstSectionInField) {
+        const recipientWrapper = recipientEmailEl ? recipientEmailEl.closest('div.space-y-5 > div') : null;
+        if (recipientWrapper && recipientWrapper.parentElement === firstSectionInField) {
+          if (recipientWrapper.nextElementSibling !== fieldAutoTimeBlockEl) {
+            firstSectionInField.insertBefore(fieldAutoTimeBlockEl, recipientWrapper.nextElementSibling);
+          }
+        } else if (fieldAutoTimeBlockEl.parentElement !== firstSectionInField) {
+          firstSectionInField.appendChild(fieldAutoTimeBlockEl);
+        }
+      }
+    }
+
     function setActiveView(viewName) {
       if (viewName === 'pm') {
         state.activeView = 'pm';
@@ -2812,6 +2831,7 @@
       if (staffingShiftViewEl) {
         staffingShiftViewEl.classList.toggle('hidden', !isStaffing);
       }
+      syncAutoTimePlacement();
 
       tabFieldFormBtnEl.setAttribute('aria-selected', String(isField));
       tabPmSummaryBtnEl.setAttribute('aria-selected', String(isPm));
@@ -4102,166 +4122,166 @@ ${entry.body}`;
 
       state.queue.forEach((entry) => {
         const card = document.createElement('div');
-        card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3.5';
 
-        const info = document.createElement('div');
-        info.className = 'space-y-1 min-w-0';
+        const meta = document.createElement('div');
+        meta.className = 'space-y-1 min-w-0';
 
-        const badges = document.createElement('div');
-        badges.className = 'flex flex-wrap items-center gap-1.5';
+        const topRow = document.createElement('div');
+        topRow.className = 'flex flex-wrap items-center gap-2';
+
+        const deviceTitle = document.createElement('span');
+        deviceTitle.className = 'text-sm font-bold text-slate-900';
+        deviceTitle.textContent = entry.deviceName || '(Unnamed Device)';
 
         const dcBadge = document.createElement('span');
         dcBadge.className = 'px-2 py-0.5 rounded-md bg-slate-900 text-emerald-300 text-xs font-bold';
-        dcBadge.textContent = entry.dc || '-';
+        dcBadge.textContent = entry.dc || 'DC';
 
-        const typeBadge = document.createElement('span');
-        typeBadge.className = 'text-xs sm:text-sm font-bold text-slate-900';
-        typeBadge.textContent = entry.installType || '-';
+        const branchBadge = document.createElement('span');
+        branchBadge.className = 'px-2 py-0.5 rounded-md bg-white text-slate-700 border border-slate-200 text-xs font-semibold';
+        branchBadge.textContent = entry.installType || 'Checklist';
 
-        const devBadge = document.createElement('span');
-        devBadge.className = 'px-2 py-0.5 rounded-md bg-white border border-slate-300 text-xs font-bold text-slate-800';
-        devBadge.textContent = `Device: ${entry.deviceName || '-'}`;
-
-        const locBadge = document.createElement('span');
-        locBadge.className = 'px-2 py-0.5 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-600';
-        locBadge.textContent = `Location: ${entry.location || '-'}`;
-
-        const doneBadge = document.createElement('span');
-        doneBadge.className = entry.completed
+        const statusBadge = document.createElement('span');
+        statusBadge.className = entry.completed
           ? 'px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold'
           : 'px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold';
-        doneBadge.textContent = entry.completed ? 'Completed: Yes' : 'Completed: No';
+        statusBadge.textContent = entry.completed ? 'Completed' : 'Not Completed';
 
-        badges.appendChild(dcBadge);
-        badges.appendChild(typeBadge);
-        badges.appendChild(devBadge);
-        badges.appendChild(locBadge);
-        badges.appendChild(doneBadge);
+        topRow.appendChild(deviceTitle);
+        topRow.appendChild(dcBadge);
+        topRow.appendChild(branchBadge);
+        topRow.appendChild(statusBadge);
 
-        if (parseHours(entry.hoursWorked) > 0) {
-          const hrsBadge = document.createElement('span');
-          hrsBadge.className = 'px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 border border-sky-200 text-xs font-bold tabular-nums';
-          hrsBadge.textContent = `${parseHours(entry.hoursWorked).toFixed(2)}h`;
-          badges.appendChild(hrsBadge);
-        }
+        const subRow = document.createElement('div');
+        subRow.className = 'text-xs text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1';
+        const displayTo = resolveEmail(entry.to) || '[Required]';
+        subRow.innerHTML = `
+          <span>Tech: <strong class="text-slate-800">${entry.techName || '-'}</strong></span>
+          <span>To: <strong class="text-slate-800">${displayTo}</strong></span>
+          <span class="font-mono text-[11px] text-slate-500">${entry.autoTime || ''}</span>
+        `;
 
-        const subline = document.createElement('p');
-        subline.className = 'text-[11px] font-mono text-slate-500';
-        subline.textContent = `To: ${resolveEmail(entry.to) || '[Required]'} • Tech: ${entry.techName || '-'} • Auto Time: ${entry.autoTime || '-'}`;
-
-        info.appendChild(badges);
-        info.appendChild(subline);
+        meta.appendChild(topRow);
+        meta.appendChild(subRow);
 
         const actions = document.createElement('div');
-        actions.className = 'flex flex-wrap items-center gap-2 shrink-0 self-end sm:self-center';
+        actions.className = 'flex flex-wrap items-center gap-2 shrink-0';
 
-        const openEmailItemBtn = document.createElement('button');
-        openEmailItemBtn.type = 'button';
-        openEmailItemBtn.textContent = 'Gmail';
-        openEmailItemBtn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer';
-        openEmailItemBtn.addEventListener('click', () => queueOpenEmailItem(entry.id, 'gmail'));
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.textContent = 'Copy';
+        copyBtn.className = 'px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer';
+        copyBtn.addEventListener('click', () => queueCopyItem(entry.id));
 
-        const openOutlookItemBtn = document.createElement('button');
-        openOutlookItemBtn.type = 'button';
-        openOutlookItemBtn.textContent = 'Outlook';
-        openOutlookItemBtn.className = 'px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold transition cursor-pointer';
-        openOutlookItemBtn.addEventListener('click', () => queueOpenEmailItem(entry.id, 'outlook'));
+        const gmailBtn = document.createElement('button');
+        gmailBtn.type = 'button';
+        gmailBtn.textContent = 'Open Gmail';
+        gmailBtn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer';
+        gmailBtn.addEventListener('click', () => queueOpenEmailItem(entry.id, 'gmail'));
 
-        const copyItemBtn = document.createElement('button');
-        copyItemBtn.type = 'button';
-        copyItemBtn.textContent = 'Copy';
-        copyItemBtn.className = 'px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition cursor-pointer';
-        copyItemBtn.addEventListener('click', () => queueCopyItem(entry.id));
+        const outlookBtn = document.createElement('button');
+        outlookBtn.type = 'button';
+        outlookBtn.textContent = 'Open Outlook';
+        outlookBtn.className = 'px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold transition cursor-pointer';
+        outlookBtn.addEventListener('click', () => queueOpenEmailItem(entry.id, 'outlook'));
 
-        const deleteItemBtn = document.createElement('button');
-        deleteItemBtn.type = 'button';
-        deleteItemBtn.textContent = 'Delete';
-        deleteItemBtn.className = 'px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer';
-        deleteItemBtn.addEventListener('click', () => queueDeleteItem(entry.id));
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.textContent = 'Delete';
+        delBtn.className = 'px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer';
+        delBtn.addEventListener('click', () => queueDeleteItem(entry.id));
 
-        actions.appendChild(openEmailItemBtn);
-        actions.appendChild(openOutlookItemBtn);
-        actions.appendChild(copyItemBtn);
-        actions.appendChild(deleteItemBtn);
+        actions.appendChild(copyBtn);
+        actions.appendChild(gmailBtn);
+        actions.appendChild(outlookBtn);
+        actions.appendChild(delBtn);
 
-        card.appendChild(info);
+        card.appendChild(meta);
         card.appendChild(actions);
         offlineQueueListEl.appendChild(card);
       });
     }
 
     // =========================================================================
-    // Event Listeners & Initialization
+    // Event Listeners
     // =========================================================================
     function bindEvents() {
-      tabFieldFormBtnEl.addEventListener('click', () => setActiveView('field'));
-      tabPmSummaryBtnEl.addEventListener('click', () => setActiveView('pm'));
+      if (tabFieldFormBtnEl) {
+        tabFieldFormBtnEl.addEventListener('click', () => setActiveView('field'));
+      }
+      if (tabPmSummaryBtnEl) {
+        tabPmSummaryBtnEl.addEventListener('click', () => setActiveView('pm'));
+      }
       if (tabStaffingShiftBtnEl) {
         tabStaffingShiftBtnEl.addEventListener('click', () => setActiveView('staffing'));
       }
       if (pmUnlockFormEl) {
         pmUnlockFormEl.addEventListener('submit', handlePmUnlockSubmit);
       }
+      if (pmPasswordInputEl) {
+        pmPasswordInputEl.addEventListener('input', () => {
+          if (pmPasswordErrorEl) pmPasswordErrorEl.classList.add('hidden');
+          pmPasswordInputEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+        });
+      }
       if (lockPmSummaryBtnEl) {
         lockPmSummaryBtnEl.addEventListener('click', lockPmSummary);
       }
-      if (pmPasswordInputEl) {
-        pmPasswordInputEl.addEventListener('input', () => {
-          pmPasswordInputEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
-          if (pmPasswordErrorEl) pmPasswordErrorEl.classList.add('hidden');
+
+      if (headerQueueBadgeBtnEl) {
+        headerQueueBadgeBtnEl.addEventListener('click', () => {
+          setActiveView('field');
+          if (offlineQueueSectionEl && typeof offlineQueueSectionEl.scrollIntoView === 'function') {
+            offlineQueueSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         });
       }
 
-      headerQueueBadgeBtnEl.addEventListener('click', () => {
-        offlineQueueSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-
-      bannerOpenEmailBtnEl.addEventListener('click', () => {
-        if (state.queue.length === 0) return;
-        const latest = state.queue[0];
-        if (!isValidEmail(latest.to)) {
-          showToast('Latest queued report is missing a valid recipient email.', 'error');
-          return;
-        }
-        openProviderEmail('gmail', latest.to, latest.subject, latest.body);
-        showToast(`Opening email for ${latest.deviceName}...`, 'success');
-      });
-
-      dismissReconnectBtnEl.addEventListener('click', () => {
-        state.reconnectDismissed = true;
-        syncReconnectBanner();
-      });
-
-      if (recipientEmailEl) {
-        recipientEmailEl.value = DEFAULT_RECIPIENT_EMAIL;
+      if (bannerOpenEmailBtnEl) {
+        bannerOpenEmailBtnEl.addEventListener('click', () => {
+          if (state.queue.length === 0) return;
+          const latest = state.queue[0];
+          openProviderEmail('gmail', latest.to, latest.subject, latest.body);
+          showToast(`Opening email for ${latest.deviceName}...`, 'success');
+        });
+      }
+      if (dismissReconnectBtnEl) {
+        dismissReconnectBtnEl.addEventListener('click', () => {
+          state.reconnectDismissed = true;
+          syncReconnectBanner();
+        });
       }
 
-      refreshTimestampBtnEl.addEventListener('click', () => {
-        refreshAutoTime('Manual Refresh', true, true);
-      });
+      if (refreshTimestampBtnEl) {
+        refreshTimestampBtnEl.addEventListener('click', () => {
+          refreshAutoTime('Manual Refresh', true, true);
+        });
+      }
+      if (reportDateEl) {
+        reportDateEl.addEventListener('change', (e) => {
+          state.reportDate = e.target.value || getTodayISO();
+          saveDraft();
+          updateReportPreview();
+        });
+      }
 
-      reportDateEl.addEventListener('change', (e) => {
-        state.reportDate = e.target.value || getTodayISO();
-        saveDraft();
-        updateReportPreview();
-      });
-
-      dcSelectEl.addEventListener('change', (e) => {
-        state.dc = e.target.value;
-        populateDataHallsForDc(state.dc, false);
-        clearCurrentStaffingInputs();
-        loadSavedStaffingForCurrentSelection();
-        syncValidationFeedback(state.showValidationErrors);
-        saveDraft();
-        updateReportPreview();
-      });
+      if (dcSelectEl) {
+        dcSelectEl.addEventListener('change', (e) => {
+          state.dc = e.target.value;
+          populateDataHallsForDc(state.dc, false);
+          loadSavedStaffingForCurrentSelection();
+          syncValidationFeedback(state.showValidationErrors);
+          saveDraft();
+          updateReportPreview();
+        });
+      }
 
       if (dataHallSelectEl) {
         dataHallSelectEl.addEventListener('change', (e) => {
           state.dataHall = e.target.value;
           populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
           populateCameraNames(state.dc, state.dataHall, false);
-          clearCurrentStaffingInputs();
           loadSavedStaffingForCurrentSelection();
           syncValidationFeedback(state.showValidationErrors);
           saveDraft();
@@ -4270,92 +4290,30 @@ ${entry.body}`;
       }
 
       if (pickerDoorSelectEl) {
-        pickerDoorSelectEl.addEventListener('change', applyPickedDoor);
-      }
-
-      if (clearDoorPickerBtnEl) {
-        clearDoorPickerBtnEl.addEventListener('click', clearDoorPicker);
-      }
-
-      techSelectEl.addEventListener('change', (e) => {
-        const val = e.target.value;
-        if (val === MANUAL_ENTRY_OPTION_VALUE) {
-          if (techManualInputEl) {
-            techManualInputEl.classList.remove('hidden');
-            state.techName = techManualInputEl.value;
-            techManualInputEl.focus();
-          } else {
-            state.techName = '';
-          }
-        } else {
-          if (techManualInputEl) {
-            techManualInputEl.classList.add('hidden');
-          }
-          state.techName = val;
-        }
-        syncValidationFeedback(state.showValidationErrors);
-        saveDraft();
-        updateReportPreview();
-      });
-
-      if (techManualInputEl) {
-        techManualInputEl.addEventListener('input', (e) => {
-          state.techName = e.target.value;
-          syncValidationFeedback(state.showValidationErrors);
-          saveDraft();
-          updateReportPreview();
+        pickerDoorSelectEl.addEventListener('change', () => {
+          applyPickedDoor();
         });
       }
 
-      installTypeSelectEl.addEventListener('change', (e) => {
-        state.installType = e.target.value;
-        state.answers = {};
-        if (state.installType === 'Camera') {
-          state.deviceName = '';
-          if (deviceNameInputEl) deviceNameInputEl.value = '';
-          if (pickerDoorSelectEl) pickerDoorSelectEl.value = '';
-        } else if (state.installType === 'Door') {
-          resetCameraNames();
-        } else {
-          resetCameraNames();
-        }
-        populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
-        syncRequirementIndicators();
-        renderQuestions();
-        syncValidationFeedback(state.showValidationErrors);
-        saveDraft();
-        updateCompletionAndPreview();
-      });
-
-      deviceNameInputEl.addEventListener('input', (e) => {
-        state.deviceName = e.target.value;
-        if (pickerDoorSelectEl && pickerDoorSelectEl.value !== '' && pickerDoorSelectEl.value !== MANUAL_ENTRY_OPTION_VALUE) {
-          const doors = (DC_HALL_DOOR_CATALOG[state.dc] && DC_HALL_DOOR_CATALOG[state.dc][state.dataHall]) || [];
-          const picked = doors[Number(pickerDoorSelectEl.value)];
-          if (!picked || picked.door !== state.deviceName) {
-            pickerDoorSelectEl.value = '';
-          }
-        }
-        syncValidationFeedback(state.showValidationErrors);
-        saveDraft();
-        updateReportPreview();
-      });
+      if (clearDoorPickerBtnEl) {
+        clearDoorPickerBtnEl.addEventListener('click', () => {
+          clearDoorPicker();
+        });
+      }
 
       if (cameraNameSelectEl) {
         cameraNameSelectEl.addEventListener('change', (e) => {
+          if (!isCameraMode()) return;
           const val = e.target.value;
           if (val === MANUAL_ENTRY_OPTION_VALUE) {
+            state.cameraName = '';
             if (cameraNameInputEl) {
+              cameraNameInputEl.value = '';
               cameraNameInputEl.focus();
             }
-            syncValidationFeedback(state.showValidationErrors);
-            saveDraft();
-            updateReportPreview();
-            return;
-          }
-          state.cameraName = val;
-          if (cameraNameInputEl) {
-            cameraNameInputEl.value = val;
+          } else {
+            state.cameraName = val;
+            if (cameraNameInputEl) cameraNameInputEl.value = val;
           }
           syncValidationFeedback(state.showValidationErrors);
           saveDraft();
@@ -4365,10 +4323,72 @@ ${entry.body}`;
 
       if (cameraNameInputEl) {
         cameraNameInputEl.addEventListener('input', (e) => {
+          if (!isCameraMode()) return;
           state.cameraName = e.target.value;
-          if (cameraNameSelectEl && cameraNameSelectEl.value !== MANUAL_ENTRY_OPTION_VALUE && cameraNameSelectEl.value !== state.cameraName) {
-            cameraNameSelectEl.value = '';
+          const dcMap = DC_HALL_CAMERA_CATALOG[state.dc] || {};
+          const hallCams = state.dataHall ? (dcMap[state.dataHall] || []) : [];
+          if (cameraNameSelectEl && !hallCams.includes(state.cameraName)) {
+            cameraNameSelectEl.value = state.cameraName ? MANUAL_ENTRY_OPTION_VALUE : '';
           }
+          syncValidationFeedback(state.showValidationErrors);
+          saveDraft();
+          updateReportPreview();
+        });
+      }
+
+      function syncTechNameFromControls() {
+        if (!techSelectEl) return;
+        if (techSelectEl.value === MANUAL_ENTRY_OPTION_VALUE) {
+          if (techManualInputEl) techManualInputEl.classList.remove('hidden');
+          state.techName = techManualInputEl ? techManualInputEl.value.trim() : '';
+        } else {
+          if (techManualInputEl) {
+            techManualInputEl.classList.add('hidden');
+            techManualInputEl.value = '';
+          }
+          state.techName = techSelectEl.value;
+        }
+      }
+
+      if (techSelectEl) {
+        techSelectEl.addEventListener('change', () => {
+          syncTechNameFromControls();
+          if (techSelectEl.value === MANUAL_ENTRY_OPTION_VALUE && techManualInputEl) {
+            techManualInputEl.focus();
+          }
+          syncValidationFeedback(state.showValidationErrors);
+          saveDraft();
+          updateReportPreview();
+        });
+      }
+
+      if (techManualInputEl) {
+        techManualInputEl.addEventListener('input', () => {
+          syncTechNameFromControls();
+          syncValidationFeedback(state.showValidationErrors);
+          saveDraft();
+          updateReportPreview();
+        });
+      }
+
+      if (installTypeSelectEl) {
+        installTypeSelectEl.addEventListener('change', (e) => {
+          state.installType = e.target.value;
+          state.answers = {};
+          syncAutoCompletedState();
+          populateDoorsForSelection(state.dc, state.dataHall, state.installType, false);
+          syncRequirementIndicators();
+          renderQuestions();
+          syncValidationFeedback(state.showValidationErrors);
+          saveDraft();
+          updateCompletionAndPreview();
+        });
+      }
+
+      if (deviceNameInputEl) {
+        deviceNameInputEl.addEventListener('input', (e) => {
+          if (!isDoorActiveType()) return;
+          state.deviceName = e.target.value;
           syncValidationFeedback(state.showValidationErrors);
           saveDraft();
           updateReportPreview();
@@ -4407,13 +4427,13 @@ ${entry.body}`;
         });
       }
 
-      syncAutoCompletedState();
-
-      notesInputEl.addEventListener('input', (e) => {
-        state.notes = e.target.value;
-        saveDraft();
-        updateReportPreview();
-      });
+      if (notesInputEl) {
+        notesInputEl.addEventListener('input', (e) => {
+          state.notes = e.target.value;
+          saveDraft();
+          updateReportPreview();
+        });
+      }
 
       if (staffOnsiteInputEl) {
         staffOnsiteInputEl.addEventListener('input', (e) => {
@@ -4430,20 +4450,20 @@ ${entry.body}`;
       }
 
       if (shiftOptionsGroupEl) {
-        shiftOptionsGroupEl.querySelectorAll('.shift-pill-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const shiftName = btn.getAttribute('data-shift') || '';
-            if (!shiftName) return;
-            if (!Array.isArray(state.shiftsWorked)) state.shiftsWorked = [];
-            const idx = state.shiftsWorked.indexOf(shiftName);
-            if (idx >= 0) {
-              state.shiftsWorked.splice(idx, 1);
-            } else {
-              state.shiftsWorked.push(shiftName);
-            }
-            syncShiftPillsUI();
-            updateReportPreview();
-          });
+        shiftOptionsGroupEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('.shift-pill-btn');
+          if (!btn) return;
+          const shiftName = btn.getAttribute('data-shift');
+          if (!shiftName) return;
+          if (!Array.isArray(state.shiftsWorked)) state.shiftsWorked = [];
+          const idx = state.shiftsWorked.indexOf(shiftName);
+          if (idx >= 0) {
+            state.shiftsWorked.splice(idx, 1);
+          } else {
+            state.shiftsWorked.push(shiftName);
+          }
+          syncShiftPillsUI();
+          updateReportPreview();
         });
       }
 
@@ -4467,10 +4487,18 @@ ${entry.body}`;
         });
       }
 
-      openGmailBtnEl.addEventListener('click', () => handleOpenProvider('gmail'));
-      openOutlookBtnEl.addEventListener('click', () => handleOpenProvider('outlook'));
-      copyReportBtnEl.addEventListener('click', handleCopyReport);
-      queueOfflineReportBtnEl.addEventListener('click', handleQueueOfflineReport);
+      if (openGmailBtnEl) {
+        openGmailBtnEl.addEventListener('click', () => handleOpenProvider('gmail'));
+      }
+      if (openOutlookBtnEl) {
+        openOutlookBtnEl.addEventListener('click', () => handleOpenProvider('outlook'));
+      }
+      if (copyReportBtnEl) {
+        copyReportBtnEl.addEventListener('click', handleCopyReport);
+      }
+      if (queueOfflineReportBtnEl) {
+        queueOfflineReportBtnEl.addEventListener('click', handleQueueOfflineReport);
+      }
 
       if (pmFilterDcEl) {
         pmFilterDcEl.addEventListener('change', (e) => {
@@ -4491,41 +4519,39 @@ ${entry.body}`;
         });
       }
 
-      downloadQueueTxtBtnEl.addEventListener('click', handleDownloadQueueTxt);
-      clearAllQueueBtnEl.addEventListener('click', handleClearAllQueue);
+      if (downloadQueueTxtBtnEl) {
+        downloadQueueTxtBtnEl.addEventListener('click', handleDownloadQueueTxt);
+      }
+      if (clearAllQueueBtnEl) {
+        clearAllQueueBtnEl.addEventListener('click', handleClearAllQueue);
+      }
 
       window.addEventListener('online', () => handleConnectivityChange(true));
       window.addEventListener('offline', () => handleConnectivityChange(false));
     }
 
+    // =========================================================================
+    // Initialization
+    // =========================================================================
     function init() {
+      const todayISO = getTodayISO();
+      state.reportDate = todayISO;
+      if (reportDateEl) reportDateEl.value = todayISO;
+
+      loadHallStaffingPlans();
       loadDraft();
       loadQueue();
-      loadHallStaffingPlans();
-
-      if (!state.reportDate) {
-        state.reportDate = getTodayISO();
-      }
-      reportDateEl.value = state.reportDate;
-
-      if (!state.autoTime) {
-        refreshAutoTime('Initial Load', false, false);
-      } else {
-        autoTimeDisplayEl.value = state.autoTime;
-      }
-
+      refreshAutoTime('Initial Load', false, false);
       startLiveClock();
-      bindEvents();
       syncRequirementIndicators();
       renderQuestions();
       renderQueue();
-      renderSavedHallStaffingList();
-      syncPmLockUI(false);
       renderPmSummary();
-      setActiveView('staffing');
+      syncPmLockUI(false);
       syncConnectivityUI(false);
       updateCompletionAndPreview();
-      saveDraft();
+      bindEvents();
+      setActiveView('staffing');
     }
 
     init();
