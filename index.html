@@ -92,6 +92,15 @@
           >
             PM Summary
           </button>
+          <button
+            type="button"
+            id="tabStaffingShiftBtn"
+            role="tab"
+            aria-selected="false"
+            class="px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer"
+          >
+            Daily Staffing &amp; Shift Report
+          </button>
         </div>
 
         <!-- Connectivity Status Pill -->
@@ -494,230 +503,6 @@
         </div>
       </section>
 
-      <!-- SECTION 3B: Optional Multi-Day Install Tracking (After Checklist Questions) -->
-      <section id="multiDaySection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-800 text-[11px] font-extrabold uppercase">Optional</span>
-            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">
-              Multi-Day Install Tracking
-            </h2>
-          </div>
-          <span class="text-[11px] font-semibold text-slate-500">Separate optional section for PM &amp; multi-day roll-ups</span>
-        </div>
-
-        <div class="p-5">
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <div>
-              <label for="jobRefInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                Tracking DC
-              </label>
-              <select
-                id="jobRefInput"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-              >
-                <option value="">Select DC...</option>
-                <option value="DC1 Temp Camera">DC1 Temp Camera</option>
-                <option value="DC1 TFO">DC1 TFO</option>
-                <option value="DC2 Temp Camera">DC2 Temp Camera</option>
-                <option value="DC2 TFO">DC2 TFO</option>
-                <option value="DC4 Temp Camera">DC4 Temp Camera</option>
-                <option value="DC4 TFO">DC4 TFO</option>
-                <option value="DC5 Temp Camera">DC5 Temp Camera</option>
-                <option value="DC5 TFO">DC5 TFO</option>
-                <option value="DC6 Temp Camera">DC6 Temp Camera</option>
-                <option value="DC6 TFO">DC6 TFO</option>
-                <option value="DC7 Base Build">DC7 Base Build</option>
-                <option value="DC7 TFO">DC7 TFO</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="phaseSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                Install Phase
-              </label>
-              <select
-                id="phaseSelect"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-              >
-                <option value="">Select Phase...</option>
-                <option value="Wire Pull">Wire Pull</option>
-                <option value="Equipment Install">Equipment Install</option>
-                <option value="Panel Terminations">Panel Terminations</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="hoursWorkedInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                Hours Today
-              </label>
-              <input
-                type="number"
-                id="hoursWorkedInput"
-                min="0"
-                max="24"
-                step="0.25"
-                placeholder="0.0"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-              />
-            </div>
-
-            <div>
-              <label for="blockerSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                Constraints
-              </label>
-              <select
-                id="blockerSelect"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-              >
-                <option value="None - On Track">None - On Track</option>
-                <option value="Waiting on GC / Drywall / Paint">Waiting on GC / Drywall / Paint</option>
-                <option value="Waiting on Parts / Materials">Waiting on Parts / Materials</option>
-                <option value="Access / Escort / Lift Needed">Access / Escort / Lift Needed</option>
-                <option value="Network / IP / Head-End Pending">Network / IP / Head-End Pending</option>
-              </select>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-      <!-- SECTION 3C: Daily Staffing & Shift Plan (Per DC & Data Hall) -->
-      <section id="hallStaffingSection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md bg-slate-900 text-emerald-400 text-[11px] font-extrabold uppercase">Staffing</span>
-            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">
-              Daily Staffing &amp; Shift Plan (DC &amp; Data Hall)
-            </h2>
-          </div>
-          <span id="staffingActiveTargetBadge" class="text-[11px] font-bold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full">
-            Select DC &amp; Data Hall above
-          </span>
-        </div>
-
-        <div class="p-5 space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="staffOnsiteInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                Number of Staff Onsite
-              </label>
-              <input
-                type="number"
-                id="staffOnsiteInput"
-                min="0"
-                step="1"
-                placeholder="e.g. 4"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-              />
-            </div>
-
-            <div>
-              <label for="plannedHoursInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                Planned Work Hours for the Day
-              </label>
-              <input
-                type="number"
-                id="plannedHoursInput"
-                min="0"
-                max="24"
-                step="0.25"
-                placeholder="e.g. 10.0"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-              />
-            </div>
-          </div>
-
-          <!-- Shift(s) Being Worked -->
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                Shift(s) Being Worked
-              </label>
-              <span class="text-[11px] text-slate-500">Select one or more shifts</span>
-            </div>
-            <div id="shiftOptionsGroup" class="flex flex-wrap gap-2">
-              <button
-                type="button"
-                data-shift="Day Shift"
-                aria-pressed="false"
-                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
-              >
-                Day Shift
-              </button>
-              <button
-                type="button"
-                data-shift="Swing / 2nd Shift"
-                aria-pressed="false"
-                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
-              >
-                Swing / 2nd Shift
-              </button>
-              <button
-                type="button"
-                data-shift="Night / 3rd Shift"
-                aria-pressed="false"
-                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
-              >
-                Night / 3rd Shift
-              </button>
-              <button
-                type="button"
-                data-shift="Weekend / OT"
-                aria-pressed="false"
-                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
-              >
-                Weekend / OT
-              </button>
-            </div>
-          </div>
-
-          <!-- Planned Work Activities for the Day -->
-          <div>
-            <label for="plannedActivitiesInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-              Planned Work Activities for the Day
-            </label>
-            <textarea
-              id="plannedActivitiesInput"
-              rows="3"
-              placeholder="List planned activities for this DC &amp; Data Hall (e.g. pull access &amp; ADO cables in 1100, mount CRs/BRs, terminate panels)..."
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-            ></textarea>
-          </div>
-
-          <!-- Save / Log Entry for Current DC & Data Hall -->
-          <div class="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
-            <p class="text-[11px] text-slate-500">
-              Automatically included in your report. Save entries below to track multiple DCs &amp; Data Halls for the day.
-            </p>
-            <button
-              type="button"
-              id="saveHallStaffingBtn"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs font-bold shadow-2xs transition cursor-pointer"
-            >
-              <span>Save DC &amp; Data Hall Plan</span>
-            </button>
-          </div>
-
-          <!-- Saved Per-DC / Data Hall Entries List -->
-          <div id="savedHallStaffingWrapper" class="hidden pt-2 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                Saved DC &amp; Data Hall Plans (<span id="savedHallStaffingCount">0</span>)
-              </span>
-              <button
-                type="button"
-                id="clearHallStaffingBtn"
-                class="text-[11px] font-bold text-rose-600 hover:text-rose-800 underline cursor-pointer"
-              >
-                Clear Saved Plans
-              </button>
-            </div>
-            <div id="savedHallStaffingList" class="space-y-2"></div>
-          </div>
-        </div>
-      </section>
-
       <!-- SECTION 4: Report Preview & Actions -->
       <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
         <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between">
@@ -961,6 +746,245 @@
       </section>
     </div>
 
+    <!-- DAILY STAFFING & SHIFT REPORT VIEW -->
+    <div id="staffingShiftView" class="hidden space-y-6">
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-slate-900 text-emerald-400 text-xs font-bold flex items-center justify-center">DS</span>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">Daily Staffing &amp; Shift Report</h2>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-500">Multi-Day Install Tracking &amp; Daily Staffing &amp; Shift Plan</span>
+        </div>
+        <div class="p-5 space-y-6">
+      <!-- SECTION 3B: Optional Multi-Day Install Tracking (After Checklist Questions) -->
+      <section id="multiDaySection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-800 text-[11px] font-extrabold uppercase">Optional</span>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">
+              Multi-Day Install Tracking
+            </h2>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-500">Separate optional section for PM &amp; multi-day roll-ups</span>
+        </div>
+
+        <div class="p-5">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label for="jobRefInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Tracking DC
+              </label>
+              <select
+                id="jobRefInput"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+              >
+                <option value="">Select DC...</option>
+                <option value="DC1 Temp Camera">DC1 Temp Camera</option>
+                <option value="DC1 TFO">DC1 TFO</option>
+                <option value="DC2 Temp Camera">DC2 Temp Camera</option>
+                <option value="DC2 TFO">DC2 TFO</option>
+                <option value="DC4 Temp Camera">DC4 Temp Camera</option>
+                <option value="DC4 TFO">DC4 TFO</option>
+                <option value="DC5 Temp Camera">DC5 Temp Camera</option>
+                <option value="DC5 TFO">DC5 TFO</option>
+                <option value="DC6 Temp Camera">DC6 Temp Camera</option>
+                <option value="DC6 TFO">DC6 TFO</option>
+                <option value="DC7 Base Build">DC7 Base Build</option>
+                <option value="DC7 TFO">DC7 TFO</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="phaseSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Install Phase
+              </label>
+              <select
+                id="phaseSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+              >
+                <option value="">Select Phase...</option>
+                <option value="Wire Pull">Wire Pull</option>
+                <option value="Equipment Install">Equipment Install</option>
+                <option value="Panel Terminations">Panel Terminations</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="hoursWorkedInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Hours Today
+              </label>
+              <input
+                type="number"
+                id="hoursWorkedInput"
+                min="0"
+                max="24"
+                step="0.25"
+                placeholder="0.0"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+              />
+            </div>
+
+            <div>
+              <label for="blockerSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Constraints
+              </label>
+              <select
+                id="blockerSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+              >
+                <option value="None - On Track">None - On Track</option>
+                <option value="Waiting on GC / Drywall / Paint">Waiting on GC / Drywall / Paint</option>
+                <option value="Waiting on Parts / Materials">Waiting on Parts / Materials</option>
+                <option value="Access / Escort / Lift Needed">Access / Escort / Lift Needed</option>
+                <option value="Network / IP / Head-End Pending">Network / IP / Head-End Pending</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- SECTION 3C: Daily Staffing & Shift Plan (Per DC & Data Hall) -->
+      <section id="hallStaffingSection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-slate-900 text-emerald-400 text-[11px] font-extrabold uppercase">Staffing</span>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">
+              Daily Staffing &amp; Shift Plan (DC &amp; Data Hall)
+            </h2>
+          </div>
+          <span id="staffingActiveTargetBadge" class="text-[11px] font-bold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full">
+            Select DC &amp; Data Hall above
+          </span>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="staffOnsiteInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Number of Staff Onsite
+              </label>
+              <input
+                type="number"
+                id="staffOnsiteInput"
+                min="0"
+                step="1"
+                placeholder="e.g. 4"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+              />
+            </div>
+
+            <div>
+              <label for="plannedHoursInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Planned Work Hours for the Day
+              </label>
+              <input
+                type="number"
+                id="plannedHoursInput"
+                min="0"
+                max="24"
+                step="0.25"
+                placeholder="e.g. 10.0"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+              />
+            </div>
+          </div>
+
+          <!-- Shift(s) Being Worked -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                Shift(s) Being Worked
+              </label>
+              <span class="text-[11px] text-slate-500">Select one or more shifts</span>
+            </div>
+            <div id="shiftOptionsGroup" class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                data-shift="Day Shift"
+                aria-pressed="false"
+                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+              >
+                Day Shift
+              </button>
+              <button
+                type="button"
+                data-shift="Swing / 2nd Shift"
+                aria-pressed="false"
+                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+              >
+                Swing / 2nd Shift
+              </button>
+              <button
+                type="button"
+                data-shift="Night / 3rd Shift"
+                aria-pressed="false"
+                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+              >
+                Night / 3rd Shift
+              </button>
+              <button
+                type="button"
+                data-shift="Weekend / OT"
+                aria-pressed="false"
+                class="shift-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+              >
+                Weekend / OT
+              </button>
+            </div>
+          </div>
+
+          <!-- Planned Work Activities for the Day -->
+          <div>
+            <label for="plannedActivitiesInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Planned Work Activities for the Day
+            </label>
+            <textarea
+              id="plannedActivitiesInput"
+              rows="3"
+              placeholder="List planned activities for this DC &amp; Data Hall (e.g. pull access &amp; ADO cables in 1100, mount CRs/BRs, terminate panels)..."
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+            ></textarea>
+          </div>
+
+          <!-- Save / Log Entry for Current DC & Data Hall -->
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
+            <p class="text-[11px] text-slate-500">
+              Automatically included in your report. Save entries below to track multiple DCs &amp; Data Halls for the day.
+            </p>
+            <button
+              type="button"
+              id="saveHallStaffingBtn"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs font-bold shadow-2xs transition cursor-pointer"
+            >
+              <span>Save DC &amp; Data Hall Plan</span>
+            </button>
+          </div>
+
+          <!-- Saved Per-DC / Data Hall Entries List -->
+          <div id="savedHallStaffingWrapper" class="hidden pt-2 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                Saved DC &amp; Data Hall Plans (<span id="savedHallStaffingCount">0</span>)
+              </span>
+              <button
+                type="button"
+                id="clearHallStaffingBtn"
+                class="text-[11px] font-bold text-rose-600 hover:text-rose-800 underline cursor-pointer"
+              >
+                Clear Saved Plans
+              </button>
+            </div>
+            <div id="savedHallStaffingList" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+        </div>
+      </section>
+    </div>
+
     <!-- SECTION 5: Offline Report Queue Management -->
     <section id="offlineQueueSection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
       <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
@@ -1104,8 +1128,10 @@
 
     const tabFieldFormBtnEl = document.getElementById('tabFieldFormBtn');
     const tabPmSummaryBtnEl = document.getElementById('tabPmSummaryBtn');
+    const tabStaffingShiftBtnEl = document.getElementById('tabStaffingShiftBtn');
     const fieldChecklistViewEl = document.getElementById('fieldChecklistView');
     const pmSummaryViewEl = document.getElementById('pmSummaryView');
+    const staffingShiftViewEl = document.getElementById('staffingShiftView');
 
     const connectivityPillEl = document.getElementById('connectivityPill');
     const connectivityDotEl = document.getElementById('connectivityDot');
@@ -2766,28 +2792,50 @@
     }
 
     // =========================================================================
-    // View Switching (Field Checklist vs PM Summary)
+    // View Switching (Field Checklist vs PM Summary vs Daily Staffing & Shift Report)
     // =========================================================================
     function setActiveView(viewName) {
-      state.activeView = viewName === 'pm' ? 'pm' : 'field';
+      if (viewName === 'pm') {
+        state.activeView = 'pm';
+      } else if (viewName === 'staffing') {
+        state.activeView = 'staffing';
+      } else {
+        state.activeView = 'field';
+      }
+
       const isPm = state.activeView === 'pm';
+      const isStaffing = state.activeView === 'staffing';
+      const isField = state.activeView === 'field';
 
-      fieldChecklistViewEl.classList.toggle('hidden', isPm);
+      fieldChecklistViewEl.classList.toggle('hidden', !isField);
       pmSummaryViewEl.classList.toggle('hidden', !isPm);
+      if (staffingShiftViewEl) {
+        staffingShiftViewEl.classList.toggle('hidden', !isStaffing);
+      }
 
-      tabFieldFormBtnEl.setAttribute('aria-selected', String(!isPm));
+      tabFieldFormBtnEl.setAttribute('aria-selected', String(isField));
       tabPmSummaryBtnEl.setAttribute('aria-selected', String(isPm));
+      if (tabStaffingShiftBtnEl) {
+        tabStaffingShiftBtnEl.setAttribute('aria-selected', String(isStaffing));
+      }
+
+      const inactiveTabClass = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+      const activeTabClass = 'px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer';
+
+      tabFieldFormBtnEl.className = isField ? activeTabClass : inactiveTabClass;
+      tabPmSummaryBtnEl.className = isPm ? activeTabClass : inactiveTabClass;
+      if (tabStaffingShiftBtnEl) {
+        tabStaffingShiftBtnEl.className = isStaffing ? activeTabClass : inactiveTabClass;
+      }
 
       if (isPm) {
-        tabPmSummaryBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer';
-        tabFieldFormBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
         syncPmLockUI(!pmUnlocked);
         if (pmUnlocked) {
           renderPmSummary();
         }
-      } else {
-        tabFieldFormBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer';
-        tabPmSummaryBtnEl.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+      } else if (isStaffing) {
+        syncStaffingTargetBadge();
+        renderSavedHallStaffingList();
       }
     }
 
@@ -4148,6 +4196,9 @@ ${entry.body}`;
     function bindEvents() {
       tabFieldFormBtnEl.addEventListener('click', () => setActiveView('field'));
       tabPmSummaryBtnEl.addEventListener('click', () => setActiveView('pm'));
+      if (tabStaffingShiftBtnEl) {
+        tabStaffingShiftBtnEl.addEventListener('click', () => setActiveView('staffing'));
+      }
       if (pmUnlockFormEl) {
         pmUnlockFormEl.addEventListener('submit', handlePmUnlockSubmit);
       }
